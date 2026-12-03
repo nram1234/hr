@@ -270,3 +270,9 @@ Never edit old entries; add a new one.
 - **Done:** `lib/core/env/env.dart` (`SUPABASE_URL`, `SUPABASE_ANON_KEY` = publishable key, `APP_ENV`; clear screen when missing), `env/dev.example.json`, `env/prod.example.json` (tracked) + `env/dev.json` (ignored, hosted project + publishable key). `main.dart`: `runZonedGuarded`, `usePathUrlStrategy()`, `GoogleFonts.config.allowRuntimeFetching = false`, `Supabase.initialize(publishableKey: …)`, SharedPreferences override, `ProviderScope`. `app/preferences.dart`: locale (ar default) + theme mode controllers persisted in SharedPreferences. `app/app.dart` placeholder MaterialApp (router in D-07, l10n in D-04). Replaced the counter test.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 1/1 ✓ · `flutter build web --dart-define-from-file=env/dev.json` ✓ (104 s).
 - **Next:** D-03.
+
+## 2026-12-03 · D-03 · Theme sync check (both projects)
+
+- **Done:** `hrapp/tool/check_theme_sync.sh` and `Dashboard/tool/check_theme_sync.sh` diff `lib/core/theme/` and `design/tokens.json` against the sibling project (exit 1 on any difference). Locale/theme providers were added in D-02 (`app/preferences.dart`).
+- **Commands:** both scripts → in sync (exit 0); appended a line to Dashboard theme → exit 1; reverted → in sync.
+- **Next:** D-04.

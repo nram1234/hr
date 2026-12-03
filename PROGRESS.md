@@ -39,3 +39,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000002_enums.sql`, `tests/02_enums.test.sql`.
 - **Commands:** `node db.mjs migrate` ✓ · `node db.mjs test` → 2/2 files, 13 assertions ✓.
 - **Next:** A-03.
+
+## 2026-12-03 · A-03 · Core tenancy tables
+
+- **Done:** `plans`, `tenants` (code regex, ISO country, timezone, locale, weekend_days as `extract(dow)` default {5,6}, status trial/active/past_due/suspended/cancelled, settings jsonb defaults), `platform_admins`, `branches`, `departments` (min_presence), `employees` (bilingual names, email/phone checks, work_type, hybrid_schedule, status invited/active/suspended/terminated, unique employee_no/email/phone per tenant), `user_roles`; `set_updated_at()` trigger; RLS enabled on all (deny-all). Same-tenant references enforced by composite FKs `(tenant_id, id)`.
+- **Assumptions (to list in DECISIONS/OPEN_QUESTIONS at A-33):** one tenant per auth user (`employees.user_id` globally unique; JWT carries one tenant_id); default offline window 12 h (`settings.offline_window_hours`, spec says "N hours"); `employees.shift_id` added in A-04 with the shifts table.
+- **Files:** `migrations/20261203000003_core.sql`, `tests/03_core_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 3/3 files, 26 assertions ✓ (first run failed on my wrong `plan(14)` count → fixed to 13).
+- **Next:** A-04.

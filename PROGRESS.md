@@ -389,3 +389,10 @@ Never edit old entries; add a new one.
 - **Tests:** conflict rule; table in 4 variants (design strings); selection limited to HR-stage + bulk call.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 76/76 ✓.
 - **Next:** D-19.
+
+## 2026-12-03 · D-19 · HR leaves: calendar, holidays, balances
+
+- **Done:** data: `monthCalendarProvider(month)` (approved `leave_calendar` entries), `leaveCounts()` (people on leave per day), `holidaysProvider`, `balancesProvider(year)` (paged), admin actions `addHoliday` / `deleteHoliday` / `setAdjusted` (balance adjustment; audited by the A-16 trigger). UI: calendar heatmap (Saturday-first week like the design, weekend greyed, intensity by count, per-day semantic label, month switcher, legend), upcoming holidays (+ note "بتتعدّل من الإعدادات"), holidays tab (list, add dialog with Arabic/English names, delete with confirm), balances tab (type + year filters; entitled, carried, adjusted, used, pending, available; adjust dialog with audit hint). Write actions hidden for executives.
+- **Tests:** leave counts across month boundary; heatmap semantics + holidays; balances table + adjust action; holidays tab in English.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 80/80 ✓.
+- **Next:** D-20.

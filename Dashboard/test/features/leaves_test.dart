@@ -4,6 +4,7 @@ import 'package:dashboard/features/auth/presentation/session_provider.dart';
 import 'package:dashboard/features/leaves/data/leaves_repository.dart';
 import 'package:dashboard/features/leaves/presentation/leaves_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes.dart';
@@ -11,6 +12,8 @@ import '../helpers.dart';
 
 class FakeLeaveActions implements LeaveActions {
   final calls = <String>[];
+  @override
+  Ref get ref => throw UnimplementedError();
   @override
   Future<BulkDecision> bulk(List<String> ids, {required bool approve, String? note}) async {
     calls.add('bulk ${ids.join(',')} $approve');
@@ -34,14 +37,23 @@ LeaveQueue queueFixture() => LeaveQueue(
       onLeaveToday: 1,
     );
 
-Widget leavesApp(FakeLeaveActions actions, {Locale locale = const Locale('ar'), Brightness brightness = Brightness.light}) => testApp(
-      const SingleChildScrollView(child: Padding(padding: EdgeInsets.all(24), child: LeavesPage())),
+Widget leavesApp(FakeLeaveActions actions, {Locale locale = const Locale('ar'), Brightness brightness = Brightness.light, String tab = 'requests'}) => testApp(
+      SingleChildScrollView(child: Padding(padding: const EdgeInsets.all(24), child: LeavesPage(tab: tab))),
       locale: locale,
       brightness: brightness,
       overrides: [
         sessionProvider.overrideWith(() => FixedSession(hrSession)),
         leaveActionsProvider.overrideWithValue(actions),
         leaveQueueProvider.overrideWith((ref) async => queueFixture()),
+        monthCalendarProvider.overrideWith((ref, m) async => [
+              LeaveCalendarEntry(id: 'c1', employeeId: 'sara', leaveTypeId: 'annual', startDate: DateTime(m.year, m.month, 2), endDate: DateTime(m.year, m.month, 4), status: RequestStatus.approved),
+              LeaveCalendarEntry(id: 'c2', employeeId: 'karim', leaveTypeId: 'annual', startDate: DateTime(m.year, m.month, 3), endDate: DateTime(m.year, m.month, 3), status: RequestStatus.approved),
+            ]),
+        holidaysProvider.overrideWith((ref) async => [Holiday(id: 'h1', date: DateTime(DateTime.now().year + 1, 1, 7), nameAr: 'عيد الميلاد المجيد', nameEn: 'Coptic Christmas')]),
+        tenantProvider.overrideWith((ref) async => const Tenant(id: 't', name: 'نايل تك', code: 'NILE-TECH')),
+        balancesProvider.overrideWith((ref, y) async => [
+              LeaveBalance(id: 'b1', employeeId: 'ahmed', leaveTypeId: 'annual', year: y, entitled: 21, used: 7, pending: 3, available: 11),
+            ]),
         leaveTypesProvider.overrideWith((ref) async => const [LeaveType(id: 'annual', tenantId: 't', code: 'annual', nameAr: 'سنوية', nameEn: 'Annual')]),
         departmentsProvider.overrideWith((ref) async => const [Department(id: 'mobile', tenantId: 't', nameAr: 'الموبايل', nameEn: 'Mobile')]),
         directoryProvider.overrideWith((ref) async => const [
@@ -94,5 +106,41 @@ void main() {
     await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.byType(FilledButton)));
     await tester.pumpAndSettle();
     expect(actions.calls, ['bulk r-ahmed true']);
+  });
+
+  test('leave counts per day', () {
+    final m = DateTime(2026, 12);
+    final counts = leaveCounts(m, [
+      LeaveCalendarEntry(id: 'a', employeeId: 'x', leaveTypeId: 't', startDate: DateTime(2026, 11, 30), endDate: DateTime(2026, 12, 2), status: RequestStatus.approved),
+      LeaveCalendarEntry(id: 'b', employeeId: 'y', leaveTypeId: 't', startDate: DateTime(2026, 12, 2), endDate: DateTime(2026, 12, 2), status: RequestStatus.approved),
+    ]);
+    expect(counts.length, 31);
+    expect((counts[1], counts[2], counts[3]), (1, 2, 0));
+  });
+
+  testWidgets('calendar heatmap and upcoming holidays', (tester) async {
+    await setViewSize(tester, const Size(1500, 1300));
+    await tester.pumpWidget(leavesApp(FakeLeaveActions()));
+    await tester.pumpAndSettle();
+    expect(find.text('عيد الميلاد المجيد'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'٣ .*: ٢ في إجازة')), findsOneWidget);
+    expect(find.text('ج'), findsOneWidget);
+  });
+
+  testWidgets('balances tab shows the year and adjust action', (tester) async {
+    await setViewSize(tester, const Size(1500, 1300));
+    await tester.pumpWidget(leavesApp(FakeLeaveActions(), tab: 'balances'));
+    await tester.pumpAndSettle();
+    expect(find.text('أحمد سمير'), findsOneWidget);
+    expect(find.text('١١'), findsOneWidget);
+    expect(find.byTooltip('تعديل الرصيد'), findsOneWidget);
+  });
+
+  testWidgets('holidays tab lists and offers add (English)', (tester) async {
+    await setViewSize(tester, const Size(1500, 1300));
+    await tester.pumpWidget(leavesApp(FakeLeaveActions(), tab: 'holidays', locale: const Locale('en')));
+    await tester.pumpAndSettle();
+    expect(find.text('Coptic Christmas'), findsOneWidget);
+    expect(find.text('Add holiday'), findsOneWidget);
   });
 }

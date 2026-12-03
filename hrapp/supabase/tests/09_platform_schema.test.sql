@@ -7,7 +7,7 @@ select has_table('public', t, t || ' exists')
 from unnest(array['subscriptions','invoices','usage_snapshots','notifications','push_tokens','audit_log','support_access_grants']) t;
 
 insert into public.plans (id, code, name_ar, name_en, max_employees) values
-  ('00000000-0000-0000-0000-0000000000f1', 'business', 'الأعمال', 'Business', 200);
+  ('00000000-0000-0000-0000-0000000000f1', 'test_business', 'الأعمال', 'Business', 200);
 insert into public.tenants (id, name, code, plan_id) values
   ('00000000-0000-0000-0000-00000000000a', 'Tenant A', 'T-A', '00000000-0000-0000-0000-0000000000f1');
 insert into public.employees (id, tenant_id, full_name_ar, email) values

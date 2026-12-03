@@ -243,3 +243,10 @@ Never edit old entries; add a new one.
 - **Files:** `hrapp/supabase/seed.sql`, `scripts/db.mjs`, `.env.example`.
 - **Commands:** `seed --dry` ✓, `seed` ×2 ✓, `test` → 27/27 files ✓.
 - **Next:** A-32 (BACKEND_API.md + README).
+
+## 2026-12-03 · A-31 fix · Tests assumed an empty database
+
+- **Problem:** after seeding, 6 test files failed — I committed A-31 (5fd08d1) before reading the suite result. Cause: fixtures running as `postgres` selected/updated rows without a tenant filter (`from public.branches`, `update … set …` without `where`) and test 09 reused plan code `business`.
+- **Fix:** scoped every postgres-context fixture query/update to the test's own tenant; test plan code → `test_business`. No product code changed.
+- **Commands:** `test` → 27/27 files, 514 assertions ✓ (with seed data present).
+- **Lesson:** always read the suite result before committing.

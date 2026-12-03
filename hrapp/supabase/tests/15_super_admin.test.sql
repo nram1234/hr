@@ -49,7 +49,7 @@ select is((select count(*)::int from public.audit_log where action = 'support_re
             and actor_user_id = pg_temp.id('sa')), 1, 'support read is audited');                                 -- 12
 
 -- revoked grant stops access
-update public.support_access_grants set revoked_at = now(), revoked_by = pg_temp.id('admin');
+update public.support_access_grants set revoked_at = now(), revoked_by = pg_temp.id('admin') where tenant_id = pg_temp.id('ta');
 select tests.authenticate_as_user(pg_temp.id('sa'));
 select throws_ok($$select public.support_read((select v from ids where k = 'ta'), 'employees')$$,
   '42501', null, 'revoked grant refused');                                                                         -- 13

@@ -15,7 +15,7 @@ insert into ids values ('lt', gen_random_uuid()), ('cy', gen_random_uuid()), ('p
 
 insert into public.leave_types (id, tenant_id, code, name_ar) values (pg_temp.id('lt'), pg_temp.id('ta'), 'annual', 'سنوية');
 insert into public.leave_balances (tenant_id, employee_id, leave_type_id, year, entitled)
-select pg_temp.id('ta'), id, pg_temp.id('lt'), 2026, 21 from public.employees;
+select pg_temp.id('ta'), id, pg_temp.id('lt'), 2026, 21 from public.employees where tenant_id = pg_temp.id('ta');
 insert into public.leave_requests (tenant_id, employee_id, leave_type_id, start_date, end_date, working_days, reason, status)
 values (pg_temp.id('ta'), pg_temp.id('emp2'), pg_temp.id('lt'), '2026-12-10', '2026-12-14', 3, 'سبب خاص', 'approved');
 insert into public.projects (id, tenant_id, name, manager_id) values (pg_temp.id('pr'), pg_temp.id('ta'), 'رُكن', pg_temp.id('lead'));

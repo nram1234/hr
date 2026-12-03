@@ -11,12 +11,12 @@ insert into ids values ('hr',  tests.create_employee(pg_temp.id('ta'), 'hr@a.com
 insert into ids values ('emp', tests.create_employee(pg_temp.id('ta'), 'emp@a.com'));
 insert into public.branches (tenant_id, name_ar) values (pg_temp.id('ta'), 'المقر');
 insert into public.sites (tenant_id, branch_id, name_ar, location, qr_secret)
-select pg_temp.id('ta'), id, 'المقر', 'SRID=4326;POINT(31.4913 30.0285)', 'top-secret' from public.branches;
+select pg_temp.id('ta'), id, 'المقر', 'SRID=4326;POINT(31.4913 30.0285)', 'top-secret' from public.branches where tenant_id = pg_temp.id('ta');
 insert into public.attendance_events (tenant_id, employee_id, kind, work_date, position, idempotency_key, result)
 values (pg_temp.id('ta'), pg_temp.id('emp'), 'in', '2026-12-03', 'SRID=4326;POINT(31.5 30.1)', 'key-audit-1', 'pending_exception');
 insert into public.leave_types (tenant_id, code, name_ar) values (pg_temp.id('ta'), 'annual', 'سنوية');
 insert into public.leave_balances (tenant_id, employee_id, leave_type_id, year, entitled)
-select pg_temp.id('ta'), pg_temp.id('emp'), id, 2026, 21 from public.leave_types;
+select pg_temp.id('ta'), pg_temp.id('emp'), id, 2026, 21 from public.leave_types where tenant_id = pg_temp.id('ta');
 
 create temp table mark as select coalesce(max(id), 0) as last_id from public.audit_log;
 grant select on mark to authenticated;
@@ -32,7 +32,7 @@ update public.employees set job_title = 'Flutter Developer' where id = (select v
 update public.sites set radius_m = 150;
 update public.leave_balances set adjusted = 2;
 select tests.clear_authentication();
-update public.attendance_events set result = 'accepted', decided_at = now();
+update public.attendance_events set result = 'accepted', decided_at = now() where idempotency_key = 'key-audit-1';
 
 -- 2
 select ok(exists (select 1 from pg_temp.new_audit() a where a.entity = 'employees' and a.action = 'update'

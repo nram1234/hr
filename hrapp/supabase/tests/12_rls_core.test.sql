@@ -17,7 +17,7 @@ insert into ids values ('empb', tests.create_employee(pg_temp.id('tb'), 'emp@b.c
 insert into ids values ('sa',   tests.create_super_admin('sa@saas.test'));
 insert into public.branches (tenant_id, name_ar) values (pg_temp.id('ta'), 'المقر');
 insert into public.sites (tenant_id, branch_id, name_ar, location, qr_secret)
-select pg_temp.id('ta'), id, 'المقر', 'SRID=4326;POINT(31.4913 30.0285)', 'secret' from public.branches;
+select pg_temp.id('ta'), id, 'المقر', 'SRID=4326;POINT(31.4913 30.0285)', 'secret' from public.branches where tenant_id = pg_temp.id('ta');
 
 -- plain employee
 select tests.authenticate_as(pg_temp.id('emp'));

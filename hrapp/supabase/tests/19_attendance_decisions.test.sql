@@ -7,7 +7,7 @@ grant select on ids to authenticated;
 create function pg_temp.id(text) returns uuid language sql as $$ select v from ids where k = $1 $$;
 
 insert into ids values ('t', tests.create_tenant('T-D')), ('tb', tests.create_tenant('T-X'));
-update public.tenants set timezone = 'Africa/Cairo';
+update public.tenants set timezone = 'Africa/Cairo' where id in (pg_temp.id('t'), pg_temp.id('tb'));
 insert into ids values ('hr',   tests.create_employee(pg_temp.id('t'), 'hr@d.com', '{hr}'));
 insert into ids values ('lead', tests.create_employee(pg_temp.id('t'), 'lead@d.com', '{team_lead}'));
 insert into ids values ('emp',  tests.create_employee(pg_temp.id('t'), 'emp@d.com', '{}', pg_temp.id('lead')));

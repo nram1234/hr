@@ -13,10 +13,10 @@ insert into public.leave_types (id, tenant_id, code, name_ar) values
 insert into public.leave_balances (tenant_id, employee_id, leave_type_id, year, entitled, used, pending) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', 2026, 21, 8, 3);
 
-select is((select available from public.leave_balances), 10.00::numeric, 'available = entitled + carried + adjusted - used - pending');
+select is((select available from public.leave_balances where tenant_id = '00000000-0000-0000-0000-00000000000a'), 10.00::numeric, 'available = entitled + carried + adjusted - used - pending');
 
 select throws_ok(
-  $$update public.leave_balances set pending = pending + 11$$,
+  $$update public.leave_balances set pending = pending + 11 where tenant_id = '00000000-0000-0000-0000-00000000000a'$$,
   '23514', null, 'balance can never go negative');
 
 insert into public.leave_requests (tenant_id, employee_id, leave_type_id, start_date, end_date, working_days) values
@@ -26,7 +26,7 @@ select throws_ok(
     values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', '2026-12-14', '2026-12-16', 2)$$,
   '23P01', null, 'overlapping live requests rejected');
 
-update public.leave_requests set status = 'cancelled';
+update public.leave_requests set status = 'cancelled' where tenant_id = '00000000-0000-0000-0000-00000000000a';
 select lives_ok(
   $$insert into public.leave_requests (tenant_id, employee_id, leave_type_id, start_date, end_date, working_days)
     values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', '2026-12-14', '2026-12-16', 2)$$,

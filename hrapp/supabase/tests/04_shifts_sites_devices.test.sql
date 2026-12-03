@@ -19,8 +19,8 @@ insert into public.employees (id, tenant_id, full_name_ar, email, shift_id) valu
   ('00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-00000000000a', 'أحمد', 'ahmed@a.com',
    '00000000-0000-0000-0000-0000000000c1');
 
-select is((select crosses_midnight from public.shifts where name_ar = 'صباحي'), false, 'day shift does not cross midnight');
-select is((select crosses_midnight from public.shifts where name_ar = 'ليلي'),  true,  'night shift crosses midnight');
+select is((select crosses_midnight from public.shifts where name_ar = 'صباحي' and tenant_id = '00000000-0000-0000-0000-00000000000a'), false, 'day shift does not cross midnight');
+select is((select crosses_midnight from public.shifts where name_ar = 'ليلي' and tenant_id = '00000000-0000-0000-0000-00000000000a'),  true,  'night shift crosses midnight');
 
 select throws_ok(
   $$insert into public.shifts (tenant_id, name_ar, flexible) values ('00000000-0000-0000-0000-00000000000a', 'مرن', true)$$,

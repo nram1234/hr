@@ -197,3 +197,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000020_aggregates.sql`, `tests/22_aggregates.test.sql`.
 - **Commands:** dry-run (test operator precedence fix) → 14/14; `migrate` ✓; `test` → 22/22 files ✓.
 - **Next:** A-26.
+
+## 2026-12-03 · A-26 · Company-code lookup + employee import + invite function
+
+- **Done:** `tenant_by_code(code)` (anon; trims/uppercases; active/trial/past_due tenants only; branding fields only). `import_employees(rows, dry_run)` (HR; ≤2000 rows; validates required name, email-or-phone, formats, duplicates in file and tenant, department/branch/shift by Arabic or English name, work type incl. Arabic labels, hired_at, manager by email/employee_no incl. rows in the same file; dry run → errors per row/field/code; commit is all-or-nothing, inserts `invited` employees then links managers). Roles are **not** imported (company admin grants them in Settings — avoids HR self-escalation). `invitable_employees(ids)` (caller-scoped). Edge Function `invite-employees` + `_shared/http.ts` (CORS, JSON errors, user/admin clients): Auth admin invite → links `employees.user_id`.
+- **Blocked → S-04:** deploy via Management API refused: token lacks `edge_functions_write`.
+- **Files:** `migrations/20261203000021_import_and_lookup.sql`, `tests/23_import_lookup.test.sql`, `functions/_shared/http.ts`, `functions/invite-employees/index.ts`.
+- **Commands:** dry-run 13/13; `migrate` ✓; `test` → 23/23 files, 471 assertions ✓.
+- **Next:** A-27.

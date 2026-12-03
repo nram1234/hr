@@ -18,7 +18,7 @@ final _days = [
   AttendanceDay(id: '1', employeeId: 'karim', workDate: _d, status: DayStatus.late, lateMinutes: 40, workedMinutes: 420),
   AttendanceDay(id: '2', employeeId: 'karim', workDate: _d.add(const Duration(days: 1)), status: DayStatus.absent),
   AttendanceDay(id: '3', employeeId: 'ahmed', workDate: _d, status: DayStatus.present, workedMinutes: 480),
-  AttendanceDay(id: '4', employeeId: 'mona', workDate: _d, status: DayStatus.field, lateMinutes: 0, workedMinutes: 500),
+  AttendanceDay(id: '4', employeeId: 'mona', workDate: _d, status: DayStatus.field, workedMinutes: 500),
 ];
 const _people = {
   'karim': DirectoryEntry(id: 'karim', tenantId: 't', fullNameAr: 'كريم مجدي', departmentId: 'mobile'),

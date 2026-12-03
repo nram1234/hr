@@ -250,3 +250,11 @@ Never edit old entries; add a new one.
 - **Fix:** scoped every postgres-context fixture query/update to the test's own tenant; test plan code → `test_business`. No product code changed.
 - **Commands:** `test` → 27/27 files, 514 assertions ✓ (with seed data present).
 - **Lesson:** always read the suite result before committing.
+
+## 2026-12-03 · A-32 · BACKEND_API.md + README + docs
+
+- **Done:** `hrapp/docs/BACKEND_API.md` (claims + login flow, RLS matrix, error codes, enums/dow convention, every table/view with client columns, every callable RPC with request/response JSON, Edge Functions status, Realtime, Storage, cron). `supabase/README.md` (run, seed, demo logins, security summary, hosted setup). **Hardening migration 0026**: revoked client execute on helpers taking another employee/tenant id (`employee_shift_on`, `employee_day_mode`, `tenant_local_date`, `shift_window`, `_import_work_type`); **new test 28** = allowlist of RPCs callable by authenticated/anon (fails if a new RPC is exposed without being documented). DECISIONS D13–D17 and OPEN_QUESTIONS Q18–Q25 added to both projects (kept identical).
+- **Files:** `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`, `migrations/20261203000026_harden_grants.sql`, `tests/28_function_allowlist.test.sql`, `{hrapp,Dashboard}/docs/{DECISIONS,OPEN_QUESTIONS}.md`.
+- **Commands:** dry-run (pgTAP `has_role` name clash in the extension filter → filter by oid) 2/2; `migrate` ✓; `test` → 28/28 files, 516 assertions ✓.
+- **Step 1 status:** everything the dashboard needs is done. Still open for the mobile step: A-19 (attendance-check function), A-24 (auto scores), A-25 (notify/FCM), A-28b (reminders), A-33 (step wrap); S-04 blocked (function deploy permission).
+- **Next:** D-01 (Dashboard foundation).

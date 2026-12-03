@@ -33,6 +33,37 @@ The runner records applied files in `supabase_migrations.schema_migrations`, the
 | `seed.sql` | demo tenant نايل تك + second tenant (A-31) |
 | `scripts/db.mjs` | migration + test runner |
 
-## Still to document (later tasks)
+## Demo data
 
-Function list with request/response JSON, RLS overview, cron jobs, storage buckets, manual dashboard steps (auth hook, secrets).
+```sh
+node db.mjs seed          # idempotent; password for every demo login = SEED_PASSWORD in .env
+```
+
+| Login | Role |
+|---|---|
+| `hala.ramadan@niletech.test` | HR + company admin (نايل تك) |
+| `amr.elsherif@niletech.test` | executive (read-only dashboard) |
+| `mohamed.ali@niletech.test` | team lead + project manager (Mobile team) |
+| `ahmed.samir@niletech.test` | employee (hybrid) |
+| `hr@riyada.test` | HR of the second tenant (isolation checks) |
+| `sa@hrsaas.test` | Super Admin |
+
+All other Nile Tech people in `seed.sql` (`firstname.lastname@niletech.test`) can log in too.
+
+## API, security model, jobs
+
+See [`../docs/BACKEND_API.md`](../docs/BACKEND_API.md): claims, RLS matrix, every table/view/RPC with JSON, Edge Functions, Realtime, Storage, cron.
+
+Security in one paragraph: every tenant table has `tenant_id` + RLS (policies `to authenticated` only); the
+custom access token hook puts `tenant_id`, `employee_id`, `roles` in the JWT; raw coordinates are only readable via
+`attendance_event_locations` (self / direct manager / HR) and are nulled after the retention period; all decisions go
+through security-definer RPCs that re-check the caller; Super Admins read tenant data only through `support_read` with
+a time-boxed grant (audited). `tests/17_tenant_isolation` attacks every tenant table; `tests/28_function_allowlist`
+fails if a new RPC becomes callable without being documented.
+
+## Hosted-project setup (done once, via Management API or dashboard)
+
+- Auth → Hooks → Custom Access Token → `public.custom_access_token_hook` (**enabled**).
+- Auth → sign-ups disabled (**done**).
+- Edge Functions: deploy `functions/*` — needs a token with `edge_functions_write` (TASKS S-04).
+- Secrets for functions: `SUPABASE_SERVICE_ROLE_KEY` is injected automatically; `FCM_SERVICE_ACCOUNT` later (Q12).

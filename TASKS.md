@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
-| 1 | Backend (A) | 35 | 29 | 0 | 0 | 6 |
+| 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **32** | **0** | **1** | **113** |
+| **All** | | **146** | **33** | **0** | **1** | **112** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -88,7 +88,7 @@ Cron, realtime, storage
 
 Seed & docs
 - [x] A-31 · `seed.sql`: نايل تك (NILE-TECH, Africa/Cairo, Fri+Sat), 3 branches + client sites, departments, shifts (صباحي/مسائي), people from the designs (`renderVals()`), leave types/balances/requests, holidays, projects, evaluations, one Super Admin, second tenant · depends: A-17, A-29, A-30 · done when: `supabase db reset` seeds; demo logins documented · files: `hrapp/supabase/seed.sql`
-- [ ] A-32 · `hrapp/docs/BACKEND_API.md` (every table/RPC/Edge Function with request/response JSON) + full `supabase/README.md` (run locally, env, functions, RLS overview) · depends: A-31 · done when: every RPC/function in migrations is documented (grep check) · files: `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`
+- [x] A-32 · `hrapp/docs/BACKEND_API.md` (every table/RPC/Edge Function with request/response JSON) + full `supabase/README.md` (run locally, env, functions, RLS overview) · depends: A-31 · done when: every RPC/function in migrations is documented (grep check) · files: `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`
 - [ ] A-33 · Step 1 wrap: fresh `db reset` + `supabase test db` green, Deno tests green; DECISIONS/OPEN_QUESTIONS updated in both projects; summary table updated; report to owner · depends: A-32 · done when: all green and owner review requested · files: `TASKS.md`, `*/docs/DECISIONS.md`, `*/docs/OPEN_QUESTIONS.md`
 
 ## Step 2 — Mobile MVP (`hrapp/`, spec: `hrapp/PROMPT.md` Part B, phase 1)

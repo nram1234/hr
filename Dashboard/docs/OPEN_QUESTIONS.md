@@ -27,3 +27,16 @@ Answers change the build. Until answered, the prompts use the **default** in the
 | Q15 | Who creates employee accounts — invite by email/SMS, or HR sets passwords? Login by email, phone, or both? | HR imports/creates → invite link by email; login with company code + email or phone + password. |
 | Q16 | Is QR / Wi-Fi check-in needed in MVP, or GPS only? | MVP: GPS only; QR & Wi-Fi in Phase 2. |
 | Q17 | Data residency: any client requiring data inside KSA/UAE? | Single Supabase region (Frankfurt `eu-central-1`). |
+
+## Found while building the backend (3 Dec 2026)
+
+| # | Question | Default used |
+|---|----------|--------------|
+| Q18 | Can one person belong to two companies (consultants)? | No — one tenant per auth user; a second company needs a second account. |
+| Q19 | Offline check-in window | 12 h (`settings.offline_window_hours`, per tenant). |
+| Q20 | Support-access grant maximum length | 7 days. |
+| Q21 | Leave requests that cross a year boundary | Counted against the start date's year (not split). |
+| Q22 | "Team" for leave conflicts / minimum presence | Same department (active employees). |
+| Q23 | Suspended tenant / suspended employee | Token has no tenant claims → no data access (both apps show "no access"). |
+| Q24 | Missing check-out auto-close time | Shift end + 4 h (flexible / no shift: local midnight + 4 h). |
+| Q25 | Seeded holidays and leave days | Seed values only (Egypt 2026–27, Islamic dates approximate) — HR/legal must confirm. |

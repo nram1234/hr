@@ -161,3 +161,11 @@ Never edit old entries; add a new one.
 - **Mutation check:** a deliberately leaking policy (`holidays using (true)`) made the sweep fail (`not ok — holidays · select (1 foreign rows)`) → the test catches leaks.
 - **Commands:** `test` → 17/17 files, 360 assertions ✓.
 - **Next:** A-18.
+
+## 2026-12-03 · A-18 · Attendance core (SQL)
+
+- **Done:** `employee_shift_on()`, `employee_day_mode()` (hybrid schedule by weekday), `shift_window()` (tenant tz, midnight crossing), `recompute_attendance_day()` (first in / last out from accepted events, effective time = offline capture time when late-uploaded; late from shift start beyond grace; worked minus break; early leave; overtime; flexible shifts → overtime over required minutes; status present/late/remote/field; keeps leave/holiday when no check-in), `attendance_receipt()` (CheckInSuccess JSON), `_attendance_check(employee, now, …)` internal + `attendance_check(…)` public RPC (auth_employee_id + now()). Order: idempotency → offline window → work date (night shift / open day) → device binding (pending device for HR) → mock → location required → sequence (already_checked_in / no_check_in) → geofence (branch sites for office days, employee_sites for field, none for remote) → accuracy (site override) → out-of-zone policy (reject / exception with reason) → insert event (+ coordinates except mock) → recompute day.
+- **Decision:** whole check lives in SQL (testable, server-side); the `attendance-check` Edge Function (A-19) becomes a thin wrapper.
+- **Files:** `migrations/20261203000016_attendance_logic.sql`, `tests/18_attendance_check.test.sql`.
+- **Commands:** dry-run (migration + test in one rolled-back tx) → 30/30 ✓; `migrate` ✓; `test` → 18/18 files ✓.
+- **Next:** A-20 (A-19 deferred to mobile step).

@@ -1,0 +1,14 @@
+{
+  "name": "hrapp-supabase-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Migration + pgTAP runner for the hosted Supabase project (stand-in for the Supabase CLI).",
+  "scripts": {
+    "status": "node db.mjs status",
+    "migrate": "node db.mjs migrate",
+    "test": "node db.mjs test"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

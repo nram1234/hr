@@ -25,3 +25,10 @@ Never edit old entries; add a new one.
 
 - **Done:** owner OK'd; checked all 3 files start with "OBSOLETE — do not use"; `git rm -r prompts`.
 - **Next:** A-01.
+
+## 2026-12-03 · A-01 · Supabase folder, runner, extensions
+
+- **Done:** hand-written `config.toml` (CLI layout; signup disabled; auth hook block commented until A-10), `.env.example`, `README.md` skeleton, `supabase/.gitignore` (node_modules, .temp, .branches). Runner `scripts/db.mjs` (status / migrate / test / sql) — records migrations in `supabase_migrations.schema_migrations` (CLI-compatible), one transaction per migration, pgTAP results parsed from TAP rows, non-zero exit on failure. Migration `20261203000001_extensions.sql` (pgcrypto, postgis, pg_net, pgtap in `extensions`; pg_cron in `pg_catalog`). Smoke test `tests/01_smoke.test.sql`. TASKS: noted timestamped migration names.
+- **Files:** `hrapp/supabase/{config.toml,.env.example,.gitignore,README.md}`, `scripts/{db.mjs,package.json,package-lock.json}`, `migrations/20261203000001_extensions.sql`, `tests/01_smoke.test.sql`.
+- **Commands:** `npm install` ✓ · `node db.mjs migrate` → applied ✓ · `node db.mjs test` → 1/1 files, 5 assertions ✓ · second `migrate` → "up to date" ✓ · deliberately failing test file → reported `not ok 2`, exit 1 ✓. `.env` and `node_modules` confirmed ignored.
+- **Next:** A-02.

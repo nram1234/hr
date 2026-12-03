@@ -4,19 +4,20 @@ Source of truth for the build. Rules: `PROMPT.md` → "Working rules while execu
 Markers: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (reason on the line).
 Prefixes: `S` setup/housekeeping · `A` backend (`hrapp/supabase/`) · `M` mobile (`hrapp/`) · `D` dashboard (`Dashboard/`) · `I` integration · `P2`/`P3` later phases.
 Line format: `ID · title · depends: … · done when: … · files: …`
+Backend file names: `migrations/00NN_x.sql` below is shorthand — real files are `migrations/2026120300NNNN_x.sql` (CLI timestamp format). Run with `hrapp/supabase/scripts/db.mjs` (`migrate`, `test`); "`db reset` clean" = `migrate` succeeds and `test` stays green.
 
 ## Summary
 
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 2 | 2 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 1 | 1 | 0 | 32 |
+| 1 | Backend (A) | 34 | 2 | 0 | 0 | 32 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **143** | **3** | **1** | **0** | **139** |
+| **All** | | **143** | **4** | **0** | **0** | **139** |
 
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
@@ -34,7 +35,7 @@ Known risks / likely blockers (checked 2026-12-03):
 
 Setup
 - [x] A-00 · Toolchain → hosted project `tnznthjsteyqbwwpioiw` via IPv4 session pooler (aws-0-eu-central-1) + Node `pg` client (owner chose this over Docker/CLI) · depends: S-01 · done when: connection OK, required extensions available · files: `hrapp/supabase/.env` (ignored)
-- [~] A-01 · Supabase folder (hand-written `config.toml`, CLI-compatible layout), Node migration/test runner (`scripts/db.mjs`: apply pending migrations tracked in `supabase_migrations.schema_migrations`, run pgTAP files), extensions migration (postgis, pg_cron, pgcrypto, pg_net, pgtap), `.env.example`, README skeleton · depends: A-00 · done when: runner applies migration 0001 on the hosted DB; extensions listed in `pg_extension`; re-run is a no-op · files: `hrapp/supabase/scripts/`, `hrapp/supabase/config.toml`, `migrations/0001_extensions.sql`, `hrapp/supabase/.env.example`, `hrapp/supabase/README.md`
+- [x] A-01 · Supabase folder (hand-written `config.toml`, CLI-compatible layout), Node migration/test runner (`scripts/db.mjs`: apply pending migrations tracked in `supabase_migrations.schema_migrations`, run pgTAP files), extensions migration (postgis, pg_cron, pgcrypto, pg_net, pgtap), `.env.example`, README skeleton · depends: A-00 · done when: runner applies migration 0001 on the hosted DB; extensions listed in `pg_extension`; re-run is a no-op · files: `hrapp/supabase/scripts/`, `hrapp/supabase/config.toml`, `migrations/0001_extensions.sql`, `hrapp/supabase/.env.example`, `hrapp/supabase/README.md`
 
 Schema
 - [ ] A-02 · Enums (work_type, app_role, day_status, check_method, event_result, request_status, cycle_type, cycle_stage) · depends: A-01 · done when: migration applies; enums visible · files: `migrations/0002_enums.sql`

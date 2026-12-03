@@ -1,0 +1,50 @@
+# Supabase project config (CLI-compatible layout, written by hand — the CLI isn't installed yet).
+# Dev/prod run on the hosted project; this file documents the intended settings and lets
+# `supabase link` / `supabase config push` pick them up later.
+
+project_id = "hrapp"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000", "com.nrk.hrapp://login-callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = false   # accounts are created by HR import / invites only
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+# Custom access token hook (A-10) — adds tenant_id, employee_id, roles to the JWT.
+# On the hosted project this must also be enabled in Dashboard → Authentication → Hooks
+# (or via the Management API with SUPABASE_ACCESS_TOKEN).
+# [auth.hook.custom_access_token]
+# enabled = true
+# uri = "pg-functions://postgres/public/custom_access_token_hook"
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"

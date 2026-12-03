@@ -323,3 +323,10 @@ Never edit old entries; add a new one.
 - **Tests:** overview in ar/en × light/dark with the **real** `tenant_today` fixture; error + retry; pending row navigation; family keys.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 36/36 ✓.
 - **Next:** D-10.
+
+## 2026-12-03 · D-10 · Overview: map, alerts, trend, Excel
+
+- **Done:** `AlertsCard` (mock location / repeated absence / device change with the design's colours, opens the employee), `BranchMapCard` (OSM map, one bubble per branch at its branch site with the on-site count + name chip; semantic summary), `TrendCard` (fl_chart stacked bars on time + late for 14 working days, legend, text summary for screen readers), `OverviewExportButton` + `core/export/xlsx.dart` (`buildXlsx`: sheets from rows, RTL sheets for Arabic, browser download) — 3 sheets: today's counters, branches, trend.
+- **Tests:** alerts/trend render from the real fixture; xlsx decoded back (sheet names, Arabic header, 14 trend rows).
+- **Commands:** `flutter analyze` ✓ · `flutter test` 38/38 ✓.
+- **Next:** D-11.

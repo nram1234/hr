@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dashboard/core/data/reference_data.dart';
+import 'package:dashboard/core/export/xlsx.dart';
+import 'package:dashboard/features/overview/presentation/overview_sections.dart';
+import 'package:excel/excel.dart';
 import 'package:dashboard/core/l10n/l10n.dart';
 import 'package:dashboard/core/models/models.dart';
 import 'package:dashboard/features/overview/data/overview_repository.dart';
@@ -72,6 +75,26 @@ void main() {
     await tester.tap(find.text('طلبات إجازة'));
     await tester.pumpAndSettle();
     expect(find.text('leaves page'), findsOneWidget);
+  });
+
+  testWidgets('alerts, branch map and trend render from real data', (tester) async {
+    await setViewSize(tester, const Size(1400, 1600));
+    await tester.pumpWidget(overviewApp());
+    await tester.pumpAndSettle();
+    expect(find.text('طلب تغيير جهاز'), findsOneWidget);
+    expect(find.text('نسبة الحضور · آخر ١٤ يوم عمل'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('في آخر ١٤ يوم عمل')), findsOneWidget);
+  });
+
+  testWidgets('Excel export has 3 sheets with Arabic headers', (tester) async {
+    await tester.pumpWidget(testApp(Builder(builder: (context) {
+      final bytes = buildXlsx(OverviewExportButton.sheets(context.l10n, 'ar', todayFixture(), trendFixture()));
+      final book = Excel.decodeBytes(bytes!);
+      expect(book.tables.keys, containsAll(['لوحة اليوم', 'الفرع']));
+      expect(book.tables['لوحة اليوم']!.rows[1][0]!.value.toString(), 'حاضر');
+      expect(book.tables['نسبة الحضور · آخر ١٤ يوم عمل']!.maxRows, 15);
+      return const SizedBox();
+    })));
   });
 
   test('provider family keys on filters', () {

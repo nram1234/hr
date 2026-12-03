@@ -1,5 +1,6 @@
 import 'package:dashboard/core/data/reference_data.dart';
 import 'package:dashboard/core/models/models.dart';
+import 'package:dashboard/features/auth/domain/session.dart';
 import 'package:dashboard/features/auth/presentation/session_provider.dart';
 import 'package:dashboard/features/employees/data/employees_repository.dart';
 import 'package:dashboard/features/employees/presentation/employees_page.dart';
@@ -45,8 +46,8 @@ const _rows = [
       locale: locale,
       brightness: brightness,
       overrides: [
-        sessionProvider.overrideWith(() => _FixedSession(readOnly ? execSession : hrSession)),
-        employeePageProvider.overrideWith((ref, q) async => EmployeePage(rows: _rows, total: 168)),
+        sessionProvider.overrideWith(() => FixedSession(readOnly ? execSession : hrSession)),
+        employeePageProvider.overrideWith((ref, q) async => const EmployeePage(rows: _rows, total: 168)),
         departmentsProvider.overrideWith((ref) async => const [Department(id: 'd1', tenantId: 't', nameAr: 'الموبايل', nameEn: 'Mobile')]),
         branchesProvider.overrideWith((ref) async => const [Branch(id: 'b1', tenantId: 't', nameAr: 'المقر')]),
         shiftsProvider.overrideWith((ref) async => const [Shift(id: 's1', tenantId: 't', nameAr: 'صباحي ٩–٥', nameEn: 'Morning 9–5')]),
@@ -57,11 +58,11 @@ const _rows = [
   );
 }
 
-class _FixedSession extends SessionController {
-  _FixedSession(this.value);
-  final dynamic value;
+class FixedSession extends SessionController {
+  FixedSession(this.value);
+  final AppSession? value;
   @override
-  build() => value;
+  AppSession? build() => value;
 }
 
 void main() {

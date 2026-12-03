@@ -32,3 +32,10 @@ Never edit old entries; add a new one.
 - **Files:** `hrapp/supabase/{config.toml,.env.example,.gitignore,README.md}`, `scripts/{db.mjs,package.json,package-lock.json}`, `migrations/20261203000001_extensions.sql`, `tests/01_smoke.test.sql`.
 - **Commands:** `npm install` ✓ · `node db.mjs migrate` → applied ✓ · `node db.mjs test` → 1/1 files, 5 assertions ✓ · second `migrate` → "up to date" ✓ · deliberately failing test file → reported `not ok 2`, exit 1 ✓. `.env` and `node_modules` confirmed ignored.
 - **Next:** A-02.
+
+## 2026-12-03 · A-02 · Enums
+
+- **Done:** 8 enums in `public` (work_type, app_role, day_status, check_method, event_result, request_status, cycle_type, cycle_stage) + pgTAP `tests/02_enums.test.sql` (exact labels/order). Note: test file numbers in TASKS are indicative; real files are numbered in creation order.
+- **Files:** `migrations/20261203000002_enums.sql`, `tests/02_enums.test.sql`.
+- **Commands:** `node db.mjs migrate` ✓ · `node db.mjs test` → 2/2 files, 13 assertions ✓.
+- **Next:** A-03.

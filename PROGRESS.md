@@ -293,3 +293,12 @@ Never edit old entries; add a new one.
 - **Files:** `Dashboard/lib/core/models/*`, `Dashboard/build.yaml`, `Dashboard/test/models/models_test.dart`, `Dashboard/test/fixtures/*`, `{Dashboard,hrapp}/docs/SHARED_MODELS.md`, `hrapp/supabase/migrations/2026120300002{7,8}_*.sql`, `tests/28_function_allowlist.test.sql`, `hrapp/docs/BACKEND_API.md`.
 - **Commands:** `build_runner build` ✓ · `flutter analyze` ✓ · `flutter test` 9/9 ✓ · backend `test` 28/28 files, 518 assertions ✓.
 - **Next:** D-06.
+
+## 2026-12-03 · D-06 · Dashboard core widgets (+ web tokens)
+
+- **Tokens added (both projects, kept identical — sync check passes):** `space/28`, `radius/webControl 12`, `radius/webTile 16`, `radius/webCard 20`, `size/webControlHeight 42`, `size/webContentMax 1440` in `design/tokens.json` + `HrSpace.s28`, `HrRadius.webControl/webTile/webCard`, `HrSize.webControl/webContentMax` (values from the web designs). tokens.json was re-serialised (formatting-only diff besides the new keys).
+- **Widgets (`lib/core/widgets/`):** HrCard (+title/trailing), HrPageHeader, HrKpiTile (single semantic label), HrDot, HrStatusChip + HrTone + label/tone extensions for DayStatus / RequestStatus / WorkType / TenantStatus, HrAsync (loading/error/data), HrSkeleton, HrEmpty, HrError (retry), HrNoAccess, showHrSnack, HrPrimaryButton, HrControlButton, HrSearchField (300 ms debounce), HrFilterDropdown, HrSegmented, HrTabs, HrDataTable (DataTable2: sticky header, horizontal scroll, sort, selection), HrPager (25/50/100), HrAvatar (initials), showHrConfirm (optional/required note), HrMap (OSM tiles, geofence circles, check-in points, attribution).
+- **Tests:** `test/helpers.dart` (ar/en × light/dark variants, test app); widgets render in all 4 variants without exceptions; KPI semantics; initials.
+- **Deviation:** card padding uses `HrSpace.s16` (design 18 px) to stay on tokens.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 15/15 ✓ · theme sync ✓.
+- **Next:** D-07.

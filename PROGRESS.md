@@ -309,3 +309,10 @@ Never edit old entries; add a new one.
 - **Tests:** redirect rules + JWT parsing (5); shell at 1400/1000/600 px, RTL sidebar on the right, LTR on the left (4).
 - **Commands:** `flutter analyze` ✓ · `flutter test` 24/24 ✓.
 - **Next:** D-08.
+
+## 2026-12-03 · D-08 · Dashboard auth screens
+
+- **Done:** `AuthRepository` split into interface + `SupabaseAuthRepository` (testable). `LoginPage` (company code — remembered per browser, email, password with show/hide + tooltip, validation, Arabic/English error messages for unknown company / wrong credentials / account of another company, redirect to `from`), Super Admin login at `/sa/login` (no company code; non-admins rejected), `ForgotPasswordPage` (reset link → `/set-password`, same message whether or not the email exists), `SetPasswordPage` (invite / recovery, min 8 chars). Invite/recovery links (`#…type=invite|recovery`) force the set-password step. Language switch on auth pages. Session timeout = 30-min idle sign-out (D-07) + Supabase token refresh; sign-out clears caches because data providers watch `sessionProvider`.
+- **Tests:** validation, unknown company (ar), wrong password (en), success stores session + company code, password toggle (`test/fakes.dart` fake repository).
+- **Commands:** `flutter analyze` ✓ · `flutter test` 29/29 ✓.
+- **Next:** D-09.

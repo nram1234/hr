@@ -31,6 +31,11 @@ class SessionController extends Notifier<AppSession?> {
       state = repo.current;
     });
     ref.onDispose(() => _sub?.cancel());
+    // Invite / recovery links land with #…type=invite|recovery → the user must choose a password first.
+    final fragment = Uri.base.fragment;
+    if (fragment.contains('type=invite') || fragment.contains('type=recovery')) {
+      Future.microtask(() => ref.read(passwordSetupProvider.notifier).set(true));
+    }
     return repo.current;
   }
 

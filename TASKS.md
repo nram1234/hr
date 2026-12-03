@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 7 | 0 | 0 | 20 |
+| 3 | Dashboard MVP (D) | 27 | 8 | 0 | 0 | 19 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **40** | **0** | **1** | **105** |
+| **All** | | **146** | **41** | **0** | **1** | **104** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -151,7 +151,7 @@ Foundation
 - [x] D-05 · Define shared Freezed models first in Dashboard (same names/JSON keys for hrapp) + `docs/SHARED_MODELS.md` in both · depends: A-32 · done when: models parse real API fixtures; round-trip tests pass · files: `Dashboard/lib/features/*/domain`, `Dashboard/docs/SHARED_MODELS.md`
 - [x] D-06 · Core widgets: HrPageHeader, HrKpiTile, HrDataTable, HrFilterBar, HrStatusChip, HrMapCard, Empty/Error/Skeleton/permission-denied, HrConfirmDialog · depends: D-03 · done when: widget tests ar/en light/dark · files: `Dashboard/lib/core/widgets/`
 - [x] D-07 · Router + guards (auth, role, tenant; "no access" page for employees; `/sa/*`) + AppShell + Sidebar (HR & SA modes; full ≥1200 / rail 800–1199 / drawer <800) · depends: D-06 · done when: matches `Sidebar.dc.html`; guard tests · files: `Dashboard/lib/app/`
-- [ ] D-08 · Auth: login (company code + email + password), forgot password, invite acceptance, session timeout/refresh, sign-out clears caches · depends: D-07, A-26 · done when: widget + provider tests · files: `Dashboard/lib/features/auth/`
+- [x] D-08 · Auth: login (company code + email + password), forgot password, invite acceptance, session timeout/refresh, sign-out clears caches · depends: D-07, A-26 · done when: widget + provider tests · files: `Dashboard/lib/features/auth/`
 
 Pages
 - [ ] D-09 · Overview data + 7 KPI tiles + "مستني موافقتك" counters + branch/department filters (query params) · depends: D-07, A-23 · done when: matches `Overview.dc.html` top half; provider tests · files: `features/overview/`

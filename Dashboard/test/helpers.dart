@@ -22,6 +22,9 @@ Future<void> setUpTestEnv() async {
   await initializeDateFormatting('en');
 }
 
+/// Text scale applied by [testApp] (set per test for accessibility checks).
+double testTextScale = 1;
+
 Widget testApp(
   Widget child, {
   Locale locale = const Locale('ar'),
@@ -33,7 +36,7 @@ Widget testApp(
       retry: (_, _) => null,
       overrides: overrides,
       child: MediaQuery(
-        data: MediaQueryData(size: size),
+        data: MediaQueryData(size: size, textScaler: TextScaler.linear(testTextScale)),
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: locale,

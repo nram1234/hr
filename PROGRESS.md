@@ -442,3 +442,11 @@ Never edit old entries; add a new one.
 - **Tests:** list in 4 variants with the real `sa_list_tenants` fixture (no employee emails shown), status filter in URL, detail status action with confirmation, create validation.
 - **Commands:** `tool/dash_check.sh` → analyze ✓, 117/117 tests ✓, theme sync ✓.
 - **Next:** D-26.
+
+## 2026-12-03 · D-26 · Responsive / a11y pass, release build, deployment notes
+
+- **Correction:** the D-25 entry said 117 tests; the actual count was 113.
+- **Done:** `test/responsive_test.dart` renders overview, employees, profile, leaves, settings/sites, reports and Super Admin at **600 px and 1000 px** in Arabic and English, plus each page with **1.3× text** (`testTextScale` hook in `testApp`) — no layout exceptions (35 cases). Release builds: `flutter build web --release` (main.dart.js 4.5 MB / 1.30 MB gzip) and `--wasm` (main.dart.wasm 4.1 MB / 1.43 MB gzip, JS + CanvasKit fallback kept); bundled Readex Pro 0.27 MB. `Dashboard/README.md`: run, demo logins, checks, build, measured sizes, deploy (SPA rewrites for Netlify/Vercel/Firebase/nginx, cache headers, wasm MIME + COOP/COEP, Supabase redirect URLs, secrets). `web/_redirects` for Netlify.
+- **Accessibility already in place:** semantic labels on KPI tiles, chips, nav items (selected), calendar days, charts (text summaries), icon buttons (tooltips), headers marked as headers; status always dot + word; RTL/LTR mirrored layouts.
+- **Commands:** `tool/dash_check.sh` → analyze ✓, 148/148 tests ✓, theme sync ✓; both release builds ✓.
+- **Next:** D-27 (Step 3 wrap).

@@ -782,5 +782,22 @@
       "used": {},
       "available": {}
     }
-  }
+  },
+  "saCountryEG": "مصر",
+  "saCountrySA": "السعودية",
+  "saCountryAE": "الإمارات",
+  "saCountryKW": "الكويت",
+  "saCountryQA": "قطر",
+  "saCountryBH": "البحرين",
+  "saCountryOM": "عُمان",
+  "saCountryJO": "الأردن",
+  "saRenewsOn": "يتجدد {date}",
+  "@saRenewsOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "saSuspended": "اتوقف",
+  "saInviteAdmin": "ابعت دعوة لمسؤول الشركة",
+  "saKpiOpenTickets": "تذاكر دعم مفتوحة"
 }

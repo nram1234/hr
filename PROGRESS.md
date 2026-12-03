@@ -434,3 +434,11 @@ Never edit old entries; add a new one.
 - **Tests:** builder rules; lateness report in 4 variants (insight sentence, catalog "soon" badges); department filter; English balances; xlsx header + rows.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 106/106 ✓.
 - **Next:** D-25.
+
+## 2026-12-03 · D-25 · Super Admin (tenants)
+
+- **Done:** `sa_repository.dart` (`saTenantsProvider(search, status)`, `saTenantDetailProvider(id)`, `plansProvider`, `SaActions`: create tenant, invite the company admin via `invite-employees` tenant-admin mode (404 → "not available yet"), set status, change plan). `TenantsPage` (design: 4 KPIs, search + status segmented in the URL, table: company + code · country, plan, seats used bar (warning colour ≥ 95 %), status chip, renewal / trial end / suspended, manage). `TenantDetailPage` (code · country · timezone, status chip, change plan dialog (seats within plan limit server-side), suspend (reason required) / activate, counts, 90-day usage line chart, own support grants or "no access granted — employee data is not visible"). `CreateTenantDialog` (name, English name, code, country → timezone, plan, trial days, admin name + email; duplicate code message) → then "send the admin invite". All `_soon` placeholders removed from `pages.dart`. New ARB keys (countries, renewal, invite admin). `tool/dash_check.sh` gate (analyze + tests + theme sync) now used before commits.
+- **Found:** tenants can't be deleted (append-only audit log references them) → documented as Q26; tenants are cancelled instead. No live tenant created for that reason (RPC covered by pgTAP A-27).
+- **Tests:** list in 4 variants with the real `sa_list_tenants` fixture (no employee emails shown), status filter in URL, detail status action with confirmation, create validation.
+- **Commands:** `tool/dash_check.sh` → analyze ✓, 117/117 tests ✓, theme sync ✓.
+- **Next:** D-26.

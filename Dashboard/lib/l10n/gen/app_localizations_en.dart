@@ -1584,4 +1584,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportsUsedOfAvailable(Object used, Object available) {
     return '$used used · $available left';
   }
+
+  @override
+  String get saCountryEG => 'Egypt';
+
+  @override
+  String get saCountrySA => 'Saudi Arabia';
+
+  @override
+  String get saCountryAE => 'UAE';
+
+  @override
+  String get saCountryKW => 'Kuwait';
+
+  @override
+  String get saCountryQA => 'Qatar';
+
+  @override
+  String get saCountryBH => 'Bahrain';
+
+  @override
+  String get saCountryOM => 'Oman';
+
+  @override
+  String get saCountryJO => 'Jordan';
+
+  @override
+  String saRenewsOn(Object date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get saSuspended => 'Suspended';
+
+  @override
+  String get saInviteAdmin => 'Send the admin invite';
+
+  @override
+  String get saKpiOpenTickets => 'Open support tickets';
 }

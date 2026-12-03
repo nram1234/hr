@@ -40,3 +40,4 @@ Answers change the build. Until answered, the prompts use the **default** in the
 | Q23 | Suspended tenant / suspended employee | Token has no tenant claims → no data access (both apps show "no access"). |
 | Q24 | Missing check-out auto-close time | Shift end + 4 h (flexible / no shift: local midnight + 4 h). |
 | Q25 | Seeded holidays and leave days | Seed values only (Egypt 2026–27, Islamic dates approximate) — HR/legal must confirm. |
+| Q26 | Deleting a tenant | Not possible by design: the append-only audit log references the tenant, so a delete is refused. Tenants are **cancelled** (`sa_set_tenant_status`), not deleted. A GDPR-style purge would need a dedicated, audited platform procedure. |

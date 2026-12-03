@@ -2989,6 +2989,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{used} مستخدم · {available} متاح'**
   String reportsUsedOfAvailable(Object used, Object available);
+
+  /// No description provided for @saCountryEG.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصر'**
+  String get saCountryEG;
+
+  /// No description provided for @saCountrySA.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعودية'**
+  String get saCountrySA;
+
+  /// No description provided for @saCountryAE.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإمارات'**
+  String get saCountryAE;
+
+  /// No description provided for @saCountryKW.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكويت'**
+  String get saCountryKW;
+
+  /// No description provided for @saCountryQA.
+  ///
+  /// In ar, this message translates to:
+  /// **'قطر'**
+  String get saCountryQA;
+
+  /// No description provided for @saCountryBH.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحرين'**
+  String get saCountryBH;
+
+  /// No description provided for @saCountryOM.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُمان'**
+  String get saCountryOM;
+
+  /// No description provided for @saCountryJO.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأردن'**
+  String get saCountryJO;
+
+  /// No description provided for @saRenewsOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتجدد {date}'**
+  String saRenewsOn(Object date);
+
+  /// No description provided for @saSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوقف'**
+  String get saSuspended;
+
+  /// No description provided for @saInviteAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت دعوة لمسؤول الشركة'**
+  String get saInviteAdmin;
+
+  /// No description provided for @saKpiOpenTickets.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذاكر دعم مفتوحة'**
+  String get saKpiOpenTickets;
 }
 
 class _AppLocalizationsDelegate

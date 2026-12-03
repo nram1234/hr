@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 3 | 3 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 12 | 0 | 0 | 22 |
+| 1 | Backend (A) | 34 | 13 | 0 | 0 | 21 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
-| 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
-| 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **15** | **0** | **0** | **129** |
+| 5a | Phase 2 (P2) | 0 | 0 | 0 | 0 | 0 |
+| 5b | Phase 3 (P3) | 0 | 0 | 0 | 0 | 0 |
+| **All** | | **110** | **16** | **0** | **0** | **94** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -56,7 +56,7 @@ Schema
 Security
 - [x] A-10 · Auth helpers (`auth_tenant_id`, `auth_employee_id`, `has_role`, `is_manager_of`, `is_super_admin`) + custom access token hook (tenant_id, employee_id, roles) registered in config.toml · depends: A-03 · done when: a test user's JWT contains the 3 claims; helpers return them · files: `migrations/0010_auth_helpers.sql`, `config.toml`
 - [x] A-11 · pgTAP harness: test helpers to create users per role/tenant and impersonate (`set local role` + `request.jwt.claims`) · depends: A-10 · done when: `supabase test db` runs a smoke test green · files: `supabase/tests/00_helpers.sql`, `tests/01_smoke.test.sql`
-- [ ] A-12 · RLS core tables (tenants, branches, departments, employees, user_roles, shifts, employee_shifts, sites, devices, location_consents) · depends: A-04, A-11 · done when: policies exist for every op; quick pgTAP checks pass · files: `migrations/0011_rls_core.sql`
+- [x] A-12 · RLS core tables (tenants, branches, departments, employees, user_roles, shifts, employee_shifts, sites, devices, location_consents) · depends: A-04, A-11 · done when: policies exist for every op; quick pgTAP checks pass · files: `migrations/0011_rls_core.sql`
 - [ ] A-13 · RLS attendance + location privacy (raw lat/lng only for self, direct manager, HR — via column privileges / secured view) · depends: A-05, A-12 · done when: pgTAP: employee can't read colleague coords; manager direct reports only; HR whole tenant · files: `migrations/0012_rls_attendance.sql`, `tests/03_location_privacy.test.sql`
 - [ ] A-14 · RLS leaves, work, evaluations · depends: A-06, A-07, A-08, A-12 · done when: policies for every op; pgTAP role checks pass · files: `migrations/0013_rls_leaves_work_eval.sql`
 - [ ] A-15 · RLS platform/comms; Super Admin (tenants/subscriptions/usage only); `support_access_grants` (time-boxed, scoped, every read audited) · depends: A-09, A-12 · done when: pgTAP: Super Admin can't read employees without grant, can with active grant, read is logged · files: `migrations/0014_rls_platform.sql`, `tests/04_super_admin.test.sql`

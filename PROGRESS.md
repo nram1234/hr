@@ -117,3 +117,11 @@ Never edit old entries; add a new one.
 - **Owner:** "finish everything related to the web and the dashboard". Re-ordered in `TASKS.md` (Execution order block): dashboard-relevant backend first, then Step 3 before Step 2; shared models/ARB defined first in Dashboard and mirrored to mobile later. A-19, A-25, A-28 deferred to the mobile step.
 - **Done:** `disable_signup: true` on the hosted project via Management API (matches `config.toml` and Q15: accounts only via HR import/invite).
 - **Next:** A-12.
+
+## 2026-12-03 · A-12 · RLS core tables
+
+- **Done:** policies on plans, tenants, platform_admins, branches, departments, employees, user_roles, shifts, sites, employee_shifts, employee_sites, devices, location_consents. Employees: self / direct manager / HR / executive. **New view `employee_directory`** (names, job title, dept, branch, manager, work type, avatar; no email/phone; caller's tenant only) for team calendar, project members, pickers. Column privileges: tenants plan/status/trial not client-writable; employees.user_id not client-writable; sites.qr_secret not readable/writable. user_roles managed by company_admin only (HR reads). Devices read-only for clients (RPCs in A-20). Super Admin reads tenants, no employees.
+- **Also:** `tool/tasks.py` (set marker + recompute TASKS summary from markers).
+- **Files:** `migrations/20261203000011_rls_core.sql`, `tests/12_rls_core.test.sql`, `tool/tasks.py`.
+- **Commands:** `migrate` ✓ · `test` → 12/12 files, 127 assertions ✓ (first run: data-modifying CTE inside `is()` not allowed → rewrote check).
+- **Next:** A-13.

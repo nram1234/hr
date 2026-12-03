@@ -89,3 +89,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000009_platform.sql`, `tests/09_platform_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 9/9 files, 87 assertions ✓.
 - **Next:** A-10 (auth helpers + custom access token hook — hosted project needs the hook enabled in Dashboard → Authentication → Hooks, or a SUPABASE_ACCESS_TOKEN).
+
+## 2026-12-03 · A-10 · Auth helpers + custom access token hook
+
+- **Done:** `auth_tenant_id()`, `auth_employee_id()`, `auth_roles()`, `has_role()`, `has_any_role()`, `is_hr()` (hr or company_admin) read JWT claims; `is_manager_of()` (direct reports, same tenant) and `is_super_admin()` are security definer table lookups. `custom_access_token_hook(event)` adds tenant_id, employee_id, roles (+ implicit `employee`), platform_admin; no tenant claims for suspended employees or suspended/cancelled tenants (**assumption**). Execute granted only to `supabase_auth_admin`. `config.toml` hook block enabled.
+- **New task:** S-03 `[!]` — enabling the hook on the hosted project needs the owner (access token or dashboard).
+- **Files:** `migrations/20261203000010_auth_helpers.sql`, `tests/10_auth_helpers.test.sql`, `config.toml`, `TASKS.md`.
+- **Commands:** `migrate` ✓ · `test` → 10/10 files, 100 assertions ✓.
+- **Next:** A-11.

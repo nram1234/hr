@@ -41,9 +41,9 @@ enable_confirmations = false
 # Custom access token hook (A-10) — adds tenant_id, employee_id, roles to the JWT.
 # On the hosted project this must also be enabled in Dashboard → Authentication → Hooks
 # (or via the Management API with SUPABASE_ACCESS_TOKEN).
-# [auth.hook.custom_access_token]
-# enabled = true
-# uri = "pg-functions://postgres/public/custom_access_token_hook"
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
 
 [edge_runtime]
 enabled = true

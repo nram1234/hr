@@ -125,3 +125,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000011_rls_core.sql`, `tests/12_rls_core.test.sql`, `tool/tasks.py`.
 - **Commands:** `migrate` ✓ · `test` → 12/12 files, 127 assertions ✓ (first run: data-modifying CTE inside `is()` not allowed → rewrote check).
 - **Next:** A-13.
+
+## 2026-12-03 · A-13 · RLS attendance + location privacy
+
+- **Done:** policies for attendance_events, attendance_days, regularization_requests, site_visits (read: self / direct manager / HR / executive; no client DML — RPCs only), presence_status (self insert/update; team/HR read). `attendance_events.position` column not granted to clients; **new view `attendance_event_locations`** (lat/lng decoded) filtered to self, direct manager, HR. Executive: attendance yes, coordinates no.
+- **Risk noted:** Realtime may broadcast full rows; LiveAttendance (D-16) will subscribe for change notifications and fetch coordinates from the view — verify column filtering then.
+- **Files:** `migrations/20261203000012_rls_attendance.sql`, `tests/13_location_privacy.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 13/13 files, 140 assertions ✓.
+- **Next:** A-14.

@@ -213,3 +213,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000022_platform_rpcs.sql`, `tests/24_platform_rpcs.test.sql`, `functions/invite-employees/index.ts`.
 - **Commands:** dry-run 12/12; `status` → applied; `test` → 24/24 files, 483 assertions ✓.
 - **Next:** A-30.
+
+## 2026-12-03 · A-30 · Realtime + Storage
+
+- **Done:** `supabase_realtime` publishes `attendance_events` **with a column list excluding `position`**, `attendance_days`, `notifications` (RLS applies to subscribers). Private buckets attachments (10 MB, pdf/images), visit-photos (1 MB), signatures (512 KB), avatars (2 MB), tenant-assets (2 MB). Path `<tenant>/<employee>/<file>`; helpers `storage_tenant()` / `storage_employee()`; employee files: read owner/direct manager/HR (avatars: whole tenant), write owner or HR; tenant-assets: tenant reads, HR/company admin writes.
+- **Files:** `migrations/20261203000023_realtime_storage.sql`, `tests/25_realtime_storage.test.sql`.
+- **Commands:** probe (storage policies + publication column lists allowed for postgres) ✓; dry-run 11/11; `migrate` ✓; `test` → 25/25 files ✓.
+- **Next:** A-24 (auto scores, cheap) then A-29, A-31.

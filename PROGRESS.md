@@ -228,3 +228,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000024_cron_attendance.sql`, `tests/26_cron_attendance.test.sql`.
 - **Commands:** dry-run 9/9; `migrate` ✓; `test` → 26/26 files ✓; cron job listed.
 - **Next:** A-29.
+
+## 2026-12-03 · A-29 · Daily jobs
+
+- **Done:** `job_runs` (internal, RLS no policies) + `_job_once()`; `purge_location_data(now)` (per-tenant `location_retention_days`, keeps distance/site/result); `snapshot_usage(tenant, date)`; `leave_entitlement(type, hired_at, year)` (service-year tiers else per_year); `open_leave_year(tenant, year)` (yearly types full entitlement, monthly types 0, carry-over ≤ carry_over_max); `accrue_month()` (+per_year/12 for monthly types); `expire_carried(tenant, local_date)` (after expires_after_months; consumed days kept; idempotent); `run_daily_jobs(now)` (once per tenant per local day/month/year); pg_cron `hr-daily-jobs` hourly at :05.
+- **Files:** `migrations/20261203000025_cron_daily.sql`, `tests/27_cron_daily.test.sql`.
+- **Commands:** dry-run 11/11; `migrate` ✓; `test` → 27/27 files ✓.
+- **Next:** A-31 (seed).

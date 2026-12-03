@@ -345,3 +345,11 @@ Never edit old entries; add a new one.
 - **Tests:** validation, hybrid days (no Fri/Sat) + toggling, field sites, English labels.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 49/49 ✓.
 - **Next:** D-13.
+
+## 2026-12-03 · D-13 · Import from Excel
+
+- **Done:** `domain/import_parser.dart` (template columns key ↔ Arabic ↔ English; parses the first sheet, accepts Arabic/English/key headers, reports unknown headers, normalises dates/numbers, skips blank rows; template with an example row). `ImportDialog`: 1) download template (xlsx, RTL in Arabic) 2) pick .xlsx (file_picker 13 API) 3) server dry run `import_employees(rows, true)` → counts + per-row errors translated (row · column · reason), commit enabled only when valid → `import_employees(rows, false)` → "send invites now".
+- **Live check (HR, hosted):** dry run of a valid template row + a bad row → `valid 1`, errors `duplicate email` and `manager not_found` on row 2.
+- **Tests:** Arabic template round trip; English/key headers, numeric phone, blank rows, unknown header; dialog steps + disabled import before validation.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 52/52 ✓.
+- **Next:** D-14.

@@ -235,3 +235,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000025_cron_daily.sql`, `tests/27_cron_daily.test.sql`.
 - **Commands:** dry-run 11/11; `migrate` ✓; `test` → 27/27 files ✓.
 - **Next:** A-31 (seed).
+
+## 2026-12-03 · A-31 · Seed
+
+- **Done:** `hrapp/supabase/seed.sql` (idempotent: md5-derived ids + on conflict) + `node db.mjs seed [--dry]` (password from `SEED_PASSWORD` in `.env`, generated locally, never committed). Data: 4 plans; نايل تك (3 branches, 4 client sites, 7 departments, 3 shifts incl. flexible, 19 people from the designs with roles, devices, managers, hybrid schedules, Nour's pending device, field site assignments, consents), Egypt holidays 2026–27 (approximate, seed only), 8 leave types + 2026 balances, the HRLeaves/Leaves requests (Ahmed 13–15 Dec pending HR, Reem, Mahmoud comp-off, Karim pending manager, Sara on leave), ~3 weeks of generated attendance relative to today (Islam repeated absences, Ahmed's missing check-out + pending regularization), today's check-ins from the designs (only times already passed; Mona out-of-zone pending, Youssef mock rejected, Sherif offline late upload, Nour remote + daily plan), 5 projects + members + timesheets, Nov evaluation published (Ahmed 87), usage snapshots, subscriptions/invoices for 7 tenants, مجموعة الريادة with 2 users, Super Admin `sa@hrsaas.test`. Emails use `@niletech.test` (designs show nile-tech.com) to never mail a real domain.
+- **Verified:** seed applied twice (idempotent); real sign-in as hala.ramadan@niletech.test → `rpc/tenant_today` returns 19 employees, KPI counts, 3 alert types, pending counters.
+- **Files:** `hrapp/supabase/seed.sql`, `scripts/db.mjs`, `.env.example`.
+- **Commands:** `seed --dry` ✓, `seed` ×2 ✓, `test` → 27/27 files ✓.
+- **Next:** A-32 (BACKEND_API.md + README).

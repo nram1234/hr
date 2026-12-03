@@ -9,6 +9,7 @@
 //   node db.mjs migrate           # apply pending migrations, one transaction each
 //   node db.mjs test [file…]      # run pgTAP files in ../tests (default: all *.sql), each rolled back
 //   node db.mjs sql "<query>"     # run an ad-hoc query and print rows
+//   node db.mjs seed [--dry]      # run ../seed.sql (SEED_PASSWORD from .env); --dry rolls back
 //
 // Connection settings come from ../.env (gitignored): SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD,
 // SUPABASE_DB_HOST (session pooler, IPv4). DATABASE_URL overrides all of them if set.
@@ -216,10 +217,29 @@ async function sql(query) {
   });
 }
 
+async function seed(dry) {
+  const env = { ...loadEnv(path.join(root, '.env')), ...process.env };
+  if (!env.SEED_PASSWORD) throw new Error('Missing SEED_PASSWORD in hrapp/supabase/.env');
+  const sql = fs.readFileSync(path.join(root, 'seed.sql'), 'utf8');
+  await withClient(async (c) => {
+    try {
+      await c.query('begin');
+      await c.query("select set_config('seed.password', $1, true)", [env.SEED_PASSWORD]);
+      await c.query(sql);
+      await c.query(dry ? 'rollback' : 'commit');
+      console.log(dry ? 'seed ok (dry run, rolled back)' : 'seed applied');
+    } catch (e) {
+      await c.query('rollback').catch(() => {});
+      console.error(formatPgError(e, sql));
+      process.exitCode = 1;
+    }
+  });
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
-const commands = { status, migrate, test: () => test(rest), sql: () => sql(rest.join(' ')) };
+const commands = { status, migrate, test: () => test(rest), sql: () => sql(rest.join(' ')), seed: () => seed(rest.includes('--dry')) };
 if (!commands[cmd]) {
-  console.log('usage: node db.mjs <status|migrate|test [file…]|sql "<query>">');
+  console.log('usage: node db.mjs <status|migrate|test [file…]|sql "<query>"|seed [--dry]>');
   process.exit(cmd ? 1 : 0);
 }
 commands[cmd]().catch((e) => {

@@ -183,3 +183,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000018_leave_preview.sql`, `tests/20_leave_preview.test.sql` (reproduces the LeaveRequest design: 13–15 Dec, 14 → 11, Sara conflict, team 4 of 6, minimum 4).
 - **Commands:** dry-run caught `text[] || 'literal'` ambiguity → `array_append`; `migrate` ✓; `test` → 20/20 files ✓.
 - **Next:** A-22.
+
+## 2026-12-03 · A-22 · Leave flow
+
+- **Done:** `submit_leave_request()` (re-runs preview server-side, enforces attachment, status pending_manager / pending_hr when no manager, reserves pending), `decide_leave_request()` (manager at pending_manager; HR at any pending; requester can't decide own; types needing HR go manager → pending_hr → approved; approve moves pending → used and marks working days `leave` in attendance_days unless checked in; reject releases pending), `hr_bulk_decide_leaves(ids, approve)` (only pending_hr; returns decided/skipped), `cancel_leave_request()` (own, pending only, releases pending). Internal helpers `_leave_balance_move`, `_leave_mark_days`.
+- **Files:** `migrations/20261203000019_leave_flow.sql`, `tests/21_leave_flow.test.sql`.
+- **Commands:** dry-runs (test-only issues: `(f()).*` evaluated the function per column; temp table grant) → 20/20; `migrate` ✓; `test` → 21/21 files ✓.
+- **Next:** A-23.

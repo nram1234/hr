@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 3 | 3 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 21 | 0 | 0 | 13 |
+| 1 | Backend (A) | 34 | 22 | 0 | 0 | 12 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **24** | **0** | **0** | **120** |
+| **All** | | **144** | **25** | **0** | **0** | **119** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -70,7 +70,7 @@ Attendance logic
 
 Leaves
 - [x] A-21 · Working-days function (weekend from tenant + holidays, half day) + `leave_request_preview` (balance after, team overlap, department `min_presence`, approval path) · depends: A-14 · done when: pgTAP: weekend/holiday exclusion, conflicts detected · files: `migrations/0018_leave_preview.sql`, `tests/10_leave_days.test.sql`
-- [ ] A-22 · `submit_leave_request`, `decide_leave_request` (manager → HR if type requires), `cancel_leave_request` (pending only); atomic `pending`/`used` balance updates; attendance_days marked `leave` · depends: A-21 · done when: pgTAP: balance never negative, path correct, cancel restores pending · files: `migrations/0019_leave_flow.sql`, `tests/11_leave_flow.test.sql`
+- [x] A-22 · `submit_leave_request`, `decide_leave_request` (manager → HR if type requires), `cancel_leave_request` (pending only); atomic `pending`/`used` balance updates; attendance_days marked `leave` · depends: A-21 · done when: pgTAP: balance never negative, path correct, cancel restores pending · files: `migrations/0019_leave_flow.sql`, `tests/11_leave_flow.test.sql`
 
 Aggregates, comms, import
 - [ ] A-23 · `team_today(manager)`, `tenant_today(branch?, department?)`, `tenant_trend(days)` (on-time vs late), pending-approval counters · depends: A-18, A-22 · done when: pgTAP on seeded fixtures returns expected counts; RLS respected · files: `migrations/0020_aggregates.sql`, `tests/12_aggregates.test.sql`

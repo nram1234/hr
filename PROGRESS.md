@@ -140,3 +140,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000013_rls_leaves_work_eval.sql`, `tests/14_rls_leaves_work_eval.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 14/14 files, 156 assertions ✓.
 - **Next:** A-15.
+
+## 2026-12-03 · A-15 · RLS platform + Super Admin support access
+
+- **Done:** subscriptions/invoices/usage: company admin (own tenant) + Super Admin read, no client DML. Notifications: own only, client can only set `read_at`. Push tokens: own. Audit log: HR/company admin read own tenant; Super Admin reads platform-level rows; no client writes. Support grants: company admin creates/revokes (revoked_at/by only), Super Admin sees grants to self. **Super Admin never reads tenant tables directly**: `has_support_grant()` + `support_read(tenant, scope, limit)` (security definer; employees / attendance / leaves / settings; active, unrevoked, in-scope grant required; each call audited with grant id + row count).
+- **Files:** `migrations/20261203000014_rls_platform.sql`, `tests/15_super_admin.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 15/15 files, 169 assertions ✓.
+- **Next:** A-16.

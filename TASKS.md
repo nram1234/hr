@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
-| 1 | Backend (A) | 34 | 24 | 0 | 0 | 10 |
+| 1 | Backend (A) | 34 | 25 | 0 | 0 | 9 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **145** | **27** | **0** | **1** | **117** |
+| **All** | | **145** | **28** | **0** | **1** | **116** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -78,7 +78,7 @@ Aggregates, comms, import
 - [ ] A-24 · `compute_auto_scores(cycle)` (discipline from attendance; project score from on-time delivery + hours vs budget) · depends: A-08, A-18 · done when: pgTAP on fixture data returns expected scores · files: `migrations/0021_auto_scores.sql`, `tests/13_auto_scores.test.sql`
 - [ ] A-25 · `notify` Edge Function (writes `notifications`, FCM HTTP v1 via `FCM_SERVICE_ACCOUNT`), `register_push_token` RPC, DB triggers → notify on leave decision / exception / regularization · depends: A-19, A-22 · done when: Deno test with mocked FCM passes; notification rows created by triggers (FCM send verified when secret exists) · files: `supabase/functions/notify/`, `migrations/0022_notifications.sql`
 - [x] A-26 · Public `tenant_by_code(code)` RPC (login) + `employees-import` Edge Function (validate rows, dry-run errors, commit, invite emails via Auth admin, user_roles) · depends: A-19 · done when: Deno tests: dry-run returns row errors; commit creates employees + invites; duplicate rows rejected · files: `supabase/functions/employees-import/`, `migrations/0023_tenant_lookup.sql`
-- [ ] A-27 · Platform RPCs: `sa_create_tenant` (+ admin invite), `sa_list_tenants` (usage, seats), support grant create/revoke · depends: A-15, A-26 · done when: pgTAP: only platform admin can call; no employee data returned · files: `migrations/0024_platform_rpcs.sql`, `tests/14_platform_rpcs.test.sql`
+- [x] A-27 · Platform RPCs: `sa_create_tenant` (+ admin invite), `sa_list_tenants` (usage, seats), support grant create/revoke · depends: A-15, A-26 · done when: pgTAP: only platform admin can call; no employee data returned · files: `migrations/0024_platform_rpcs.sql`, `tests/14_platform_rpcs.test.sql`
 
 Cron, realtime, storage
 - [ ] A-28 · pg_cron (per tenant timezone): auto-close missing check-outs (+ notify), mark absences after shift end + grace, check-in/out reminders · depends: A-23, A-25 · done when: pgTAP calls the job functions directly with fixed clock → expected rows · files: `migrations/0025_cron_attendance.sql`, `tests/15_cron_attendance.test.sql`

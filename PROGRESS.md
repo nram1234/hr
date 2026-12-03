@@ -205,3 +205,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000021_import_and_lookup.sql`, `tests/23_import_lookup.test.sql`, `functions/_shared/http.ts`, `functions/invite-employees/index.ts`.
 - **Commands:** dry-run 13/13; `migrate` ✓; `test` → 23/23 files, 471 assertions ✓.
 - **Next:** A-27.
+
+## 2026-12-03 · A-27 · Super Admin platform RPCs
+
+- **Done:** `_require_super_admin()`, `sa_create_tenant()` (tenant + trial subscription + company-admin employee `invited`; validates plan + timezone; audited), `sa_list_tenants(search?, status?)` (KPIs + rows: plan, seats, employees_used, status, renewal — counts only), `sa_tenant_detail()` (plan, subscription, 90-day usage, counts, invoices, own support grants), `sa_set_tenant_status()`, `sa_change_plan()` (seats within plan limit), `sa_invitable_admins()`. `invite-employees` gained `tenant_admin` mode (Super Admin invites the new company admin; grants company_admin + hr).
+- **Note:** the run was interrupted by the owner mid-command; checked afterwards: migration applied, function edit written, suite green.
+- **Files:** `migrations/20261203000022_platform_rpcs.sql`, `tests/24_platform_rpcs.test.sql`, `functions/invite-employees/index.ts`.
+- **Commands:** dry-run 12/12; `status` → applied; `test` → 24/24 files, 483 assertions ✓.
+- **Next:** A-30.

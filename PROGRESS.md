@@ -283,3 +283,13 @@ Never edit old entries; add a new one.
 - **Tests:** RTL/LTR flip with the same key; digit/date formatting.
 - **Commands:** `flutter gen-l10n` ✓ · `flutter analyze` ✓ · `flutter test` 3/3 ✓ (first run: missing Cupertino delegate in the test harness).
 - **Next:** D-05.
+
+## 2026-12-03 · D-05 · Shared models (+ two backend fixes found on the way)
+
+- **Done:** Freezed 3 models in `Dashboard/lib/core/models/` (enums, org, attendance, leaves, dashboard, platform; barrel `models.dart`), `build.yaml` (snake_case keys, explicit toJson), generated code committed. `docs/SHARED_MODELS.md` in both projects. Tests parse **real responses** captured from the seeded hosted project as HR / employee / Super Admin (`test/fixtures/*.json`).
+- **Backend fixes found while capturing fixtures:**
+  1. `select=*` on `sites` / `attendance_events` fails (hidden `qr_secret` / `position` columns) → documented in BACKEND_API: always list columns.
+  2. Migration 0027 (lat/lng computed fields) failed for real users: a function taking the whole row needs SELECT on every column. My pgTAP test ran as postgres and missed it. **0028** drops them and adds the security-invoker view **`site_list`** (all visible columns + lat/lng); the allowlist test now checks it as a real HR user.
+- **Files:** `Dashboard/lib/core/models/*`, `Dashboard/build.yaml`, `Dashboard/test/models/models_test.dart`, `Dashboard/test/fixtures/*`, `{Dashboard,hrapp}/docs/SHARED_MODELS.md`, `hrapp/supabase/migrations/2026120300002{7,8}_*.sql`, `tests/28_function_allowlist.test.sql`, `hrapp/docs/BACKEND_API.md`.
+- **Commands:** `build_runner build` ✓ · `flutter analyze` ✓ · `flutter test` 9/9 ✓ · backend `test` 28/28 files, 518 assertions ✓.
+- **Next:** D-06.

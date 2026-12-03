@@ -5,7 +5,7 @@ Both apps' repositories are written against this file. **Any backend change upda
 
 - Project: hosted Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY` = publishable key via `--dart-define-from-file`).
 - Schema source: `hrapp/supabase/migrations/` · tests: `hrapp/supabase/tests/` (pgTAP, `scripts/db.mjs test`).
-- Last updated: 2026-12-03 (migrations 0001–0026).
+- Last updated: 2026-12-03 (migrations 0001–0028).
 
 ---
 
@@ -36,6 +36,7 @@ Both apps' repositories are written against this file. **Any backend change upda
 
 ### Calling conventions
 - Tables/views: PostgREST (`supabase.from('table').select()`), RLS applies. Use `select=` with explicit columns.
+  **Never `select=*` on `sites` or `attendance_events`**: they have columns clients may not read (`qr_secret`, `position`), so `*` fails with 42501 `permission denied`. List the columns from §3.
 - RPCs: `supabase.rpc('name', params: {...})`. Parameter names are the SQL names (`p_…`).
 - Times are `timestamptz` (ISO 8601, UTC); dates are `YYYY-MM-DD` in the tenant's local calendar; durations are integer minutes.
 - IDs are UUID strings. Money is `numeric` with a 3-letter currency.
@@ -88,7 +89,7 @@ Columns listed are the client-visible ones. `tenant_id` is on every tenant table
 | `user_roles` | id, user_id, role | own + HR read; company admin writes |
 | `shifts` | id, name_ar, name_en, flexible, start_time, end_time, crosses_midnight (generated), required_minutes, grace_minutes (null = tenant default), break_minutes, work_days smallint[], active | HR writes |
 | `employee_shifts` | id, employee_id, shift_id, effective_from, effective_to | dated overrides; no overlaps |
-| `sites` | id, branch_id, name_ar, name_en, kind, location (geography — send `SRID=4326;POINT(lng lat)`), radius_m 50–300, address, client_name, project_id, allowed_methods check_method[], out_of_zone_policy (null = tenant), accuracy_limit_m (null = tenant), wifi_bssids, active | `qr_secret` never exposed |
+| `sites` | id, branch_id, name_ar, name_en, kind, location (geography — write `SRID=4326;POINT(lng lat)`; **read sites from the `site_list` view**, which adds `lat`, `lng`), radius_m 50–300, address, client_name, project_id, allowed_methods check_method[], out_of_zone_policy (null = tenant), accuracy_limit_m (null = tenant), wifi_bssids, active | `qr_secret` never exposed |
 | `employee_sites` | employee_id, site_id | field employee ↔ allowed client sites |
 | `devices` | id, employee_id, device_hash, platform, model, os_version, app_version, status, requested_at, approved_by, approved_at, revoked_by, revoked_at | read-only; use RPCs |
 | `location_consents` | id, employee_id, text_version, accepted_at, platform, app_version | employee inserts own |
@@ -141,6 +142,7 @@ Notification `type` values so far: `missing_checkout` (data `{route:"/attendance
 
 | View | Columns | Who |
 |---|---|---|
+| `site_list` | all client-visible `sites` columns + lat, lng (security invoker: caller's RLS applies) | every tenant user — use this to read sites |
 | `employee_directory` | id, tenant_id, full_name_ar, full_name_en, job_title, department_id, branch_id, manager_id, work_type, avatar_path, status | every tenant user (no email/phone) |
 | `attendance_event_locations` | id, tenant_id, employee_id, kind, work_date, server_time, site_id, result, distance_m, accuracy_m, lat, lng | self, direct manager, HR (raw coords kept 90 days) |
 | `leave_calendar` | id, tenant_id, employee_id, leave_type_id, start_date, end_date, half_day, status, department_id, manager_id | every tenant user (no reason/attachment) |

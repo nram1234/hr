@@ -1,6 +1,6 @@
 -- A-32 · Only the documented RPCs are callable by app users (guards future migrations).
 begin;
-select plan(2);
+select plan(3);
 
 select is(
   (select coalesce(array_agg(p.proname::text order by p.proname), '{}')
@@ -26,6 +26,20 @@ select is(
       and p.proname not in ('set_updated_at', 'audit_log_immutable')),
   array['auth_employee_id','auth_roles','auth_tenant_id','has_any_role','has_role','is_hr','tenant_by_code'],
   'anon can execute only tenant_by_code (+ claim readers that return nothing for anon)');
+
+create temp table ids (k text primary key, v uuid);
+grant select on ids to authenticated;
+insert into ids values ('t', tests.create_tenant('T-SITELIST')), ('tb', tests.create_tenant('T-SITELIST-B'));
+insert into ids values ('hr', tests.create_employee((select v from ids where k = 't'), 'hr@sitelist.test', '{hr}'));
+insert into public.branches (id, tenant_id, name_ar) values (gen_random_uuid(), (select v from ids where k = 't'), 'b'),
+                                                           (gen_random_uuid(), (select v from ids where k = 'tb'), 'b2');
+insert into public.sites (tenant_id, branch_id, name_ar, location, qr_secret)
+select tenant_id, id, 's', 'SRID=4326;POINT(31.4913 30.0285)', 'secret' from public.branches
+ where tenant_id in ((select v from ids where k = 't'), (select v from ids where k = 'tb'));
+select tests.authenticate_as((select v from ids where k = 'hr'));
+select is((select (round(lat::numeric, 4), round(lng::numeric, 4))::text from public.site_list),
+  '(30.0285,31.4913)', 'site_list gives lat/lng to a real HR user, own tenant only');
+select tests.clear_authentication();
 
 select * from finish();
 rollback;

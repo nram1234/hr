@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 4 | 0 | 0 | 23 |
+| 3 | Dashboard MVP (D) | 27 | 5 | 0 | 0 | 22 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **37** | **0** | **1** | **108** |
+| **All** | | **146** | **38** | **0** | **1** | **107** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -148,7 +148,7 @@ Foundation
 - [x] D-02 · Env + bootstrap (`usePathUrlStrategy`, Supabase init) + `env/*.example.json` · depends: D-01 · done when: `flutter run -d chrome --dart-define-from-file=env/dev.json` boots · files: `Dashboard/lib/main.dart`, `Dashboard/env/`
 - [x] D-03 · `tool/check_theme_sync.sh` in Dashboard + locale/theme providers · depends: D-02, M-04 · done when: script exits 0 against hrapp · files: `Dashboard/tool/`, `lib/app/`
 - [x] D-04 · Define shared ARB keys first in Dashboard (ar template + en), `context.l10n`, digit/date formatting (owner priority: hrapp mirrors later in M-03) · depends: D-02 · done when: gen-l10n OK; RTL/LTR + Arabic-Indic digits tests pass · files: `Dashboard/lib/l10n/`
-- [ ] D-05 · Mirror shared Freezed models (same names/JSON keys) + `docs/SHARED_MODELS.md` · depends: M-08 · done when: JSON round-trip tests pass · files: `Dashboard/lib/features/*/domain`, `Dashboard/docs/SHARED_MODELS.md`
+- [x] D-05 · Define shared Freezed models first in Dashboard (same names/JSON keys for hrapp) + `docs/SHARED_MODELS.md` in both · depends: A-32 · done when: models parse real API fixtures; round-trip tests pass · files: `Dashboard/lib/features/*/domain`, `Dashboard/docs/SHARED_MODELS.md`
 - [ ] D-06 · Core widgets: HrPageHeader, HrKpiTile, HrDataTable, HrFilterBar, HrStatusChip, HrMapCard, Empty/Error/Skeleton/permission-denied, HrConfirmDialog · depends: D-03 · done when: widget tests ar/en light/dark · files: `Dashboard/lib/core/widgets/`
 - [ ] D-07 · Router + guards (auth, role, tenant; "no access" page for employees; `/sa/*`) + AppShell + Sidebar (HR & SA modes; full ≥1200 / rail 800–1199 / drawer <800) · depends: D-06 · done when: matches `Sidebar.dc.html`; guard tests · files: `Dashboard/lib/app/`
 - [ ] D-08 · Auth: login (company code + email + password), forgot password, invite acceptance, session timeout/refresh, sign-out clears caches · depends: D-07, A-26 · done when: widget + provider tests · files: `Dashboard/lib/features/auth/`

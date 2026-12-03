@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
+| 3 | Dashboard MVP (D) | 27 | 1 | 0 | 0 | 26 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **33** | **0** | **1** | **112** |
+| **All** | | **146** | **34** | **0** | **1** | **111** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -144,7 +144,7 @@ Wrap
 ## Step 3 — Dashboard MVP (`Dashboard/`, spec: `Dashboard/PROMPT.md` phase 1)
 
 Foundation
-- [ ] D-01 · Packages (riverpod 3, freezed, go_router, supabase_flutter, fl_chart, flutter_map, data_table_2, excel, file_picker, url_launcher), analysis options, bundled Readex Pro + `allowRuntimeFetching = false` · depends: M-01 · done when: `flutter analyze` clean, no runtime font fetch · files: `Dashboard/pubspec.yaml`, `Dashboard/assets/fonts/`
+- [x] D-01 · Packages (riverpod 3, freezed, go_router, supabase_flutter, fl_chart, flutter_map, data_table_2, excel, file_picker, url_launcher), analysis options, bundled Readex Pro + `allowRuntimeFetching = false` · depends: M-01 · done when: `flutter analyze` clean, no runtime font fetch · files: `Dashboard/pubspec.yaml`, `Dashboard/assets/fonts/`
 - [ ] D-02 · Env + bootstrap (`usePathUrlStrategy`, Supabase init) + `env/*.example.json` · depends: D-01 · done when: `flutter run -d chrome --dart-define-from-file=env/dev.json` boots · files: `Dashboard/lib/main.dart`, `Dashboard/env/`
 - [ ] D-03 · `tool/check_theme_sync.sh` in Dashboard + locale/theme providers · depends: D-02, M-04 · done when: script exits 0 against hrapp · files: `Dashboard/tool/`, `lib/app/`
 - [ ] D-04 · Mirror ARB keys from hrapp + Dashboard-only keys (same naming) · depends: M-34 · done when: key-diff check script shows hrapp keys ⊆ Dashboard keys · files: `Dashboard/lib/l10n/`

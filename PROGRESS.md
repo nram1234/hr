@@ -258,3 +258,9 @@ Never edit old entries; add a new one.
 - **Commands:** dry-run (pgTAP `has_role` name clash in the extension filter → filter by oid) 2/2; `migrate` ✓; `test` → 28/28 files, 516 assertions ✓.
 - **Step 1 status:** everything the dashboard needs is done. Still open for the mobile step: A-19 (attendance-check function), A-24 (auto scores), A-25 (notify/FCM), A-28b (reminders), A-33 (step wrap); S-04 blocked (function deploy permission).
 - **Next:** D-01 (Dashboard foundation).
+
+## 2026-12-03 · D-01 · Dashboard packages, lints, bundled font
+
+- **Done:** dependencies flutter_riverpod 3.0.3, riverpod_annotation 3.0.3, freezed_annotation 3.1, json_annotation 4.9 (4.12 needs Dart 3.12 for json_serializable; we're on 3.11), go_router 17.5, supabase_flutter 2.18.3, fl_chart, flutter_map 8 + latlong2, data_table_2, excel, file_picker, url_launcher, intl, flutter_localizations, flutter_web_plugins; dev: build_runner, riverpod_generator 3.0.3, freezed 3.2.3, json_serializable 6.11.2. Stricter `analysis_options.yaml` (strict casts/raw types, extra lints, generated files excluded). Readex Pro 400/500/600 TTFs bundled in `assets/google_fonts/` (verified Arabic + Arabic-Indic digits coverage) for `allowRuntimeFetching = false` (set in D-02). `flutter: generate: true` for l10n.
+- **Commands:** `flutter pub get` ✓ · `flutter analyze` → No issues.
+- **Next:** D-02.

@@ -276,3 +276,10 @@ Never edit old entries; add a new one.
 - **Done:** `hrapp/tool/check_theme_sync.sh` and `Dashboard/tool/check_theme_sync.sh` diff `lib/core/theme/` and `design/tokens.json` against the sibling project (exit 1 on any difference). Locale/theme providers were added in D-02 (`app/preferences.dart`).
 - **Commands:** both scripts → in sync (exit 0); appended a line to Dashboard theme → exit 1; reverted → in sync.
 - **Next:** D-04.
+
+## 2026-12-03 · D-04 · Localization (defined in Dashboard first)
+
+- **Done:** `l10n.yaml` (template `app_ar.arb`, output `lib/l10n/gen`), `app_ar.arb` + `app_en.arb` with the shared vocabulary (common, nav, roles, day/request statuses, work types, auth, overview, employees, import, profile, attendance, leaves, settings, days of week, reports, super admin) taken from the design copy. `lib/core/l10n/l10n.dart`: `context.l10n`, `context.isArabic`, `Fmt` (Arabic-Indic digits for Arabic UI, `٬` thousands separator, time/date/month formats, h:mm from minutes). MaterialApp wired with delegates + supported locales. TASKS D-04 reworded for the dashboard-first order.
+- **Tests:** RTL/LTR flip with the same key; digit/date formatting.
+- **Commands:** `flutter gen-l10n` ✓ · `flutter analyze` ✓ · `flutter test` 3/3 ✓ (first run: missing Cupertino delegate in the test harness).
+- **Next:** D-05.

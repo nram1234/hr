@@ -1,0 +1,766 @@
+{
+  "@@locale": "ar",
+  "appName": "HR SaaS",
+  "commonSearch": "بحث",
+  "commonAll": "الكل",
+  "commonSave": "حفظ التغييرات",
+  "commonCancel": "إلغاء",
+  "commonConfirm": "تأكيد",
+  "commonApprove": "موافقة",
+  "commonReject": "رفض",
+  "commonRetry": "حاول تاني",
+  "commonClose": "إغلاق",
+  "commonEdit": "تعديل",
+  "commonAdd": "إضافة",
+  "commonDelete": "حذف",
+  "commonView": "عرض",
+  "commonNext": "التالي",
+  "commonBack": "رجوع",
+  "commonExportExcel": "تصدير Excel",
+  "commonExportPdf": "تصدير PDF",
+  "commonAllBranches": "كل الفروع",
+  "commonAllDepartments": "كل الأقسام",
+  "commonAllTypes": "كل الأنواع",
+  "commonLoading": "جاري التحميل…",
+  "commonEmpty": "مفيش بيانات لسه",
+  "commonErrorTitle": "حصلت مشكلة",
+  "commonErrorBody": "مقدرناش نجيب البيانات. اتأكد من الاتصال وحاول تاني.",
+  "commonNoAccessTitle": "مالكش صلاحية هنا",
+  "commonNoAccessBody": "الصفحة دي للـ HR والإدارة بس. لو محتاج وصول كلّم مسؤول شركتك.",
+  "commonOffline": "مفيش اتصال بالإنترنت",
+  "commonNote": "ملاحظة",
+  "commonReason": "السبب",
+  "commonOptional": "اختياري",
+  "commonRequired": "مطلوب",
+  "commonYes": "أيوه",
+  "commonNo": "لأ",
+  "commonMinutesShort": "{n} د",
+  "@commonMinutesShort": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "commonMetersShort": "{n} م",
+  "@commonMetersShort": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "commonHoursShort": "{n} س",
+  "@commonHoursShort": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "commonDaysCount": "{n} يوم",
+  "@commonDaysCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "commonShowingRange": "عرض {from} – {to} من {total}",
+  "@commonShowingRange": {
+    "placeholders": {
+      "from": {},
+      "to": {},
+      "total": {}
+    }
+  },
+  "commonRowsPerPage": "صفوف في الصفحة",
+  "commonLastUpdated": "آخر تحديث {time}",
+  "@commonLastUpdated": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "commonLanguage": "اللغة",
+  "commonLanguageToggle": "English",
+  "commonTheme": "المظهر",
+  "commonThemeSystem": "حسب الجهاز",
+  "commonThemeLight": "فاتح",
+  "commonThemeDark": "داكن",
+  "commonSignOut": "تسجيل الخروج",
+  "navMainMenu": "القائمة الرئيسية",
+  "navOverview": "نظرة عامة",
+  "navEmployees": "الموظفين",
+  "navAttendance": "الحضور",
+  "navLeaves": "الإجازات",
+  "navProjects": "المشاريع والتايم شيت",
+  "navEvaluations": "التقييمات",
+  "navReports": "التقارير",
+  "navSettings": "الإعدادات",
+  "navTenants": "الشركات",
+  "navPlans": "الباقات والاشتراكات",
+  "navUsage": "الاستخدام",
+  "navSupport": "الدعم",
+  "navSaPanel": "لوحة مالك المنتج",
+  "navProductTeam": "فريق المنتج",
+  "navComingSoon": "قريبًا",
+  "roleEmployee": "موظف",
+  "roleTeamLead": "مدير مباشر",
+  "roleProjectManager": "مدير مشروع",
+  "roleHr": "موارد بشرية",
+  "roleCompanyAdmin": "مسؤول الشركة",
+  "roleExecutive": "إدارة عليا",
+  "roleSuperAdmin": "مالك المنتج",
+  "statusPresent": "حاضر",
+  "statusLate": "متأخر",
+  "statusAbsent": "غائب",
+  "statusLeave": "إجازة",
+  "statusRemote": "عن بعد",
+  "statusField": "ميداني",
+  "statusHoliday": "عطلة رسمية",
+  "statusHalfDay": "نصف يوم",
+  "statusWeekend": "عطلة أسبوعية",
+  "statusNotYet": "لسه مسجّلش",
+  "statusMissingOut": "ناقص",
+  "statusOnTime": "في الموعد",
+  "statusOutOfZone": "خارج الدائرة",
+  "statusRejected": "مرفوض",
+  "statusLateUpload": "رفع متأخر",
+  "statusPendingManager": "عند المدير",
+  "statusPendingHr": "بعد المدير · مستني HR",
+  "statusApproved": "اتوافق عليها",
+  "statusRequestRejected": "مرفوضة",
+  "statusCancelled": "اتلغت",
+  "workTypeOffice": "مكتبي",
+  "workTypeRemote": "عن بعد",
+  "workTypeField": "ميداني",
+  "workTypeHybrid": "هجين",
+  "authTitle": "تسجيل الدخول",
+  "authSubtitle": "لوحة تحكم الموارد البشرية",
+  "authCompanyCode": "كود الشركة",
+  "authCompanyCodeHint": "مثال: NILE-TECH",
+  "authEmail": "الإيميل",
+  "authPassword": "كلمة السر",
+  "authShowPassword": "إظهار كلمة السر",
+  "authHidePassword": "إخفاء كلمة السر",
+  "authSignIn": "دخول",
+  "authForgotPassword": "نسيت كلمة السر؟",
+  "authResetSent": "بعتنالك لينك تغيير كلمة السر على الإيميل.",
+  "authErrorCompanyNotFound": "كود الشركة ده مش موجود أو الشركة موقوفة.",
+  "authErrorInvalidCredentials": "الإيميل أو كلمة السر غلط.",
+  "authErrorWrongCompany": "الحساب ده مش تبع الشركة دي.",
+  "authErrorGeneric": "مقدرناش ندخلك دلوقتي. حاول تاني.",
+  "authSuperAdminLink": "دخول مالك المنتج",
+  "authSetPasswordTitle": "اختار كلمة سر",
+  "authSetPasswordAction": "حفظ ودخول",
+  "authPasswordTooShort": "كلمة السر لازم تكون ٨ حروف على الأقل.",
+  "authSessionExpired": "الجلسة خلصت، سجّل دخول تاني.",
+  "overviewTitle": "لوحة اليوم",
+  "overviewSearchEmployee": "ابحث عن موظف",
+  "overviewOfEmployees": "من {n} موظف",
+  "@overviewOfEmployees": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewAvgLate": "متوسط {n} دقيقة",
+  "@overviewAvgLate": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewRemoteWithPlan": "{n} بعتوا خطة اليوم",
+  "@overviewRemoteWithPlan": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewFieldVisits": "{n} زيارات جارية",
+  "@overviewFieldVisits": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewSickLeave": "{n} مرضية",
+  "@overviewSickLeave": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewAbsentNoPermission": "بدون إذن",
+  "overviewNotYetHint": "لسه في وقت الوردية",
+  "overviewBranchMap": "مواقع آخر تسجيل",
+  "overviewOpenFullMap": "فتح الخريطة الكاملة",
+  "overviewBranchMapA11y": "خريطة الفروع وعدد الحاضرين في كل فرع",
+  "overviewAlerts": "تنبيهات",
+  "overviewAlertsNew": "{n} جديدة",
+  "@overviewAlertsNew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "overviewAlertMock": "تلاعب محتمل في الموقع",
+  "overviewAlertMockBody": "جهاز {name} بلّغ عن Mock Location الساعة {time} — التسجيل اترفض.",
+  "@overviewAlertMockBody": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
+  "overviewAlertAbsence": "غياب متكرر",
+  "overviewAlertAbsenceBody": "{name} غاب {n} أيام في آخر ١٠ أيام عمل.",
+  "@overviewAlertAbsenceBody": {
+    "placeholders": {
+      "name": {},
+      "n": {}
+    }
+  },
+  "overviewAlertDevice": "طلب تغيير جهاز",
+  "overviewAlertDeviceBody": "{name} عايز يربط جهاز جديد بدل القديم.",
+  "@overviewAlertDeviceBody": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "overviewNoAlerts": "مفيش تنبيهات النهارده",
+  "overviewPending": "مستني موافقتك",
+  "overviewPendingLeaves": "طلبات إجازة",
+  "overviewPendingRegularizations": "تصحيحات حضور",
+  "overviewPendingExceptions": "استثناءات موقع",
+  "overviewPendingTimesheets": "تايم شيت للمراجعة",
+  "overviewPendingDevices": "أجهزة مستنية موافقة",
+  "overviewTrend": "نسبة الحضور · آخر ١٤ يوم عمل",
+  "overviewTrendSummary": "في آخر {days} يوم عمل: متوسط {onTime} في الموعد و{late} متأخر يوميًا.",
+  "@overviewTrendSummary": {
+    "placeholders": {
+      "days": {},
+      "onTime": {},
+      "late": {}
+    }
+  },
+  "overviewFieldVisitsLabel": "زيارات ميدانية",
+  "employeesTitle": "الموظفين",
+  "employeesSubtitle": "{n} موظف · {branches} فروع · {departments} أقسام",
+  "@employeesSubtitle": {
+    "placeholders": {
+      "n": {},
+      "branches": {},
+      "departments": {}
+    }
+  },
+  "employeesImport": "استيراد من Excel",
+  "employeesInvite": "دعوة بالإيميل",
+  "employeesAdd": "إضافة موظف",
+  "employeesSearchHint": "الاسم، الإيميل أو الرقم الوظيفي",
+  "employeesType": "نوع الموظف",
+  "employeesColEmployee": "الموظف",
+  "employeesColDepartment": "القسم",
+  "employeesColManager": "المدير",
+  "employeesColType": "النوع",
+  "employeesColShift": "الوردية",
+  "employeesColToday": "النهارده",
+  "employeesColDevice": "الجهاز",
+  "employeesColBranch": "الفرع",
+  "employeesDevicePending": "طلب تغيير معلّق",
+  "employeesDeviceNone": "مفيش جهاز",
+  "employeesDeviceMock": "محاولة Mock",
+  "employeesInvited": "مدعو",
+  "employeesEmpty": "مفيش موظفين بالفلاتر دي",
+  "employeesFormTitleNew": "موظف جديد",
+  "employeesFormTitleEdit": "تعديل بيانات الموظف",
+  "employeesFieldNameAr": "الاسم بالعربي",
+  "employeesFieldNameEn": "الاسم بالإنجليزي",
+  "employeesFieldEmail": "الإيميل",
+  "employeesFieldPhone": "الموبايل",
+  "employeesFieldEmployeeNo": "الرقم الوظيفي",
+  "employeesFieldJobTitle": "المسمى الوظيفي",
+  "employeesFieldHiredAt": "تاريخ التعيين",
+  "employeesFieldWorkType": "نوع العمل",
+  "employeesFieldHybridSchedule": "جدول الهجين",
+  "employeesFieldSites": "المواقع المسموحة",
+  "employeesFieldStatus": "الحالة",
+  "employeesEmailOrPhone": "لازم إيميل أو موبايل",
+  "employeesInvalidEmail": "الإيميل مش صحيح",
+  "employeesSaved": "اتحفظ",
+  "employeesInviteSent": "اتبعتت {n} دعوة",
+  "@employeesInviteSent": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "employeesInviteUnavailable": "إرسال الدعوات مش متاح لسه على السيرفر. الموظفين اتحفظوا ومستنيين الدعوة.",
+  "employeesStatusActive": "نشط",
+  "employeesStatusInvited": "مدعو",
+  "employeesStatusSuspended": "موقوف",
+  "employeesStatusTerminated": "انتهى التعاقد",
+  "employeesHybridOffice": "مكتب",
+  "employeesHybridRemote": "بيت",
+  "importTitle": "استيراد الموظفين من Excel",
+  "importStep1": "نزّل القالب",
+  "importStep2": "ارفع الملف",
+  "importStep3": "راجع واستورد",
+  "importDownloadTemplate": "تنزيل القالب",
+  "importPickFile": "اختار ملف .xlsx",
+  "importRows": "{n} صف",
+  "@importRows": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importValid": "{n} صالح",
+  "@importValid": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importErrors": "{n} خطأ",
+  "@importErrors": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importCommit": "استيراد {n} موظف",
+  "@importCommit": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importDone": "اتضاف {n} موظف",
+  "@importDone": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importFixErrors": "صلّح الأخطاء في الملف وارفعه تاني.",
+  "importRow": "صف {n}",
+  "@importRow": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "importErrRequired": "مطلوب",
+  "importErrEmailOrPhone": "لازم إيميل أو موبايل",
+  "importErrInvalid": "قيمة مش صحيحة",
+  "importErrDuplicate": "مكرر",
+  "importErrNotFound": "مش موجود",
+  "importSendInvites": "ابعت الدعوات دلوقتي",
+  "profileManager": "المدير: {name}",
+  "@profileManager": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "profileHiredSince": "معيّن من {date}",
+  "@profileHiredSince": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "profileResetDevice": "إعادة ربط الجهاز",
+  "profileResetDeviceConfirm": "الجهاز الحالي هيتلغى، وأول جهاز يدخل بعد كده هيتربط. متأكد؟",
+  "profileResetDeviceDone": "اتلغى ربط الجهاز",
+  "profileEdit": "تعديل البيانات",
+  "profileTabOverview": "نظرة عامة",
+  "profileTabAttendance": "الحضور",
+  "profileTabLeaves": "الإجازات",
+  "profileTabProjects": "المشاريع",
+  "profileTabEvaluations": "التقييمات",
+  "profileTabAudit": "سجل التدقيق",
+  "profileRecentCheckins": "آخر تسجيلات الحضور",
+  "profilePrivacyNote": "الإحداثيات بتتمسح بعد ٩٠ يوم · ظاهرة للمدير والـ HR بس",
+  "profileColDay": "اليوم",
+  "profileColIn": "حضور",
+  "profileColOut": "انصراف",
+  "profileColPlace": "المكان · المسافة",
+  "profileColMethod": "الطريقة",
+  "profileColStatus": "الحالة",
+  "profileNoOut": "مفيش",
+  "profileHome": "البيت · بدون دائرة",
+  "profileStatDays": "أيام حضور ({month})",
+  "@profileStatDays": {
+    "placeholders": {
+      "month": {}
+    }
+  },
+  "profileStatLate": "تأخير",
+  "profileStatOvertime": "ساعات إضافية",
+  "profileStatProjectHours": "ساعات المشاريع",
+  "profileLeavesAndEval": "الإجازات والتقييم",
+  "profileLastEvaluation": "آخر تقييم",
+  "profileProjectOngoing": "جاري",
+  "profileProjectScore": "تقييم {n}",
+  "@profileProjectScore": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "profileDevice": "الجهاز المربوط",
+  "profileApproveDevice": "الموافقة على الجهاز الجديد",
+  "attendanceTitle": "الحضور",
+  "attendanceLiveSubtitle": "{date} · تحديث لحظي",
+  "@attendanceLiveSubtitle": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "attendanceTabLive": "لحظي",
+  "attendanceTabMonthly": "السجل الشهري",
+  "attendanceTabRegularizations": "التصحيحات",
+  "attendanceTabExceptions": "الاستثناءات",
+  "attendanceMapA11y": "خريطة الموقع ودائرته ومواقع تسجيل الحضور",
+  "attendanceCircleLabel": "{site} · دائرة {r} م",
+  "@attendanceCircleLabel": {
+    "placeholders": {
+      "site": {},
+      "r": {}
+    }
+  },
+  "attendanceLegendOutRejected": "خارج الدائرة / مرفوض",
+  "attendanceMapPrivacy": "النقط هي مكان التسجيل لحظة الحضور بس — مفيش تتبع مستمر.",
+  "attendanceFeed": "آخر التسجيلات",
+  "attendanceFeedLive": "مباشر",
+  "attendanceFeedEmpty": "مفيش تسجيلات النهارده لسه",
+  "attendanceFeedPendingManager": "مستني موافقة المدير",
+  "attendanceFeedOffline": "سُجّل {captured} وهو Offline، اترفع {uploaded}",
+  "@attendanceFeedOffline": {
+    "placeholders": {
+      "captured": {},
+      "uploaded": {}
+    }
+  },
+  "attendanceFeedMock": "Mock Location اتكشف · التسجيل اترفض",
+  "attendanceFeedHome": "البيت · موقع مسجّل",
+  "attendanceFromSite": "{m} م من {site}",
+  "@attendanceFromSite": {
+    "placeholders": {
+      "m": {},
+      "site": {}
+    }
+  },
+  "attendanceDecisionNote": "ملاحظة للموظف (اختياري)",
+  "attendanceApproved": "اتقبل",
+  "attendanceRejectedDone": "اترفض",
+  "attendanceRegRequested": "المطلوب",
+  "attendanceMonth": "الشهر",
+  "attendanceColWorked": "ساعات العمل",
+  "attendanceColLate": "تأخير",
+  "attendanceColOvertime": "إضافي",
+  "attendanceNoExceptions": "مفيش استثناءات مستنية",
+  "attendanceNoRegularizations": "مفيش تصحيحات مستنية",
+  "leavesTitle": "الإجازات",
+  "leavesSubtitle": "{pending} طلب مستني · {today} في إجازة النهارده",
+  "@leavesSubtitle": {
+    "placeholders": {
+      "pending": {},
+      "today": {}
+    }
+  },
+  "leavesTabRequests": "الطلبات",
+  "leavesTabBalances": "الأرصدة",
+  "leavesTabPolicies": "السياسات",
+  "leavesTabHolidays": "العطلات",
+  "leavesSelected": "{n} متحددين",
+  "@leavesSelected": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "leavesSelectedHint": "· وافق عليهم المدير المباشر",
+  "leavesApproveSelected": "اعتماد المحدد",
+  "leavesRejectSelected": "رفض المحدد",
+  "leavesColEmployee": "الموظف",
+  "leavesColTypeDuration": "النوع والمدة",
+  "leavesColDates": "التاريخ",
+  "leavesColBalance": "الرصيد",
+  "leavesColPath": "المسار",
+  "leavesColNotes": "ملاحظات",
+  "leavesTypeDays": "{type} · {n} يوم",
+  "@leavesTypeDays": {
+    "placeholders": {
+      "type": {},
+      "n": {}
+    }
+  },
+  "leavesCalendar": "تقويم {month}",
+  "@leavesCalendar": {
+    "placeholders": {
+      "month": {}
+    }
+  },
+  "leavesCalendarLegend": "عدد اللي في إجازة",
+  "leavesOnLeaveCount": "{n} في إجازة",
+  "@leavesOnLeaveCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "leavesUpcomingHolidays": "العطلات الرسمية الجاية",
+  "leavesHolidaysNote": "بتتعدّل من الإعدادات حسب قرارات مجلس الوزراء.",
+  "leavesConflictWith": "تعارض مع {name} {date}",
+  "@leavesConflictWith": {
+    "placeholders": {
+      "name": {},
+      "date": {}
+    }
+  },
+  "leavesBulkDone": "اتخذ قرار في {done} طلب، واتساب {skipped}",
+  "@leavesBulkDone": {
+    "placeholders": {
+      "done": {},
+      "skipped": {}
+    }
+  },
+  "leavesNoRequests": "مفيش طلبات مستنية",
+  "leavesBalanceEntitled": "المستحق",
+  "leavesBalanceCarried": "مرحّل",
+  "leavesBalanceAdjusted": "تعديل",
+  "leavesBalanceUsed": "المستخدم",
+  "leavesBalancePending": "معلّق",
+  "leavesBalanceAvailable": "المتاح",
+  "leavesAdjust": "تعديل الرصيد",
+  "leavesAdjustHint": "التعديل بيتسجل في سجل التدقيق",
+  "leavesHolidayAdd": "إضافة عطلة",
+  "leavesHolidayDate": "التاريخ",
+  "leavesHolidayName": "اسم العطلة",
+  "leavesYear": "السنة",
+  "settingsTitle": "الإعدادات",
+  "settingsSubtitle": "{tenant} · كل التغييرات بتتسجل في سجل التدقيق",
+  "@settingsSubtitle": {
+    "placeholders": {
+      "tenant": {}
+    }
+  },
+  "settingsTabSites": "المواقع والدوائر",
+  "settingsTabShifts": "الورديات",
+  "settingsTabLeavePolicies": "سياسات الإجازات",
+  "settingsTabCriteria": "معايير التقييم",
+  "settingsTabRoles": "الأدوار والصلاحيات",
+  "settingsTabAntiCheat": "منع التلاعب",
+  "settingsTabAudit": "سجل التدقيق",
+  "settingsTabCompany": "بيانات الشركة",
+  "settingsSites": "المواقع · {n}",
+  "@settingsSites": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "settingsAddSite": "+ موقع",
+  "settingsSiteBranch": "فرع",
+  "settingsSiteClient": "عميل",
+  "settingsSiteOther": "أخرى",
+  "settingsSiteMeta": "{kind} · {r} م",
+  "@settingsSiteMeta": {
+    "placeholders": {
+      "kind": {},
+      "r": {}
+    }
+  },
+  "settingsSiteMapA11y": "الدائرة حوالين {site} بنصف قطر {r} متر",
+  "@settingsSiteMapA11y": {
+    "placeholders": {
+      "site": {},
+      "r": {}
+    }
+  },
+  "settingsRadius": "نصف قطر الدائرة · {r} متر",
+  "@settingsRadius": {
+    "placeholders": {
+      "r": {}
+    }
+  },
+  "settingsCoordinates": "الإحداثيات",
+  "settingsLatitude": "خط العرض",
+  "settingsLongitude": "خط الطول",
+  "settingsMethods": "طرق التسجيل المسموحة",
+  "settingsMethodGps": "GPS داخل الدائرة",
+  "settingsMethodQr": "QR كود على الباب",
+  "settingsMethodWifi": "Wi-Fi الشركة",
+  "settingsOutOfZone": "لو الموظف برّه الدائرة",
+  "settingsOutOfZoneReject": "رفض التسجيل",
+  "settingsOutOfZoneException": "قبوله كاستثناء بموافقة المدير",
+  "settingsAccuracyNote": "الحد الأقصى لدقة الـ GPS: ±{m} م · المحاولة بتتسجل في الحالتين",
+  "@settingsAccuracyNote": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "settingsSiteName": "اسم الموقع",
+  "settingsSiteKind": "النوع",
+  "settingsSiteClientName": "اسم العميل",
+  "settingsSiteActive": "الموقع شغال",
+  "settingsDragHint": "اضغط على الخريطة عشان تحرّك مركز الدائرة",
+  "settingsSaved": "اتحفظ",
+  "settingsShiftName": "اسم الوردية",
+  "settingsShiftStart": "البداية",
+  "settingsShiftEnd": "النهاية",
+  "settingsShiftGrace": "فترة السماح (دقيقة)",
+  "settingsShiftBreak": "الاستراحة (دقيقة)",
+  "settingsShiftDays": "أيام العمل",
+  "settingsShiftFlexible": "وردية مرنة",
+  "settingsShiftRequired": "الساعات المطلوبة في اليوم",
+  "settingsShiftNight": "بتعدّي نص الليل",
+  "settingsAddShift": "+ وردية",
+  "settingsLeaveTypeName": "اسم النوع",
+  "settingsLeaveCode": "الكود",
+  "settingsLeavePerYear": "أيام في السنة",
+  "settingsLeaveMonthly": "استحقاق شهري",
+  "settingsLeaveServiceTiers": "حسب سنوات الخدمة",
+  "settingsLeaveTierRow": "بعد {years} سنين: {days} يوم",
+  "@settingsLeaveTierRow": {
+    "placeholders": {
+      "years": {},
+      "days": {}
+    }
+  },
+  "settingsLeaveCarryMax": "أقصى ترحيل",
+  "settingsLeaveExpiry": "المرحّل بينتهي بعد (شهور)",
+  "settingsLeaveMaxPerRequest": "أقصى أيام في الطلب",
+  "settingsLeavePaid": "مدفوعة",
+  "settingsLeaveTracksBalance": "ليها رصيد",
+  "settingsLeaveAttachment": "محتاجة مرفق",
+  "settingsLeaveHrApproval": "محتاجة موافقة HR بعد المدير",
+  "settingsLeaveWeekends": "بتحسب العطلات الأسبوعية",
+  "settingsLeaveHalfDay": "مسموح نص يوم",
+  "settingsLeaveLawNote": "القيم دي سياسة الشركة — راجعها مع HR/القانوني حسب قانون العمل.",
+  "settingsAddLeaveType": "+ نوع إجازة",
+  "settingsRolesHint": "الأدوار بتتطبق في الدخول الجاي للموظف.",
+  "settingsAntiCheatAccuracy": "الحد الأقصى لدقة الـ GPS (متر)",
+  "settingsAntiCheatDefaultRadius": "نصف القطر الافتراضي للمواقع الجديدة",
+  "settingsAntiCheatPolicy": "السياسة الافتراضية خارج الدائرة",
+  "settingsAntiCheatOffline": "مهلة التسجيل Offline (ساعة)",
+  "settingsAntiCheatGrace": "فترة السماح الافتراضية (دقيقة)",
+  "settingsAntiCheatRetention": "الاحتفاظ بالإحداثيات (يوم)",
+  "settingsAntiCheatMock": "أي تسجيل بموقع مزيف (Mock) بيترفض ويتسجل كتنبيه.",
+  "settingsAntiCheatDevice": "كل موظف مربوط بجهاز واحد؛ تغييره محتاج موافقة HR.",
+  "settingsCompanyName": "اسم الشركة",
+  "settingsCompanyNameEn": "الاسم بالإنجليزي",
+  "settingsCompanyTimezone": "المنطقة الزمنية",
+  "settingsCompanyLocale": "لغة الشركة الافتراضية",
+  "settingsCompanyWeekend": "العطلة الأسبوعية",
+  "settingsCompanyCode": "كود الشركة",
+  "settingsAuditActor": "مين",
+  "settingsAuditAction": "عمل إيه",
+  "settingsAuditEntity": "على إيه",
+  "settingsAuditAt": "إمتى",
+  "settingsAdminOnly": "التعديل هنا لمسؤول الشركة بس.",
+  "dowSun": "الأحد",
+  "dowMon": "الإثنين",
+  "dowTue": "الثلاثاء",
+  "dowWed": "الأربعاء",
+  "dowThu": "الخميس",
+  "dowFri": "الجمعة",
+  "dowSat": "السبت",
+  "dowShortSun": "ح",
+  "dowShortMon": "ن",
+  "dowShortTue": "ث",
+  "dowShortWed": "ر",
+  "dowShortThu": "خ",
+  "dowShortFri": "ج",
+  "dowShortSat": "س",
+  "reportsTitle": "التقارير",
+  "reportsSubtitle": "اختار تقرير، ظبّط الفلاتر، وصدّره Excel أو PDF",
+  "reportsMonthlyAttendance": "الحضور الشهري",
+  "reportsMonthlyAttendanceDesc": "أيام وساعات كل موظف",
+  "reportsLateAbsence": "التأخير والغياب",
+  "reportsLateAbsenceDesc": "حسب القسم والفترة",
+  "reportsOvertime": "الساعات الإضافية",
+  "reportsOvertimeDesc": "للرواتب · Excel",
+  "reportsLeaveBalances": "أرصدة الإجازات",
+  "reportsLeaveBalancesDesc": "المستخدم والمتبقي",
+  "reportsProjectHours": "ساعات المشاريع",
+  "reportsProjectHoursDesc": "الاستغلال لكل مشروع",
+  "reportsEvaluations": "توزيع التقييمات",
+  "reportsEvaluationsDesc": "شهري وسنوي",
+  "reportsTurnover": "معدل الدوران",
+  "reportsTurnoverDesc": "اللي دخلوا واللي مشيوا",
+  "reportsLateMinutesPerEmployee": "دقائق تأخير لكل موظف",
+  "reportsAbsenceDays": "أيام غياب",
+  "reportsKeyInsight": "الملاحظة الأهم:",
+  "reportsPhase2": "في المرحلة الجاية",
+  "reportsColEmployee": "الموظف",
+  "reportsColDepartment": "القسم",
+  "reportsColPresentDays": "أيام حضور",
+  "reportsColLateDays": "أيام تأخير",
+  "reportsColLateMinutes": "دقائق تأخير",
+  "reportsColAbsentDays": "أيام غياب",
+  "reportsColLeaveDays": "أيام إجازة",
+  "reportsColWorkedHours": "ساعات العمل",
+  "reportsColOvertimeHours": "ساعات إضافية",
+  "reportsColLeaveType": "نوع الإجازة",
+  "reportsExported": "اتنزّل الملف",
+  "saTenantsTitle": "الشركات",
+  "saTenantsSubtitle": "كل شركة Tenant معزول ببياناته",
+  "saAddTenant": "إضافة شركة",
+  "saSearchHint": "اسم الشركة أو الكود",
+  "saStatusActive": "نشط",
+  "saStatusTrial": "تجربة",
+  "saStatusPastDue": "متأخر في الدفع",
+  "saStatusSuspended": "موقوف",
+  "saStatusCancelled": "ملغي",
+  "saColCompany": "الشركة",
+  "saColPlan": "الباقة",
+  "saColEmployees": "الموظفين",
+  "saColStatus": "الحالة",
+  "saColRenewal": "التجديد",
+  "saManage": "إدارة",
+  "saSeatsOf": "{used} من {seats}",
+  "@saSeatsOf": {
+    "placeholders": {
+      "used": {},
+      "seats": {}
+    }
+  },
+  "saKpiActive": "شركات نشطة",
+  "saKpiActiveNew": "+{n} الشهر ده",
+  "@saKpiActiveNew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "saKpiTrial": "في الفترة التجريبية",
+  "saKpiTrialEnding": "{n} بتخلص الأسبوع ده",
+  "@saKpiTrialEnding": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "saKpiEmployees": "إجمالي الموظفين",
+  "saKpiEmployeesHint": "على كل الشركات",
+  "saKpiPastDue": "متأخرين في الدفع",
+  "saTrialEnds": "التجربة بتخلص {date}",
+  "@saTrialEnds": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "saDetailUsage": "الاستخدام · آخر ٩٠ يوم",
+  "saDetailGrants": "صلاحيات الدعم",
+  "saDetailNoGrants": "مفيش صلاحية دعم من الشركة — بيانات الموظفين مش ظاهرة.",
+  "saDetailSuspend": "إيقاف الشركة",
+  "saDetailActivate": "تفعيل الشركة",
+  "saDetailChangePlan": "تغيير الباقة",
+  "saDetailSeats": "المقاعد",
+  "saCreateTitle": "شركة جديدة",
+  "saCreateName": "اسم الشركة",
+  "saCreateCode": "كود الشركة",
+  "saCreateCountry": "الدولة",
+  "saCreateAdminName": "اسم مسؤول الشركة",
+  "saCreateAdminEmail": "إيميل مسؤول الشركة",
+  "saCreateTrialDays": "أيام التجربة",
+  "saCreated": "اتعملت الشركة {code}",
+  "@saCreated": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "saCountsEmployees": "{n} موظف",
+  "@saCountsEmployees": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "saCountsSites": "{n} موقع",
+  "@saCountsSites": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "saCountsCheckins": "{n} تسجيل في ٧ أيام",
+  "@saCountsCheckins": {
+    "placeholders": {
+      "n": {}
+    }
+  }
+}

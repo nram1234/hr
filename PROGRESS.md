@@ -12,3 +12,11 @@ Never edit old entries; add a new one.
 - **Environment checks:** Flutter 3.41.6 stable ✓ · git ✓ · node 22 ✓ · **supabase CLI ✗ · docker ✗ · deno ✗** → A-00 needs owner install. `hrapp/docs` and `Dashboard/docs` identical ✓; `lib/core/theme` identical in both apps ✓. `prompts/` is marked obsolete (S-02, needs owner OK to delete).
 - **Half-done:** S-01 stays `[~]` until the owner approves the plan.
 - **Next:** owner approval → S-02, then A-00.
+
+## 2026-12-03 · A-00 · Toolchain → hosted Supabase project
+
+- **Owner input:** plan approved implicitly (S-01 → `[x]`); gave hosted project "hr app" (ref `tnznthjsteyqbwwpioiw`), DB password and publishable key; chose option (b): Node `pg` client instead of Xcode CLT + brew. Rejected downloading the Supabase CLI binary.
+- **Done:** saved ref, URL, DB password, publishable key, pooler host in `hrapp/supabase/.env` (gitignored, chmod 600). Direct host `db.<ref>.supabase.co` is IPv6-only and this Mac has no IPv6 → use session pooler `aws-0-eu-central-1.pooler.supabase.com:5432`, user `postgres.<ref>` (aws-1 → tenant not found). `pg@8.23.1` installed in the session scratchpad (`…/scratchpad/dbtool`, temporary). Rewrote A-01 for the hosted setup.
+- **Checks:** auth health with publishable key → 200. DB: PostgreSQL 17.12, `public` empty; available: postgis, pg_cron, pg_net, pgcrypto, pgtap; installed: pgcrypto, uuid-ossp, pg_stat_statements, supabase_vault.
+- **Open:** S-02 (delete `prompts/`) waiting for owner. Later: `SUPABASE_ACCESS_TOKEN` for auth hook / function deploys (or manual dashboard steps).
+- **Next:** A-01.

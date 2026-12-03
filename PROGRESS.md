@@ -154,3 +154,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000015_audit.sql`, `tests/16_audit.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 16/16 files, 179 assertions ✓.
 - **Next:** A-17.
+
+## 2026-12-03 · A-17 · Tenant isolation sweep
+
+- **Done:** `tests/17_tenant_isolation.test.sql` discovers every public table/view with `tenant_id` from the catalog (36+ objects), seeds tenant B with one row per table (fails if a tenant table lacks a fixture row), then as a tenant-A user holding **all** tenant roles tries SELECT / INSERT (claiming tenant B) / UPDATE / DELETE on each; also `tenants` visibility; finally checks tenant-B row counts are unchanged.
+- **Mutation check:** a deliberately leaking policy (`holidays using (true)`) made the sweep fail (`not ok — holidays · select (1 foreign rows)`) → the test catches leaks.
+- **Commands:** `test` → 17/17 files, 360 assertions ✓.
+- **Next:** A-18.

@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 16 | 0 | 0 | 11 |
+| 3 | Dashboard MVP (D) | 27 | 17 | 0 | 0 | 10 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **49** | **0** | **1** | **96** |
+| **All** | | **146** | **50** | **0** | **1** | **95** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -162,7 +162,7 @@ Pages
 - [x] D-14 · EmployeeProfile: header w/ live status, tabs overview / attendance (log: place · distance · method · status + privacy note) / leaves (balances) · depends: D-11 · done when: matches `EmployeeProfile.dc.html` · files: `features/employees/profile/`
 - [x] D-15 · EmployeeProfile: projects / evaluations / audit tabs (lazy) + edit + reset device binding (confirm, audited) · depends: D-14, A-20 · done when: reset device works and appears in audit tab · files: same
 - [x] D-16 · LiveAttendance: map with geofence circles + today's points by result (Realtime, scoped, disposed), legend, live feed · depends: D-07, A-30 · done when: new event appears without refresh (manual test logged) · files: `features/attendance/live/`
-- [ ] D-17 · LiveAttendance tabs: monthly log + regularizations + exceptions approve/reject · depends: D-16, A-20 · done when: decisions update rows; widget test · files: `features/attendance/`
+- [x] D-17 · LiveAttendance tabs: monthly log + regularizations + exceptions approve/reject · depends: D-16, A-20 · done when: decisions update rows; widget test · files: `features/attendance/`
 - [ ] D-18 · HRLeaves requests table: multi-select bulk approve/reject (manager-approved only when HR needed), conflict notes · depends: D-07, A-22 · done when: matches `HRLeaves.dc.html`; bulk approve unit tests · files: `features/leaves/`
 - [ ] D-19 · HRLeaves: month calendar heatmap, holidays CRUD, balances tab with audited adjustments · depends: D-18 · done when: widget test · files: `features/leaves/`
 - [ ] D-20 · Settings shell (tabs) + Sites & geofences editor (list + map, drag center, radius 50–300, coords, methods, out-of-zone policy, accuracy limit) + widget test · depends: D-07 · done when: matches `Settings.dc.html`; saved radius read back from DB · files: `features/settings/sites/`

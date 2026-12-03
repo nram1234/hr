@@ -375,3 +375,10 @@ Never edit old entries; add a new one.
 - **Tests:** feed in 4 variants (all six chip kinds, design detail strings, privacy note), Realtime trigger → refresh, leaving disposes the channel, tone rules.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 66/66 ✓.
 - **Next:** D-17.
+
+## 2026-12-03 · D-17 · Attendance tabs (monthly, corrections, exceptions)
+
+- **Done:** `attendance_admin.dart` (`summarize()` per employee: present, late days/minutes, absent, leave, worked, overtime; `monthlySummaryProvider(month)` paging attendance_days 1000 at a time; pending regularizations / exceptions providers; `AttendanceDecisions` → `decide_regularization`, `decide_attendance_exception` + refresh). Tabs: monthly log with month switcher; corrections (date, requested in/out, reason, status) and exceptions (date/time, "380 م من رُكن ماركت", ±accuracy, reason) with approve/reject → confirm dialog with optional note (hidden for read-only executives).
+- **Tests:** summarize unit test; approve with note; reject; English monthly table.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 70/70 ✓.
+- **Next:** D-18.

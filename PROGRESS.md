@@ -353,3 +353,10 @@ Never edit old entries; add a new one.
 - **Tests:** Arabic template round trip; English/key headers, numeric phone, blank rows, unknown header; dialog steps + disabled import before validation.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 52/52 ✓.
 - **Next:** D-14.
+
+## 2026-12-03 · D-14 · Employee profile (header, overview, attendance, leaves)
+
+- **Done:** `profile_repository.dart` (`employeeProfileProvider(id)`: employee, today, last 45 days of days + first accepted check-in per day (site, distance, method), month stats (days present, late days/minutes, overtime, project hours from timesheets), current-year balances, recent requests, project memberships with embedded project + hours, published evaluation results with embedded cycle, active/pending device; `employeeAuditProvider(id)`). Embedded selects over composite FKs verified live. `EmployeeProfilePage` (breadcrumb, header: avatar, name, live status chip with time, job · department, manager, hybrid office days, hire date, edit (HR only); tabs in `?tab=`; audit tab only for HR) + tabs: overview (design layout: 4 stats, recent check-ins table place · distance · method · status incl. "ناقص" for missing check-out, privacy note, projects card, leaves & last evaluation), attendance (full 45-day log), leaves (balances table + requests). Status chips now ellipsize instead of overflowing narrow table cells.
+- **Tests:** profile in 4 variants (status with time, manager, "المقر · ٤٢ م", missing check-out, privacy note, balance), leaves tab.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 57/57 ✓.
+- **Next:** D-15.

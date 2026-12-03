@@ -26,7 +26,7 @@ class HrStatusChip extends StatelessWidget {
           children: [
             Container(width: 7, height: 7, decoration: BoxDecoration(color: t.dot, shape: BoxShape.circle)),
             const SizedBox(width: 6),
-            Text(label, style: HrType.label.copyWith(color: t.fg)),
+            Flexible(child: Text(label, style: HrType.label.copyWith(color: t.fg), overflow: TextOverflow.ellipsis, maxLines: 1)),
           ],
         ),
       ),

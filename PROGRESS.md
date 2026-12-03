@@ -337,3 +337,11 @@ Never edit old entries; add a new one.
 - **Tests:** table in 4 variants; filter + paging update the URL; row navigation; executive read-only; query round trip + sanitising.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 46/46 ✓.
 - **Next:** D-12.
+
+## 2026-12-03 · D-12 · Employee form + invite
+
+- **Done:** repository writes (`save` create/update with only the client-writable columns + `employee_sites` sync, `get`, `siteIdsOf`, `invitable`, `invite` via the `invite-employees` function → `InviteUnavailable` on 404). `EmployeeFormDialog` (Arabic/English name, email/phone with validation "email or phone", employee no, job title, department, branch, manager (directory), shift, work type, hire date, status on edit, hybrid schedule chips for the tenant's working days, allowed client sites for field/hybrid). Invite: picker of employees without an account → function; clear message while the function isn't deployed (S-04). `tenantProvider` + `dowKeys` in reference data. `FixedSession` moved to `test/fakes.dart`.
+- **Live check (HR JWT, hosted):** insert employee with the form's payload 201, employee_sites insert 201, update 204, delete 204 (probe row removed); invite function 404 → handled.
+- **Tests:** validation, hybrid days (no Fri/Sat) + toggling, field sites, English labels.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 49/49 ✓.
+- **Next:** D-13.

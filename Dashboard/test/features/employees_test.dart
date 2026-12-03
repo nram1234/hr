@@ -1,6 +1,5 @@
 import 'package:dashboard/core/data/reference_data.dart';
 import 'package:dashboard/core/models/models.dart';
-import 'package:dashboard/features/auth/domain/session.dart';
 import 'package:dashboard/features/auth/presentation/session_provider.dart';
 import 'package:dashboard/features/employees/data/employees_repository.dart';
 import 'package:dashboard/features/employees/presentation/employees_page.dart';
@@ -56,13 +55,6 @@ const _rows = [
     ),
     visited,
   );
-}
-
-class FixedSession extends SessionController {
-  FixedSession(this.value);
-  final AppSession? value;
-  @override
-  AppSession? build() => value;
 }
 
 void main() {

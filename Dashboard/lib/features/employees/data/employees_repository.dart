@@ -87,6 +87,7 @@ final employeesRepositoryProvider = Provider<EmployeesRepository>((ref) => Emplo
 class EmployeesRepository {
   EmployeesRepository(this._db);
   final SupabaseClient _db;
+  SupabaseClient get client => _db;
 
   Future<EmployeePage> list(EmployeeQuery query, {DateTime? today}) async {
     final day = Fmt.dateIso(today ?? DateTime.now());
@@ -142,6 +143,78 @@ class EmployeesRepository {
   static String _camel(String snake) {
     final parts = snake.split('_');
     return parts.first + parts.skip(1).map((p) => p[0].toUpperCase() + p.substring(1)).join();
+  }
+}
+
+/// Invites can't be sent yet (Edge Function not deployed — TASKS S-04).
+class InviteUnavailable implements Exception {
+  const InviteUnavailable();
+}
+
+class InviteResult {
+  const InviteResult({required this.invited, required this.skipped});
+  final int invited;
+  final List<String> skipped;
+}
+
+extension EmployeeWrites on EmployeesRepository {
+  static const _writable = [
+    'employee_no', 'full_name_ar', 'full_name_en', 'email', 'phone', 'job_title', 'department_id', 'branch_id',
+    'manager_id', 'work_type', 'hybrid_schedule', 'hired_at', 'status', 'shift_id',
+  ];
+
+  Map<String, dynamic> _payload(Employee e) {
+    final json = e.toJson();
+    return {
+      for (final k in _writable) k: json[k],
+      if (e.hiredAt != null) 'hired_at': Fmt.dateIso(e.hiredAt!),
+    };
+  }
+
+  /// Creates or updates an employee and syncs the allowed sites. Returns the employee id.
+  Future<String> save(Employee e, {required bool isNew, List<String> siteIds = const []}) async {
+    final db = client;
+    String id;
+    if (isNew) {
+      final row = await db.from('employees').insert({..._payload(e), 'tenant_id': e.tenantId, 'status': 'invited'}).select('id').single();
+      id = row['id'] as String;
+    } else {
+      await db.from('employees').update(_payload(e)).eq('id', e.id);
+      id = e.id;
+    }
+    await db.from('employee_sites').delete().eq('employee_id', id);
+    if (siteIds.isNotEmpty) {
+      await db.from('employee_sites').insert([for (final s in siteIds) {'tenant_id': e.tenantId, 'employee_id': id, 'site_id': s}]);
+    }
+    return id;
+  }
+
+  Future<List<String>> siteIdsOf(String employeeId) async {
+    final rows = await client.from('employee_sites').select('site_id').eq('employee_id', employeeId);
+    return [for (final r in rows) r['site_id'] as String];
+  }
+
+  Future<Employee> get(String id) async =>
+      Employee.fromJson(await client.from('employees').select(employeeColumns).eq('id', id).single());
+
+  /// Employees waiting for an invite (no linked user yet).
+  Future<List<Employee>> invitable() async {
+    final rows = await client.from('employees').select(employeeColumns).isFilter('user_id', null).eq('status', 'invited').order('full_name_ar');
+    return rows.map(Employee.fromJson).toList();
+  }
+
+  Future<InviteResult> invite(List<String> ids, {String? redirectTo}) async {
+    try {
+      final res = await client.functions.invoke('invite-employees', body: {'employee_ids': ids, 'redirect_to': ?redirectTo});
+      final data = (res.data as Map).cast<String, dynamic>();
+      return InviteResult(
+        invited: (data['invited'] as List).length,
+        skipped: [for (final s in data['skipped'] as List) ((s as Map)['reason'] ?? '').toString()],
+      );
+    } on FunctionException catch (e) {
+      if (e.status == 404) throw const InviteUnavailable();
+      rethrow;
+    }
   }
 }
 

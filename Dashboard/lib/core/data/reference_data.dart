@@ -40,3 +40,14 @@ extension BilingualName on ({String ar, String? en}) {
 }
 
 String pickName(String lang, String ar, String? en) => lang == 'en' && (en?.isNotEmpty ?? false) ? en! : ar;
+
+/// The signed-in user's company (weekend, timezone, settings).
+final tenantProvider = FutureProvider<Tenant?>((ref) async {
+  final session = ref.watch(sessionProvider);
+  if (session?.tenantId == null) return null;
+  final row = await ref.watch(supabaseProvider).from('tenants').select().eq('id', session!.tenantId!).maybeSingle();
+  return row == null ? null : Tenant.fromJson(row);
+});
+
+/// Day-of-week keys used by `hybrid_schedule` (0 = Sunday).
+const dowKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];

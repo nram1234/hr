@@ -2,6 +2,7 @@ import 'package:dashboard/core/models/enums.dart';
 import 'package:dashboard/core/models/org.dart';
 import 'package:dashboard/features/auth/data/auth_repository.dart';
 import 'package:dashboard/features/auth/domain/session.dart';
+import 'package:dashboard/features/auth/presentation/session_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const hrSession = AppSession(userId: 'u-hr', email: 'hala@x.test', tenantId: 't1', employeeId: 'e-hr', roles: {AppRole.employee, AppRole.hr, AppRole.companyAdmin});
@@ -36,4 +37,11 @@ class FakeAuthRepository implements AuthRepository {
   Future<void> sendPasswordReset(String email, {String? redirectTo}) async {}
   @override
   Future<void> setPassword(String password) async {}
+}
+
+class FixedSession extends SessionController {
+  FixedSession(this.value);
+  final AppSession? value;
+  @override
+  AppSession? build() => value;
 }

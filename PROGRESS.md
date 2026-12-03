@@ -396,3 +396,11 @@ Never edit old entries; add a new one.
 - **Tests:** leave counts across month boundary; heatmap semantics + holidays; balances table + adjust action; holidays tab in English.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 80/80 ✓.
 - **Next:** D-20.
+
+## 2026-12-03 · D-20 · Settings shell + sites & geofences editor
+
+- **Done:** `settings_repository.dart` (sites with EWKT location `SRID=4326;POINT(lng lat)`, shifts, leave types, tenant profile/settings, roles; invalidates reference providers). `SettingsPage` (`?tab=sites|shifts|leave_policies|criteria|roles|anti_cheat|audit|company`, criteria + audit = Phase 2 placeholders). `SitesEditor`: site list with kind · radius, add site; `SiteForm`: OSM map with circle, tap to move the centre, radius slider 50–300 (25 steps, semantic value), Arabic/English name, kind, branch (branch sites) or client name, lat/lng fields, allowed methods (GPS can't be the last one removed), out-of-zone policy radios, accuracy note from the tenant (or site override), active switch; save enabled only when changed; read-only for executives. New sites default to the tenant's default radius.
+- **Live check (HR, hosted):** updated a client site's radius 100→150, centre (EWKT), methods and policy → `site_list` returned the new values; reverted.
+- **Tests:** editor in 4 variants (design strings), slider changes radius + enables save, client site shows reject policy + client name, executive read-only, EWKT order.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 88/88 ✓.
+- **Next:** D-21.

@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dashboard (Chrome · dev)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "Dashboard",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define-from-file=env/dev.json"]
+    },
+    {
+      "name": "Dashboard (Chrome · release)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "Dashboard",
+      "deviceId": "chrome",
+      "flutterMode": "release",
+      "toolArgs": ["--dart-define-from-file=env/dev.json"]
+    },
+    {
+      "name": "hrapp (mobile · dev)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "hrapp",
+      "toolArgs": ["--dart-define-from-file=env/dev.json"]
+    }
+  ]
+}

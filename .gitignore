@@ -11,7 +11,8 @@
 .DS_Store
 .idea/
 *.iml
-.vscode/
+.vscode/*
+!.vscode/launch.json
 # Flutter / Dart (per-app .gitignore files cover the rest)
 .dart_tool/
 build/

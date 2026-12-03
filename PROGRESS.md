@@ -220,3 +220,11 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000023_realtime_storage.sql`, `tests/25_realtime_storage.test.sql`.
 - **Commands:** probe (storage policies + publication column lists allowed for postgres) ✓; dry-run 11/11; `migrate` ✓; `test` → 25/25 files ✓.
 - **Next:** A-24 (auto scores, cheap) then A-29, A-31.
+
+## 2026-12-03 · A-28 · Attendance cron jobs (split)
+
+- **Split:** A-28 = auto-close + absences (needed by the dashboard); **new A-28b** = check-in/out reminders (needs push, mobile step).
+- **Done:** `notify_employee()` (in-app notification row; skips employees without a user), `close_missing_checkouts(now)` (check-in without check-out after shift end + 4 h, flexible/no shift: local midnight + 4 h → auto_closed + needs_regularization + notification, idempotent), `mark_absences(now)` (yesterday + today local; skips weekend, holidays, approved leave, non-work days of the shift, days with check-in; deadline shift end + grace, flexible: end of day), `run_attendance_jobs()`; pg_cron `hr-attendance-jobs` every 15 min.
+- **Files:** `migrations/20261203000024_cron_attendance.sql`, `tests/26_cron_attendance.test.sql`.
+- **Commands:** dry-run 9/9; `migrate` ✓; `test` → 26/26 files ✓; cron job listed.
+- **Next:** A-29.

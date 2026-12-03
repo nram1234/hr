@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
-| 1 | Backend (A) | 34 | 26 | 0 | 0 | 8 |
+| 1 | Backend (A) | 35 | 27 | 0 | 0 | 8 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **145** | **29** | **0** | **1** | **115** |
+| **All** | | **146** | **30** | **0** | **1** | **115** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -81,7 +81,8 @@ Aggregates, comms, import
 - [x] A-27 · Platform RPCs: `sa_create_tenant` (+ admin invite), `sa_list_tenants` (usage, seats), support grant create/revoke · depends: A-15, A-26 · done when: pgTAP: only platform admin can call; no employee data returned · files: `migrations/0024_platform_rpcs.sql`, `tests/14_platform_rpcs.test.sql`
 
 Cron, realtime, storage
-- [ ] A-28 · pg_cron (per tenant timezone): auto-close missing check-outs (+ notify), mark absences after shift end + grace, check-in/out reminders · depends: A-23, A-25 · done when: pgTAP calls the job functions directly with fixed clock → expected rows · files: `migrations/0025_cron_attendance.sql`, `tests/15_cron_attendance.test.sql`
+- [x] A-28 · pg_cron attendance jobs: auto-close missing check-outs (+ in-app notify), mark absences after shift end + grace · depends: A-23 · done when: pgTAP with fixed clock → expected rows · files: `migrations/…_cron_attendance.sql`, `tests/26_cron_attendance.test.sql`
+- [ ] A-28b · Check-in/out reminder notifications from shift times (push via notify/FCM) · depends: A-25, A-28 · done when: reminder rows/pushes created at shift start − 15 min and end · files: `migrations/`
 - [ ] A-29 · pg_cron: monthly accrual + yearly carry-over/expiry, nightly location retention purge (per tenant days), daily usage snapshot · depends: A-22, A-28 · done when: pgTAP on job functions; coords nulled after retention, distance/site/result kept · files: `migrations/0026_cron_leaves_retention.sql`, `tests/16_cron_leaves.test.sql`
 - [x] A-30 · Realtime publication (attendance_events, attendance_days) + private Storage buckets (attachments, visit-photos, signatures, avatars, tenant-assets) with `tenant_id/employee_id` path policies · depends: A-13 · done when: pgTAP storage policy tests pass; publication lists both tables · files: `migrations/0027_realtime_storage.sql`, `tests/17_storage.test.sql`
 

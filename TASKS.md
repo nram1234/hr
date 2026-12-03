@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 10 | 0 | 0 | 17 |
+| 3 | Dashboard MVP (D) | 27 | 11 | 0 | 0 | 16 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **43** | **0** | **1** | **102** |
+| **All** | | **146** | **44** | **0** | **1** | **101** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -156,7 +156,7 @@ Foundation
 Pages
 - [x] D-09 · Overview data + 7 KPI tiles + "مستني موافقتك" counters + branch/department filters (query params) · depends: D-07, A-23 · done when: matches `Overview.dc.html` top half; provider tests · files: `features/overview/`
 - [x] D-10 · Overview: branch map, alerts (mock attempts, repeated absence, device requests), 14-day chart, Excel export + widget test · depends: D-09 · done when: widget test ar/en light/dark · files: `features/overview/`
-- [ ] D-11 · Employees table: server pagination 25/50/100, debounced search, sort, type segmented, dept/branch filters, deep links · depends: D-07 · done when: matches `Employees.dc.html`; widget test · files: `features/employees/`
+- [x] D-11 · Employees table: server pagination 25/50/100, debounced search, sort, type segmented, dept/branch filters, deep links · depends: D-07 · done when: matches `Employees.dc.html`; widget test · files: `features/employees/`
 - [ ] D-12 · Employee create/edit form (work type, hybrid schedule, shift, manager, sites) + invite by email · depends: D-11 · done when: creates employee via API; validation tests · files: `features/employees/`
 - [ ] D-13 · Import from Excel: template download → upload → validation preview (row errors) → commit via `employees-import` → invites · depends: D-12, A-26 · done when: unit tests for parsing/validation · files: `features/employees/import/`
 - [ ] D-14 · EmployeeProfile: header w/ live status, tabs overview / attendance (log: place · distance · method · status + privacy note) / leaves (balances) · depends: D-11 · done when: matches `EmployeeProfile.dc.html` · files: `features/employees/profile/`

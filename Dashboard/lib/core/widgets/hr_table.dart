@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../theme/theme.dart';
 
+export 'package:data_table_2/data_table_2.dart' show ColumnSize;
+
 class HrColumn {
   const HrColumn(this.label, {this.size = ColumnSize.M, this.numeric = false, this.sortable = false, this.fixedWidth});
   final String label;

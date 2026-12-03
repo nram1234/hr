@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/l10n/l10n.dart';
 import '../features/common/coming_soon_page.dart';
+import '../features/employees/data/employees_repository.dart';
+import '../features/employees/presentation/employees_page.dart';
 import '../features/overview/presentation/overview_page.dart';
 
 /// Page builders; each feature task replaces its placeholder (D-09 … D-25).
@@ -11,7 +13,7 @@ abstract final class Pages {
 
   static Widget overview(GoRouterState s) =>
       OverviewPage(branchId: s.uri.queryParameters['branch'], departmentId: s.uri.queryParameters['dept']);
-  static Widget employees(GoRouterState s) => _soon((l) => l.employeesTitle);
+  static Widget employees(GoRouterState s) => EmployeesPage(query: EmployeeQuery.fromUri(s.uri.queryParameters));
   static Widget employeeProfile(GoRouterState s) => _soon((l) => l.employeesTitle);
   static Widget attendance(GoRouterState s) => _soon((l) => l.attendanceTitle);
   static Widget leaves(GoRouterState s) => _soon((l) => l.leavesTitle);

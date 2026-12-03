@@ -330,3 +330,10 @@ Never edit old entries; add a new one.
 - **Tests:** alerts/trend render from the real fixture; xlsx decoded back (sheet names, Arabic header, 14 trend rows).
 - **Commands:** `flutter analyze` ✓ · `flutter test` 38/38 ✓.
 - **Next:** D-11.
+
+## 2026-12-03 · D-11 · Employees table
+
+- **Done:** `EmployeesRepository.list(EmployeeQuery)` — server-side search (Arabic/English name, email, employee no; sanitised `or=` filter, verified live), type/department/branch/pending-device filters, sort (name, work type), paging with exact count; per page it adds today's day status, active/pending device and today's mock attempts. `EmployeeQuery` ↔ URL (`?q=&type=&dept=&branch=&device=&page=&size=&sort=&asc=`). `EmployeesPage` per design: header with counts + actions (hidden for read-only executives), search (debounced), type segmented, department/branch dropdowns, table (employee with avatar + email, department, manager, type, shift, today chip / "مدعو", device text incl. pending change / mock attempt), row → profile, pager 25/50/100. Action entry points stubbed for D-12/D-13.
+- **Tests:** table in 4 variants; filter + paging update the URL; row navigation; executive read-only; query round trip + sanitising.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 46/46 ✓.
+- **Next:** D-12.

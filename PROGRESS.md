@@ -404,3 +404,10 @@ Never edit old entries; add a new one.
 - **Tests:** editor in 4 variants (design strings), slider changes radius + enables save, client site shows reject policy + client name, executive read-only, EWKT order.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 88/88 ✓.
 - **Next:** D-21.
+
+## 2026-12-03 · D-21 · Shifts editor
+
+- **Done:** `ShiftsTab` (table: name, start–end or "وردية مرنة · h:mm", grace, break, work days, night-shift + active chips; row opens editor) and `ShiftDialog` (Arabic/English name, flexible switch with required hours, start/end time pickers with live "بتعدّي نص الليل" badge, grace, break, Saturday-first work-day chips, active; validation). Writes via `SettingsRepository.saveShift` (crosses_midnight is computed by the DB).
+- **Tests:** table formats (Arabic digits, night badge, flexible hours), validation, edit prefill in English.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 91/91 ✓.
+- **Next:** D-22.

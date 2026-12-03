@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/widgets/widgets.dart';
 
-// D-21 … D-23
-class ShiftsTab extends StatelessWidget {
-  const ShiftsTab({super.key});
-  @override
-  Widget build(BuildContext context) => const HrCard(child: HrEmpty());
-}
+export 'shifts_tab.dart';
+
+// D-22 … D-23
 
 class LeavePoliciesTab extends StatelessWidget {
   const LeavePoliciesTab({super.key});

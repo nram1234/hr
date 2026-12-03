@@ -190,3 +190,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000019_leave_flow.sql`, `tests/21_leave_flow.test.sql`.
 - **Commands:** dry-runs (test-only issues: `(f()).*` evaluated the function per column; temp table grant) → 20/20; `migrate` ✓; `test` → 21/21 files ✓.
 - **Next:** A-23.
+
+## 2026-12-03 · A-23 · Aggregates
+
+- **Done:** `tenant_local_date()`, internal `_day_board()` (per active employee: day status, else weekend/holiday/not_yet; first in, late, site, distance), `pending_approvals()` (HR → tenant; manager → direct reports; leaves, leaves_waiting_hr, regularizations, exceptions, timesheets, devices), `tenant_today(branch?, department?)` (HR/company admin/executive: total, 7 KPI counts + holiday/weekend, avg late, remote_with_plan, field_visits_open, leave_sick, by_branch on-site counts, alerts mock_location / repeated_absence (≥3 in 14 days) / device_change, pending), `tenant_trend(days, branch?, dept?)` (last N working days on_time vs late), `team_today()` (manager's direct reports for mobile).
+- **Files:** `migrations/20261203000020_aggregates.sql`, `tests/22_aggregates.test.sql`.
+- **Commands:** dry-run (test operator precedence fix) → 14/14; `migrate` ✓; `test` → 22/22 files ✓.
+- **Next:** A-26.

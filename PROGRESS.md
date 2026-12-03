@@ -382,3 +382,10 @@ Never edit old entries; add a new one.
 - **Tests:** summarize unit test; approve with note; reject; English monthly table.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 70/70 ✓.
 - **Next:** D-18.
+
+## 2026-12-03 · D-18 · HR leaves: requests + bulk decisions
+
+- **Done:** `leaves_repository.dart` (`leaveQueueProvider`: pending requests (manager + HR stage), balances of those employees, `leave_calendar` entries overlapping the queue window, people on leave today; `conflictsFor()` = same-department overlaps; `LeaveActions` → `hr_bulk_decide_leaves`, `decide_leave_request`). `LeavesPage` (`?tab=requests|balances|holidays`, policies tab jumps to Settings): header "N طلب مستني · M في إجازة النهارده", requests table (employee + department, type · days, dates, balance "before ← after", status path chip, notes = "تعارض مع … <date>" in warning colour or the reason), selection only for manager-approved (pending HR) rows, approve/reject selected with confirm (reason required to reject), result "decided / skipped". Calendar/holidays/balances stubbed for D-19.
+- **Tests:** conflict rule; table in 4 variants (design strings); selection limited to HR-stage + bulk call.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 76/76 ✓.
+- **Next:** D-19.

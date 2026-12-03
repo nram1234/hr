@@ -1551,4 +1551,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String saCountsCheckins(Object n) {
     return '$n تسجيل في ٧ أيام';
   }
+
+  @override
+  String get evalGroupProjects => 'أداء المشاريع';
+
+  @override
+  String get evalGroupKpis => 'مؤشرات KPIs';
+
+  @override
+  String get evalGroupDiscipline => 'الانضباط';
+
+  @override
+  String get evalGroupBehavior => 'السلوك والتعاون';
 }

@@ -79,4 +79,32 @@ void main() {
     expect(find.text('سنوية'), findsOneWidget);
     expect(find.text('المتاح'), findsOneWidget);
   });
+
+  testWidgets('evaluations tab shows the formula breakdown', (tester) async {
+    await setViewSize(tester, const Size(1400, 1200));
+    await tester.pumpWidget(profileApp(tab: 'evaluations'));
+    await tester.pumpAndSettle();
+    expect(find.text('تقييم نوفمبر'), findsOneWidget);
+    expect(find.text('أداء المشاريع'), findsOneWidget);
+    expect(find.text('٨٧'), findsOneWidget);
+  });
+
+  testWidgets('audit tab summarises changes', (tester) async {
+    await setViewSize(tester, const Size(1400, 1200));
+    await tester.pumpWidget(profileApp(tab: 'audit'));
+    await tester.pumpAndSettle();
+    expect(find.text('job_title: — → Flutter Developer'), findsOneWidget);
+  });
+
+  testWidgets('reset device asks for confirmation', (tester) async {
+    await setViewSize(tester, const Size(1400, 1200));
+    await tester.pumpWidget(profileApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إعادة ربط الجهاز'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('الجهاز الحالي هيتلغى'), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('الجهاز الحالي هيتلغى'), findsNothing);
+  });
 }

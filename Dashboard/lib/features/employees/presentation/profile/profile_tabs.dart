@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/data/reference_data.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/models/models.dart';
+import '../../../../core/supabase/supabase.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../data/profile_repository.dart';

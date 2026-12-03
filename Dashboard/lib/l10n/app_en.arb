@@ -473,5 +473,9 @@
   "saCreated": "Company {code} created",
   "saCountsEmployees": "{n} employees",
   "saCountsSites": "{n} sites",
-  "saCountsCheckins": "{n} check-ins in 7 days"
+  "saCountsCheckins": "{n} check-ins in 7 days",
+  "evalGroupProjects": "Project performance",
+  "evalGroupKpis": "KPIs",
+  "evalGroupDiscipline": "Discipline",
+  "evalGroupBehavior": "Behaviour & teamwork"
 }

@@ -360,3 +360,10 @@ Never edit old entries; add a new one.
 - **Tests:** profile in 4 variants (status with time, manager, "المقر · ٤٢ م", missing check-out, privacy note, balance), leaves tab.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 57/57 ✓.
 - **Next:** D-15.
+
+## 2026-12-03 · D-15 · Employee profile (projects, evaluations, audit, device)
+
+- **Done:** projects tab (role, period, hours, status), evaluations tab (cycle, total, breakdown by formula group, manager note), audit tab (HR only: when, action, entity, field changes `key: before → after`), device actions: approve the pending device (confirm) and reset device binding (destructive confirm) via `approve_device_change` / `reset_device_binding` RPCs (audited server-side, pgTAP-tested in A-20). New ARB keys `evalGroup*`; `tool/arb_add.py` adds keys to both Dashboard ARB files.
+- **Tests:** evaluations breakdown, audit change summary, reset-device confirmation/cancel.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 60/60 ✓.
+- **Next:** D-16.

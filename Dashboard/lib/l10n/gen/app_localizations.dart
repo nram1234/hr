@@ -2941,6 +2941,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{n} تسجيل في ٧ أيام'**
   String saCountsCheckins(Object n);
+
+  /// No description provided for @evalGroupProjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'أداء المشاريع'**
+  String get evalGroupProjects;
+
+  /// No description provided for @evalGroupKpis.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤشرات KPIs'**
+  String get evalGroupKpis;
+
+  /// No description provided for @evalGroupDiscipline.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانضباط'**
+  String get evalGroupDiscipline;
+
+  /// No description provided for @evalGroupBehavior.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلوك والتعاون'**
+  String get evalGroupBehavior;
 }
 
 class _AppLocalizationsDelegate

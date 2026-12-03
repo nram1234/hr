@@ -762,5 +762,9 @@
     "placeholders": {
       "n": {}
     }
-  }
+  },
+  "evalGroupProjects": "أداء المشاريع",
+  "evalGroupKpis": "مؤشرات KPIs",
+  "evalGroupDiscipline": "الانضباط",
+  "evalGroupBehavior": "السلوك والتعاون"
 }

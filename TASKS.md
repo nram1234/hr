@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 3 | 3 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 19 | 0 | 0 | 15 |
+| 1 | Backend (A) | 34 | 20 | 0 | 0 | 14 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **22** | **0** | **0** | **122** |
+| **All** | | **144** | **23** | **0** | **0** | **121** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -66,7 +66,7 @@ Security
 Attendance logic
 - [x] A-18 · SQL attendance core: resolve allowed site(s) by work type / hybrid day / field assignment; geofence (`ST_DWithin`, `ST_Distance`); day computation (present/late via shift+grace, worked, early leave, overtime, breaks, night shift crossing midnight) as `record_attendance_event` (security definer, idempotent) · depends: A-13 · done when: pgTAP: accept at 42 m, reject at 380 m, pending_exception by policy; late/early/overtime incl. midnight; same idempotency key → one row · files: `migrations/0016_attendance_logic.sql`, `tests/06_geofence.test.sql`, `tests/07_day_math.test.sql`, `tests/08_idempotency.test.sql`
 - [ ] A-19 · Edge Function `attendance-check` + `_shared/` (client, auth, errors, cors): JWT → employee, device binding (pending device on mismatch), mock/accuracy rejects, offline window → `uploaded_late`, receipt JSON (CheckInSuccess) · depends: A-18 · done when: Deno tests pass; `supabase functions serve` + curl returns receipt / `device_not_bound` / `gps_too_weak` · files: `supabase/functions/attendance-check/`, `supabase/functions/_shared/`
-- [ ] A-20 · RPCs `submit_regularization`, `decide_regularization`, `decide_attendance_exception`, `approve_device_change` (+ reset device) · depends: A-18 · done when: pgTAP: only manager/HR can decide; day recomputed; audited · files: `migrations/0017_attendance_decisions.sql`, `tests/09_decisions.test.sql`
+- [x] A-20 · RPCs `submit_regularization`, `decide_regularization`, `decide_attendance_exception`, `approve_device_change` (+ reset device) · depends: A-18 · done when: pgTAP: only manager/HR can decide; day recomputed; audited · files: `migrations/0017_attendance_decisions.sql`, `tests/09_decisions.test.sql`
 
 Leaves
 - [ ] A-21 · Working-days function (weekend from tenant + holidays, half day) + `leave_request_preview` (balance after, team overlap, department `min_presence`, approval path) · depends: A-14 · done when: pgTAP: weekend/holiday exclusion, conflicts detected · files: `migrations/0018_leave_preview.sql`, `tests/10_leave_days.test.sql`

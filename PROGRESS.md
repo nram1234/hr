@@ -169,3 +169,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000016_attendance_logic.sql`, `tests/18_attendance_check.test.sql`.
 - **Commands:** dry-run (migration + test in one rolled-back tx) → 30/30 ✓; `migrate` ✓; `test` → 18/18 files ✓.
 - **Next:** A-20 (A-19 deferred to mobile step).
+
+## 2026-12-03 · A-20 · Attendance decisions + device binding
+
+- **Done:** `bind_device()` (**new**, for login: first device active, same device refresh, other device → pending), `approve_device_change()` (HR; revokes old active, activates pending; or rejects), `reset_device_binding()` (HR), `decide_attendance_exception()` (manager of employee or HR; approve → accepted + day recomputed; reject → `exception_rejected`), `submit_regularization()` (no future days; no manager → pending_hr), `decide_regularization()` (manager or HR; approve inserts `manual` events with the corrected time as server_time + recompute). All audited via A-16 triggers.
+- **Files:** `migrations/20261203000017_attendance_decisions.sql`, `tests/19_attendance_decisions.test.sql`.
+- **Commands:** dry-runs found 2 issues before applying (test used a future date; decide order → wrong error code) → fixed; `migrate` ✓; `test` → 19/19 files, 408 assertions ✓.
+- **Next:** A-21.

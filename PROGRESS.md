@@ -68,3 +68,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000006_leaves.sql`, `tests/06_leaves_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 6/6 files, 60 assertions ✓ (plan count fixed 9 → 8).
 - **Next:** A-07.
+
+## 2026-12-03 · A-07 · Work tables
+
+- **Done:** `projects` (manager_id, status planned/active/on_hold/completed/cancelled; on-track/at-risk/over is computed later from hours vs budget), `sites.project_id` FK, `project_members` (role, allocation 0–100, joined_on/left_on for the profile's project periods), `tasks`, `timesheet_entries` (one running timer per employee; timer needs started_at; review fields), `daily_reports` (plan must be a JSON array; unique per day). RLS on all.
+- **Files:** `migrations/20261203000007_work.sql`, `tests/07_work_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 7/7 files, 69 assertions ✓.
+- **Next:** A-08.

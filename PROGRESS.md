@@ -20,3 +20,8 @@ Never edit old entries; add a new one.
 - **Checks:** auth health with publishable key → 200. DB: PostgreSQL 17.12, `public` empty; available: postgis, pg_cron, pg_net, pgcrypto, pgtap; installed: pgcrypto, uuid-ossp, pg_stat_statements, supabase_vault.
 - **Open:** S-02 (delete `prompts/`) waiting for owner. Later: `SUPABASE_ACCESS_TOKEN` for auth hook / function deploys (or manual dashboard steps).
 - **Next:** A-01.
+
+## 2026-12-03 · S-02 · Remove obsolete prompts/
+
+- **Done:** owner OK'd; checked all 3 files start with "OBSOLETE — do not use"; `git rm -r prompts`.
+- **Next:** A-01.

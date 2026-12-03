@@ -316,3 +316,10 @@ Never edit old entries; add a new one.
 - **Tests:** validation, unknown company (ar), wrong password (en), success stores session + company code, password toggle (`test/fakes.dart` fake repository).
 - **Commands:** `flutter analyze` ✓ · `flutter test` 29/29 ✓.
 - **Next:** D-09.
+
+## 2026-12-03 · D-09 · Overview: data, KPIs, pending, filters
+
+- **Done:** `core/data/reference_data.dart` (session-scoped providers for branches, departments, shifts, sites via `site_list`, leave types, directory + lookups; explicit column lists). `overview_repository.dart` (`tenantTodayProvider`, `tenantTrendProvider`, family keyed by branch/department). `OverviewPage` (header with long date + last update, employee search → `/employees?q=`, branch + department filters in the URL `?branch=&dept=`, 7 KPI tiles with dot + label + hint in a responsive grid, "مستني موافقتك" rows linking to each queue; error state with retry). Provider retry policy for Riverpod 3 (`providerRetry`: only transient errors, max 3; server-answered errors shown immediately) — tests disable retry.
+- **Tests:** overview in ar/en × light/dark with the **real** `tenant_today` fixture; error + retry; pending row navigation; family keys.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 36/36 ✓.
+- **Next:** D-10.

@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/app.dart';
 import 'app/preferences.dart';
 import 'core/env/env.dart';
+import 'core/supabase/supabase.dart';
 
 Future<void> main() async {
   await runZonedGuarded<Future<void>>(() async {
@@ -34,6 +35,7 @@ Future<void> main() async {
 
     runApp(
       ProviderScope(
+        retry: providerRetry,
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
         child: const DashboardApp(),
       ),

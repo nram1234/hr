@@ -30,6 +30,7 @@ Widget testApp(
   Size size = const Size(1400, 1000),
 }) =>
     ProviderScope(
+      retry: (_, _) => null,
       overrides: overrides,
       child: MediaQuery(
         data: MediaQueryData(size: size),

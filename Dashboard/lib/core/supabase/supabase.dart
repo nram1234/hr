@@ -10,3 +10,11 @@ String errorCode(Object e) => switch (e) {
       AuthException(:final code) => code ?? 'auth_error',
       _ => 'error',
     };
+
+/// Riverpod 3 retries failing providers by default. Retry only transient failures (network) up to 3 times;
+/// errors the server answered with (permission, validation) are shown immediately.
+Duration? providerRetry(int retryCount, Object error) {
+  if (error is PostgrestException || error is AuthException || error is FormatException || error is TypeError) return null;
+  if (retryCount >= 3) return null;
+  return Duration(milliseconds: 400 * (1 << retryCount));
+}

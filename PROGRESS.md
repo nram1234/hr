@@ -450,3 +450,12 @@ Never edit old entries; add a new one.
 - **Accessibility already in place:** semantic labels on KPI tiles, chips, nav items (selected), calendar days, charts (text summaries), icon buttons (tooltips), headers marked as headers; status always dot + word; RTL/LTR mirrored layouts.
 - **Commands:** `tool/dash_check.sh` → analyze ✓, 148/148 tests ✓, theme sync ✓; both release builds ✓.
 - **Next:** D-27 (Step 3 wrap).
+
+## 2026-12-03 · D-27 · Step 3 (Dashboard MVP) wrap
+
+- **State:** D-01 … D-27 done. `tool/dash_check.sh`: analyze clean, 148/148 tests, theme identical to hrapp. Release + wasm builds OK. Backend suite 28/28 files (518 assertions).
+- **Built:** auth (company code / Super Admin / forgot / set password, idle timeout), role-guarded router + responsive shell, Overview, Employees (table, form, import, invite), Employee profile (6 tabs, device actions), Live attendance (Realtime) + monthly log + corrections + exceptions, HR leaves (bulk approve, conflicts, calendar, holidays, balances), Settings (sites/geofences, shifts, leave policies, roles, anti-cheat, company), Reports (3 + Excel), Super Admin (tenants, detail, onboarding).
+- **Deviations from the designs:** card padding 16 (design 18) to stay on tokens; the Overview/Attendance maps are real OSM maps instead of the stylised grid mock; no dashboard login design existed (built from the design system); Projects, Evaluations, Plans, Usage, Support and Settings › criteria/audit are "Phase 2/3" placeholders; Reports ships 3 of the 7 catalog items; invites can't be sent until S-04.
+- **New open questions:** Q26 (tenants can't be deleted), Q27 (production map tiles), Q28 (Employees "today" uses the browser date) — added to both projects.
+- **Still open elsewhere:** S-04 (function deploy permission) · A-19, A-24, A-25, A-28b, A-33 (mobile-step backend) · Steps 2, 4, 5.
+- **Next:** owner review of Step 3; then Step 2 (mobile) per the execution order.

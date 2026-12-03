@@ -61,3 +61,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000005_attendance.sql`, `tests/05_attendance_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 5/5 files, 52 assertions ✓ (plan count fixed 11 → 10).
 - **Next:** A-06.
+
+## 2026-12-03 · A-06 · Leave tables
+
+- **Done:** `leave_types` (code per tenant, paid, tracks_balance, attachment/HR approval flags, counts_weekends, allows_half_day, accrual jsonb, carry-over, expiry, max per request, color_role), `leave_balances` (adds `adjusted` for audited HR adjustments; `available` generated; check never negative), `leave_requests` (half day + part, working_days, manager/HR decision fields, cancelled_at; exclusion constraint: no overlapping live requests per employee), `holidays` (unique per tenant+date). RLS on all.
+- **Files:** `migrations/20261203000006_leaves.sql`, `tests/06_leaves_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 6/6 files, 60 assertions ✓ (plan count fixed 9 → 8).
+- **Next:** A-07.

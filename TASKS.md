@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 2 | 2 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 9 | 0 | 0 | 25 |
+| 1 | Backend (A) | 34 | 10 | 0 | 0 | 24 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **143** | **11** | **0** | **0** | **132** |
+| **All** | | **143** | **12** | **0** | **0** | **131** |
 
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
@@ -45,7 +45,7 @@ Schema
 - [x] A-06 · Leave tables: leave_types, leave_balances (`available` generated, check ≥ 0), leave_requests, holidays · depends: A-03 · done when: `db reset` clean · files: `migrations/0006_leaves.sql`
 - [x] A-07 · Work tables: projects, project_members, tasks, timesheet_entries, daily_reports · depends: A-03 · done when: `db reset` clean · files: `migrations/0007_work.sql`
 - [x] A-08 · Evaluation tables: evaluation_criteria, evaluation_cycles, evaluations, evaluation_results · depends: A-03 · done when: `db reset` clean · files: `migrations/0008_evaluations.sql`
-- [ ] A-09 · Platform & comms: subscriptions, invoices, usage_snapshots, notifications, push_tokens, audit_log, support_access_grants · depends: A-03 · done when: `db reset` clean · files: `migrations/0009_platform.sql`
+- [x] A-09 · Platform & comms: subscriptions, invoices, usage_snapshots, notifications, push_tokens, audit_log, support_access_grants · depends: A-03 · done when: `db reset` clean · files: `migrations/0009_platform.sql`
 
 Security
 - [ ] A-10 · Auth helpers (`auth_tenant_id`, `auth_employee_id`, `has_role`, `is_manager_of`, `is_super_admin`) + custom access token hook (tenant_id, employee_id, roles) registered in config.toml · depends: A-03 · done when: a test user's JWT contains the 3 claims; helpers return them · files: `migrations/0010_auth_helpers.sql`, `config.toml`

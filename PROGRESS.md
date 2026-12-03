@@ -82,3 +82,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000008_evaluations.sql`, `tests/08_evaluations_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 8/8 files, 76 assertions ✓.
 - **Next:** A-09.
+
+## 2026-12-03 · A-09 · Platform & comms tables
+
+- **Done:** `subscriptions` (one non-cancelled per tenant, provider/provider_ref for Q10), `invoices`, `usage_snapshots` (PK tenant+date), `notifications` (bilingual title/body, data jsonb deep link, unread index), `push_tokens` (unique token, ios/android/web), `audit_log` (bigint identity, append-only: update/delete/truncate raise 42501), `support_access_grants` (scope ⊆ modules, reason required, **max 7 days — assumption**, revocable). RLS on all. Schema step (A-02…A-09) complete.
+- **Files:** `migrations/20261203000009_platform.sql`, `tests/09_platform_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 9/9 files, 87 assertions ✓.
+- **Next:** A-10 (auth helpers + custom access token hook — hosted project needs the hook enabled in Dashboard → Authentication → Hooks, or a SUPABASE_ACCESS_TOKEN).

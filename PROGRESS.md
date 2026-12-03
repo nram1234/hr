@@ -419,3 +419,11 @@ Never edit old entries; add a new one.
 - **Tests:** table + law note + chips; edit prefill (tier 30 days, carry-over 5, code locked); validation (English).
 - **Commands:** `flutter analyze` ✓ · `flutter test` 94/94 ✓.
 - **Next:** D-23.
+
+## 2026-12-03 · D-23 · Roles, anti-cheat, company profile
+
+- **Done:** `admin_tabs.dart`: **Roles** matrix (employees × team lead / project manager / HR / company admin / executive; editable by company admin only — HR sees read-only; invited employees without an account and the admin's own company-admin role are locked; upsert with `on_conflict` + ignore duplicates / delete). **Anti-cheat** (tenant `settings`: GPS accuracy limit, default radius, default out-of-zone policy, offline window, default grace, coordinate retention; range validation; statements on mock rejection, device binding, privacy). **Company profile** (name, English name, code read-only, timezone, default language, Saturday-first weekend chips). Company-admin only (matches the `tenants_update` RLS policy).
+- **Live check (company admin, hosted):** tenant settings update 204 (grace 15→20, verified, reverted); role upsert 201, duplicate upsert 201 (ignored), delete 204.
+- **Tests:** roles locks; HR read-only; anti-cheat defaults; company weekend chips in English.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 98/98 ✓.
+- **Next:** D-24.

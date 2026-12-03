@@ -176,3 +176,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000017_attendance_decisions.sql`, `tests/19_attendance_decisions.test.sql`.
 - **Commands:** dry-runs found 2 issues before applying (test used a future date; decide order → wrong error code) → fixed; `migrate` ✓; `test` → 19/19 files, 408 assertions ✓.
 - **Next:** A-21.
+
+## 2026-12-03 · A-21 · Leave working days + preview
+
+- **Done:** `leave_working_days()` / `leave_working_dates()` (tenant weekend + holidays, half day, types counting weekends; internal only — not granted to clients so other tenants' holidays can't be probed), `_leave_request_preview(employee, …)` + `leave_request_preview(type, start, end, half_day)` returning working_days, balance_before/after, conflicts (same-department colleagues with overlapping live requests), team {size, min_present, min_presence, ok}, approval_path (employee → manager → HR when the type requires it or no manager), errors (no_working_days, half_day_not_allowed, max_days_exceeded, no_balance, insufficient_balance, overlaps_existing), can_submit. Balance year = start date's year (**assumption**; cross-year requests not split).
+- **Files:** `migrations/20261203000018_leave_preview.sql`, `tests/20_leave_preview.test.sql` (reproduces the LeaveRequest design: 13–15 Dec, 14 → 11, Sara conflict, team 4 of 6, minimum 4).
+- **Commands:** dry-run caught `text[] || 'literal'` ambiguity → `array_append`; `migrate` ✓; `test` → 20/20 files ✓.
+- **Next:** A-22.

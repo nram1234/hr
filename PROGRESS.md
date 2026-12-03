@@ -459,3 +459,10 @@ Never edit old entries; add a new one.
 - **New open questions:** Q26 (tenants can't be deleted), Q27 (production map tiles), Q28 (Employees "today" uses the browser date) — added to both projects.
 - **Still open elsewhere:** S-04 (function deploy permission) · A-19, A-24, A-25, A-28b, A-33 (mobile-step backend) · Steps 2, 4, 5.
 - **Next:** owner review of Step 3; then Step 2 (mobile) per the execution order.
+
+## 2026-12-03 · Fix · Dashboard maps after a real browser run
+
+- **Owner report:** "email or password wrong" when signing in. Ran the real release build in headless Chrome (puppeteer-core + system Chrome, local SPA server): typed `NILE-TECH` / `hala.ramadan@niletech.test` / `SEED_PASSWORD` → `auth/v1/token` **200**, landed on Overview with live data. So credentials and app work; the failure was the typed values.
+- **Bug found and fixed:** maps (`HrMap`) read `initialCenter` once, so when sites arrived after the first frame the Overview map stayed on downtown Cairo without branch bubbles. `HrMap` now re-creates the map when centre/zoom/fit change and supports `fit:` (camera fits all coordinates); Overview fits all branch sites (Alexandria + HQ + Maadi visible).
+- **Note:** two `TypeError … toString` page errors came from the Flutter engine's `keyboard_binding.dart` reacting to puppeteer's synthetic key events (resolved via source maps) — not app code.
+- **Commands:** `tool/dash_check.sh` ✓.

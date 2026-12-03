@@ -31,6 +31,7 @@ class HrMap extends StatelessWidget {
     this.onTap,
     this.semanticLabel,
     this.controller,
+    this.fit = const [],
   });
 
   final LatLng center;
@@ -43,6 +44,9 @@ class HrMap extends StatelessWidget {
   final String? semanticLabel;
   final MapController? controller;
 
+  /// When ≥ 2 coordinates are given the camera fits all of them (overrides [center]/[zoom]).
+  final List<LatLng> fit;
+
   @override
   Widget build(BuildContext context) {
     final c = context.hr;
@@ -52,10 +56,15 @@ class HrMap extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(HrRadius.md),
         child: FlutterMap(
+          // FlutterMap reads initialCenter/zoom once; re-create it when they change (e.g. data arrives after first build).
+          key: ValueKey('${center.latitude},${center.longitude},$zoom,${fit.length}'),
           mapController: controller,
           options: MapOptions(
             initialCenter: center,
             initialZoom: zoom,
+            initialCameraFit: fit.length < 2
+                ? null
+                : CameraFit.coordinates(coordinates: fit, padding: const EdgeInsets.all(56), maxZoom: 15),
             onTap: onTap == null ? null : (_, p) => onTap!(p),
             interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
           ),

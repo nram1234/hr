@@ -175,7 +175,8 @@ class BranchMapCard extends ConsumerWidget {
         height: 300,
         child: HrMap(
           center: center,
-          zoom: placed.length > 1 ? 9 : 14,
+          zoom: 14,
+          fit: [for (final p in placed) p.$2],
           semanticLabel: '${l.overviewBranchMapA11y}: ${byBranch.map((b) => '${pickName(lang, b.nameAr, b.nameEn)} ${b.onSite}').join('، ')}',
           labels: [
             for (final (b, at) in placed)

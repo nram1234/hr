@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 3 | 3 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 16 | 0 | 0 | 18 |
+| 1 | Backend (A) | 34 | 17 | 0 | 0 | 17 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **19** | **0** | **0** | **125** |
+| **All** | | **144** | **20** | **0** | **0** | **124** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -60,7 +60,7 @@ Security
 - [x] A-13 · RLS attendance + location privacy (raw lat/lng only for self, direct manager, HR — via column privileges / secured view) · depends: A-05, A-12 · done when: pgTAP: employee can't read colleague coords; manager direct reports only; HR whole tenant · files: `migrations/0012_rls_attendance.sql`, `tests/03_location_privacy.test.sql`
 - [x] A-14 · RLS leaves, work, evaluations · depends: A-06, A-07, A-08, A-12 · done when: policies for every op; pgTAP role checks pass · files: `migrations/0013_rls_leaves_work_eval.sql`
 - [x] A-15 · RLS platform/comms; Super Admin (tenants/subscriptions/usage only); `support_access_grants` (time-boxed, scoped, every read audited) · depends: A-09, A-12 · done when: pgTAP: Super Admin can't read employees without grant, can with active grant, read is logged · files: `migrations/0014_rls_platform.sql`, `tests/04_super_admin.test.sql`
-- [ ] A-16 · audit_log trigger on sensitive tables (employees, devices, attendance corrections, leave decisions, evaluations, settings, roles, support grants) · depends: A-15 · done when: pgTAP: update on each table writes before/after jsonb + actor · files: `migrations/0015_audit.sql`, `tests/05_audit.test.sql`
+- [x] A-16 · audit_log trigger on sensitive tables (employees, devices, attendance corrections, leave decisions, evaluations, settings, roles, support grants) · depends: A-15 · done when: pgTAP: update on each table writes before/after jsonb + actor · files: `migrations/0015_audit.sql`, `tests/05_audit.test.sql`
 - [ ] A-17 · pgTAP tenant isolation sweep: tenant-A user can't select/insert/update/delete any tenant-B row in **every** table (generated over `information_schema`) · depends: A-13, A-14, A-15 · done when: `supabase test db` green; test fails if a new table lacks RLS · files: `tests/02_tenant_isolation.test.sql`
 
 Attendance logic

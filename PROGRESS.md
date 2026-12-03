@@ -147,3 +147,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000014_rls_platform.sql`, `tests/15_super_admin.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 15/15 files, 169 assertions ✓.
 - **Next:** A-16.
+
+## 2026-12-03 · A-16 · Audit triggers
+
+- **Done:** generic `audit_row()` (security definer; actor = auth.uid(); tenant from row; before/after jsonb without `position`, `qr_secret`, `updated_at`; no-op updates skipped). Triggers on tenants, employees, user_roles, devices, shifts, sites, employee_shifts, employee_sites, regularization_requests, leave_types, leave_balances, leave_requests, holidays, evaluation_criteria, evaluation_cycles, evaluations, evaluation_results, support_access_grants, subscriptions; attendance_events on UPDATE only (decisions).
+- **Files:** `migrations/20261203000015_audit.sql`, `tests/16_audit.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 16/16 files, 179 assertions ✓.
+- **Next:** A-17.

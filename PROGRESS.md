@@ -75,3 +75,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000007_work.sql`, `tests/07_work_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 7/7 files, 69 assertions ✓.
 - **Next:** A-08.
+
+## 2026-12-03 · A-08 · Evaluation tables
+
+- **Done:** `evaluation_criteria` (spec column `group` → `criteria_group`, reserved word; document in BACKEND_API), `evaluation_cycles` (name, project_id for project cycles, weights snapshot, deadlines, one cycle per type+period except project), `evaluations` (unique per cycle/employee/evaluator/kind; self ⇒ evaluator = employee), `evaluation_results` (adds `breakdown` per group + `manager_note` for the mobile Evaluations screen). RLS on all.
+- **Files:** `migrations/20261203000008_evaluations.sql`, `tests/08_evaluations_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 8/8 files, 76 assertions ✓.
+- **Next:** A-09.

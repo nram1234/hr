@@ -478,5 +478,8 @@
   "evalGroupKpis": "KPIs",
   "evalGroupDiscipline": "Discipline",
   "evalGroupBehavior": "Behaviour & teamwork",
-  "settingsLeaveTierYears": "After years of service"
+  "settingsLeaveTierYears": "After years of service",
+  "reportsInsightLateness": "{dept} has the most lateness: {minutes} minutes per employee this month.",
+  "reportsNoDepartment": "No department",
+  "reportsUsedOfAvailable": "{used} used · {available} left"
 }

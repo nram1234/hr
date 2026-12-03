@@ -13,11 +13,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
-| 3 | Dashboard MVP (D) | 27 | 23 | 0 | 0 | 4 |
+| 3 | Dashboard MVP (D) | 27 | 24 | 0 | 0 | 3 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **146** | **56** | **0** | **1** | **89** |
+| **All** | | **146** | **57** | **0** | **1** | **88** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -169,7 +169,7 @@ Pages
 - [x] D-21 · Settings: Shifts editor (night shifts, grace, breaks, work days) · depends: D-20 · done when: CRUD works; validation tests · files: `features/settings/shifts/`
 - [x] D-22 · Settings: Leave policies editor (accrual, carry-over, expiry, attachment, approval path) · depends: D-20 · done when: CRUD works · files: `features/settings/leave_policies/`
 - [x] D-23 · Settings: Roles & permissions, Anti-cheat, Company profile (name, logo, language, timezone, weekend) · depends: D-20 · done when: changes persist + audited · files: `features/settings/`
-- [ ] D-24 · Reports (basic): catalog, filters, preview chart + table for monthly attendance / lateness & absence / leave balances, Excel export · depends: D-07, A-23 · done when: matches `Reports.dc.html`; exported xlsx opens with Arabic · files: `features/reports/`
+- [x] D-24 · Reports (basic): catalog, filters, preview chart + table for monthly attendance / lateness & absence / leave balances, Excel export · depends: D-07, A-23 · done when: matches `Reports.dc.html`; exported xlsx opens with Arabic · files: `features/reports/`
 - [ ] D-25 · Super Admin (basic): Tenants KPIs + table (plan, seats bar, status, renewal), tenant detail (usage, support grants), create tenant · depends: D-07, A-27 · done when: matches `Tenants.dc.html`; no employee data visible · files: `features/super_admin/`
 - [ ] D-26 · Responsive/a11y/dark/en pass + `flutter build web --release` (try `--wasm`) + bundle size + README deployment notes · depends: D-09…D-25 · done when: build OK, sizes logged · files: `Dashboard/README.md`
 - [ ] D-27 · Step 3 wrap: analyze + tests green, theme sync OK, deviations + OPEN_QUESTIONS, summary updated, report · depends: D-26 · done when: owner review requested · files: `TASKS.md`, `Dashboard/docs/`

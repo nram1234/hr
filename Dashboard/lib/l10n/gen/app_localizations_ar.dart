@@ -1566,4 +1566,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsLeaveTierYears => 'بعد كام سنة خدمة';
+
+  @override
+  String reportsInsightLateness(Object dept, Object minutes) {
+    return '$dept فيه أعلى تأخير: $minutes دقيقة لكل موظف في الشهر.';
+  }
+
+  @override
+  String get reportsNoDepartment => 'بدون قسم';
+
+  @override
+  String reportsUsedOfAvailable(Object used, Object available) {
+    return '$used مستخدم · $available متاح';
+  }
 }

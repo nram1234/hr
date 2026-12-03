@@ -2971,6 +2971,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعد كام سنة خدمة'**
   String get settingsLeaveTierYears;
+
+  /// No description provided for @reportsInsightLateness.
+  ///
+  /// In ar, this message translates to:
+  /// **'{dept} فيه أعلى تأخير: {minutes} دقيقة لكل موظف في الشهر.'**
+  String reportsInsightLateness(Object dept, Object minutes);
+
+  /// No description provided for @reportsNoDepartment.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون قسم'**
+  String get reportsNoDepartment;
+
+  /// No description provided for @reportsUsedOfAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'{used} مستخدم · {available} متاح'**
+  String reportsUsedOfAvailable(Object used, Object available);
 }
 
 class _AppLocalizationsDelegate

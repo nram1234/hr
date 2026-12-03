@@ -767,5 +767,20 @@
   "evalGroupKpis": "مؤشرات KPIs",
   "evalGroupDiscipline": "الانضباط",
   "evalGroupBehavior": "السلوك والتعاون",
-  "settingsLeaveTierYears": "بعد كام سنة خدمة"
+  "settingsLeaveTierYears": "بعد كام سنة خدمة",
+  "reportsInsightLateness": "{dept} فيه أعلى تأخير: {minutes} دقيقة لكل موظف في الشهر.",
+  "@reportsInsightLateness": {
+    "placeholders": {
+      "dept": {},
+      "minutes": {}
+    }
+  },
+  "reportsNoDepartment": "بدون قسم",
+  "reportsUsedOfAvailable": "{used} مستخدم · {available} متاح",
+  "@reportsUsedOfAvailable": {
+    "placeholders": {
+      "used": {},
+      "available": {}
+    }
+  }
 }

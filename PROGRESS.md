@@ -427,3 +427,10 @@ Never edit old entries; add a new one.
 - **Tests:** roles locks; HR read-only; anti-cheat defaults; company weekend chips in English.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 98/98 ✓.
 - **Next:** D-24.
+
+## 2026-12-03 · D-24 · Reports (basic) + Excel
+
+- **Done:** `reports/data/reports.dart` (pure builders: `latenessByDepartment` sorted by late minutes per employee, `filterRows` by department/type, `balancesByEmployee`). `ReportsPage` (`?report=&month=YYYY-MM&dept=&type=`): catalog of 7 reports (3 available in MVP, others "قريبًا"), month switcher + department + employee-type filters; **التأخير والغياب** (two bars per department — late minutes per employee and absence days, key insight sentence, table), **الحضور الشهري** (per employee: present, late days/minutes, absent, leave, worked, overtime), **أرصدة الإجازات** (per employee × tracked type "used · left"). Each exports to Excel (RTL sheets in Arabic). New ARB keys for the insight / no department / used-of-available.
+- **Tests:** builder rules; lateness report in 4 variants (insight sentence, catalog "soon" badges); department filter; English balances; xlsx header + rows.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 106/106 ✓.
+- **Next:** D-25.

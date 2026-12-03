@@ -302,3 +302,10 @@ Never edit old entries; add a new one.
 - **Deviation:** card padding uses `HrSpace.s16` (design 18 px) to stay on tokens.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 15/15 ✓ · theme sync ✓.
 - **Next:** D-07.
+
+## 2026-12-03 · D-07 · Router, guards, shell, sidebar
+
+- **Done:** `core/supabase/supabase.dart` (client provider, error code mapping). Auth core: `AppSession` (claims from the JWT: tenant, employee, roles, platform_admin; `canUseDashboard` = HR/company admin/executive; `readOnly` for executives), `AuthRepository` (company-code sign-in that rejects accounts of another company / non-dashboard users, Super Admin sign-in, sign-out, reset, set password), `sessionProvider` (follows auth state; every data provider will watch it so sign-out clears caches), `passwordSetupProvider` (invite/recovery). `meProvider` (name, job title, company). Router (`go_router`, path URLs): pure `redirectFor()` — signed out → `/login?from=…`; employees/team leads → `/no-access`; tenant users can't open `/sa/*`; Super Admin only `/sa/*`; invite/recovery → `/set-password`. Shell routes for HR (overview, employees(+/:id), attendance, leaves, reports, settings, projects/evaluations "soon") and Super Admin (tenants(+/:id), plans/usage/support "soon"). `AppShell`: sidebar on the start side 264 px ≥1200, 76 px icon rail 800–1199 (tooltips), drawer <800; content max 1440, padding 28/32; 30-minute idle sign-out. `Sidebar` per design: logo + company, nav with badges (employees, pending leaves / active tenants), user card menu (language, theme, sign out). Placeholder pages until each feature task; login pages stubbed (D-08).
+- **Tests:** redirect rules + JWT parsing (5); shell at 1400/1000/600 px, RTL sidebar on the right, LTR on the left (4).
+- **Commands:** `flutter analyze` ✓ · `flutter test` 24/24 ✓.
+- **Next:** D-08.

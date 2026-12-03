@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../core/l10n/l10n.dart';
+import '../features/common/coming_soon_page.dart';
+
+/// Page builders; each feature task replaces its placeholder (D-09 … D-25).
+abstract final class Pages {
+  static Widget _soon(String Function(AppLocalizations) t) => Builder(builder: (c) => ComingSoonPage(title: t(c.l10n)));
+
+  static Widget overview(GoRouterState s) => _soon((l) => l.overviewTitle);
+  static Widget employees(GoRouterState s) => _soon((l) => l.employeesTitle);
+  static Widget employeeProfile(GoRouterState s) => _soon((l) => l.employeesTitle);
+  static Widget attendance(GoRouterState s) => _soon((l) => l.attendanceTitle);
+  static Widget leaves(GoRouterState s) => _soon((l) => l.leavesTitle);
+  static Widget reports(GoRouterState s) => _soon((l) => l.reportsTitle);
+  static Widget settings(GoRouterState s) => _soon((l) => l.settingsTitle);
+  static Widget saTenants(GoRouterState s) => _soon((l) => l.saTenantsTitle);
+  static Widget saTenant(GoRouterState s) => _soon((l) => l.saTenantsTitle);
+}

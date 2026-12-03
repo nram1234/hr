@@ -5,15 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/l10n/l10n.dart';
 import '../core/theme/theme.dart';
 import 'preferences.dart';
+import 'router.dart';
 
-/// Root widget. The router (D-07) and localizations (D-04) plug in here.
+/// Root widget: router, localizations, theme.
 class DashboardApp extends ConsumerWidget {
   const DashboardApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -27,7 +29,6 @@ class DashboardApp extends ConsumerWidget {
       theme: HrTheme.light(),
       darkTheme: HrTheme.dark(),
       themeMode: ref.watch(themeModeProvider),
-      home: const Scaffold(body: Center(child: Text('HR SaaS'))),
     );
   }
 }

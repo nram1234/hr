@@ -19,6 +19,11 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | **All** | | **144** | **15** | **0** | **0** | **129** |
 
+**Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
+1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
+2. Step 3 (D-01 … D-27) **before** Step 2. Shared Freezed models and ARB keys are defined first in `Dashboard/` (and listed in both `docs/SHARED_MODELS.md`); the mobile app mirrors them later (M-03 / M-08 then depend on D-04 / D-05 instead of the reverse). D-01/D-03 no longer wait for M-01/M-04: D-03 adds `tool/check_theme_sync.sh` to **both** projects.
+3. Then Step 2 (mobile), Step 4, Step 5.
+
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
 - FCM (Q12) needs a Firebase project + `google-services.json` / `GoogleService-Info.plist` + service account → M-28 / A-25 may be `[!]` until provided.

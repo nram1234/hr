@@ -111,3 +111,9 @@ Never edit old entries; add a new one.
 - **Verified:** created a temporary tenant + auth user (email/password) + employee + `hr` role, signed in with the publishable key → JWT has `tenant_id`, `employee_id`, `roles: [employee, hr]`, `platform_admin: false`. Temporary rows deleted (counts 0).
 - **Noticed:** hosted project has `disable_signup: false` while `config.toml` says signup disabled (accounts only via HR import/invite, Q15). Not changed — asked owner.
 - **Next:** A-12.
+
+## 2026-12-03 · Re-plan (owner priority) + signup closed
+
+- **Owner:** "finish everything related to the web and the dashboard". Re-ordered in `TASKS.md` (Execution order block): dashboard-relevant backend first, then Step 3 before Step 2; shared models/ARB defined first in Dashboard and mirrored to mobile later. A-19, A-25, A-28 deferred to the mobile step.
+- **Done:** `disable_signup: true` on the hosted project via Management API (matches `config.toml` and Q15: accounts only via HR import/invite).
+- **Next:** A-12.

@@ -10,14 +10,14 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
-| 0 | Planning, git | 3 | 2 | 0 | 1 | 0 |
+| 0 | Planning, git | 3 | 3 | 0 | 0 | 0 |
 | 1 | Backend (A) | 34 | 12 | 0 | 0 | 22 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **14** | **0** | **1** | **129** |
+| **All** | | **144** | **15** | **0** | **0** | **129** |
 
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
@@ -29,7 +29,7 @@ Known risks / likely blockers (checked 2026-12-03):
 ## Step 0 — Planning & repo
 
 - [x] S-01 · Task breakdown, PROGRESS.md, git init · depends: — · done when: `TASKS.md`, `PROGRESS.md`, root `.gitignore` committed as first commit; owner approved the plan · files: `TASKS.md`, `PROGRESS.md`, `.gitignore`
-- [!] S-03 · Enable custom access token hook on the hosted project (`public.custom_access_token_hook`) · blocked: owner either sends `SUPABASE_ACCESS_TOKEN` or enables it in Dashboard → Authentication → Hooks · depends: A-10 · done when: a real sign-in returns a JWT with tenant_id, employee_id, roles · files: — (project config)
+- [x] S-03 · Enable custom access token hook on the hosted project (`public.custom_access_token_hook`) via Management API (owner sent access token) · depends: A-10 · done when: a real sign-in returns a JWT with tenant_id, employee_id, roles · files: — (project config)
 - [x] S-02 · Remove obsolete `prompts/` folder (owner OK 2026-12-03) · depends: S-01 · done when: folder deleted & committed, or kept by owner decision noted here · files: `prompts/`
 
 ## Step 1 — Backend (`hrapp/supabase/`, spec: `hrapp/PROMPT.md` Part A)

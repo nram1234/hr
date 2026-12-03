@@ -104,3 +104,10 @@ Never edit old entries; add a new one.
 - **Files:** `tests/_helpers.sql`, `tests/11_harness.test.sql`, `scripts/db.mjs`.
 - **Commands:** `test` → 11/11 files, 107 assertions ✓ (first run: expected value read under RLS → computed before impersonating).
 - **Next:** S-03 (owner sent access token), then A-12.
+
+## 2026-12-03 · S-03 · Custom access token hook enabled (hosted)
+
+- **Done:** owner sent a Supabase personal access token → saved as `SUPABASE_ACCESS_TOKEN` in `hrapp/supabase/.env` (ignored). `PATCH /v1/projects/{ref}/config/auth` → `hook_custom_access_token_enabled: true`, uri `pg-functions://postgres/public/custom_access_token_hook`.
+- **Verified:** created a temporary tenant + auth user (email/password) + employee + `hr` role, signed in with the publishable key → JWT has `tenant_id`, `employee_id`, `roles: [employee, hr]`, `platform_admin: false`. Temporary rows deleted (counts 0).
+- **Noticed:** hosted project has `disable_signup: false` while `config.toml` says signup disabled (accounts only via HR import/invite, Q15). Not changed — asked owner.
+- **Next:** A-12.

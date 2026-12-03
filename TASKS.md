@@ -15,9 +15,9 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
-| 5a | Phase 2 (P2) | 0 | 0 | 0 | 0 | 0 |
-| 5b | Phase 3 (P3) | 0 | 0 | 0 | 0 | 0 |
-| **All** | | **110** | **16** | **0** | **0** | **94** |
+| 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
+| 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
+| **All** | | **144** | **16** | **0** | **0** | **128** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).

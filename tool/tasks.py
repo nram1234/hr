@@ -41,7 +41,7 @@ def summary(text: str) -> str:
     lines = ["| Step | Scope | Total | Done | In progress | Blocked | Remaining |", "|---|---|---|---|---|---|---|"]
     tot = [0, 0, 0, 0, 0]
     for step, scope, prefix in ROWS:
-        marks = re.findall(rf"^- \[(.)\] {prefix}[0-9]", text, re.M)
+        marks = re.findall(rf"^- \[(.)\] {prefix}[A-Z0-9]", text, re.M)
         c = [len(marks), marks.count("x"), marks.count("~"), marks.count("!")]
         c.append(c[0] - c[1] - c[2] - c[3])
         tot = [a + b for a, b in zip(tot, c)]

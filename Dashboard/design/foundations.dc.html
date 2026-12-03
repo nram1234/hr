@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Foundations &amp; Components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input{font-family:inherit}
+</style>
+</helmet>
+<div class="t" dir="rtl" style="width:1440px;min-height:2150px;box-sizing:border-box;padding:72px;background:var(--bg);display:flex;flex-direction:column;gap:56px">
+  <header style="display:flex;flex-direction:column;gap:10px;max-width:880px">
+    <span style="font-size:13px;font-weight:500;color:var(--br);letter-spacing:.02em">HR SaaS · Design System v2</span>
+    <h1 style="margin:0;font-size:44px;font-weight:600;line-height:1.25">هادئ، واضح، وعربي أولًا</h1>
+    <p style="margin:0;font-size:17px;line-height:1.8;color:var(--tx2)">لون بتروليه هادئ يوحي بالثقة، ومحايدات بلمسة خضراء، وألوان حالات لا تعتمد على اللون وحده: كل حالة لها نقطة + كلمة. الخط Readex Pro، والاتجاه RTL، ووضعان فاتح وداكن من نفس الـ tokens.</p>
+  </header>
+
+  <section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+    <sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+      <div class="{{th.cls}}" style="background:var(--bg);border:1px solid var(--bd);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-size:20px;font-weight:600;color:var(--tx)">{{th.name}}</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+          <sc-for list="{{swatches}}" as="s" hint-placeholder-count="16">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="height:56px;border-radius:12px;border:1px solid var(--bd);background:{{s.v}}"></div>
+              <span style="font-size:12px;font-weight:500;color:var(--tx)">{{s.n}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px">
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0 0 4px;font-size:20px;font-weight:600">الخطوط · Readex Pro</h2>
+      <sc-for list="{{type}}" as="ty" hint-placeholder-count="10">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--bd);padding-bottom:12px">
+          <span style="font-size:{{ty.size}};font-weight:{{ty.w}};line-height:1.4">{{ty.sample}}</span>
+          <span style="font-size:12px;color:var(--tx2);white-space:nowrap;direction:ltr">{{ty.spec}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:20px;font-weight:600">المسافات والزوايا</h2>
+      <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+        <sc-for list="{{spaces}}" as="sp" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:{{sp.px}};height:{{sp.px}};background:var(--tint);border:1px solid var(--br);border-radius:4px"></div><span style="font-size:12px;color:var(--tx2)">{{sp.n}}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:16px">
+        <div style="flex:1;height:64px;border:1.5px solid var(--bd2);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--tx2)">radius/sm · 8</div>
+        <div style="flex:1;height:64px;border:1.5px solid var(--bd2);border-radius:14px;display:grid;place-items:center;font-size:12px;color:var(--tx2)">radius/md · 14</div>
+        <div style="flex:1;height:64px;border:1.5px solid var(--bd2);border-radius:22px;display:grid;place-items:center;font-size:12px;color:var(--tx2)">radius/lg · 22</div>
+      </div>
+      <h3 style="margin:8px 0 0;font-size:17px;font-weight:500">قواعد ثابتة</h3>
+      <ul style="margin:0;padding-inline-start:20px;font-size:15px;line-height:1.9;color:var(--tx2)">
+        <li>الحالة = نقطة + كلمة، أبدًا لون وحده.</li>
+        <li>أهداف اللمس ٤٤px على الأقل، والزر الأساسي ٥٢px.</li>
+        <li>text/tertiary اتغير لـ #66747A عشان يعدّي تباين ٤.٥:١.</li>
+        <li>الموقع يُطلب لحظة الحضور والانصراف فقط، بعد شاشة شرح.</li>
+        <li>كل شاشة لها Empty / Loading / Error.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:24px">
+    <h2 style="margin:0;font-size:20px;font-weight:600">المكونات</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:500;color:var(--tx2)">Button</span>
+        <button style="height:52px;border:0;border-radius:14px;background:var(--br);color:var(--onb);font-size:15px;font-weight:500">سجّل حضورك</button>
+        <button style="height:52px;border:1.5px solid var(--bd2);border-radius:14px;background:var(--sf);color:var(--tx);font-size:15px;font-weight:500">اطلب تسجيلًا استثنائيًا</button>
+        <button style="height:52px;border:0;border-radius:14px;background:var(--tint);color:var(--br);font-size:15px;font-weight:500">عرض التفاصيل</button>
+        <button style="height:52px;border:0;border-radius:14px;background:var(--abb);color:var(--abt);font-size:15px;font-weight:500">رفض الطلب</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:500;color:var(--tx2)">Input · Default / Focused / Error</span>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--tx2)">البريد الإلكتروني<input value="ahmed@nile-tech.com" style="height:52px;border:1px solid var(--bd);border-radius:14px;padding:0 16px;font-size:15px;color:var(--tx);background:var(--sf);text-align:right"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--tx2)">كلمة المرور<input value="••••••••" style="height:52px;border:2px solid var(--br);border-radius:14px;padding:0 16px;font-size:15px;color:var(--tx);background:var(--sf);text-align:right"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--tx2)">كود الشركة<input value="NILE-0" style="height:52px;border:1.5px solid var(--ab);border-radius:14px;padding:0 16px;font-size:15px;color:var(--tx);background:var(--sf);text-align:right"><span style="font-weight:400;color:var(--abt)">الكود غير صحيح، راجعه مع الـ HR.</span></label>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:13px;font-weight:500;color:var(--tx2)">Status Chip · 8 حالات</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
+            <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:{{c.bg}};color:{{c.fg}};font-size:13px;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:{{c.dot}}"></span>{{c.n}}</span>
+          </sc-for>
+        </div>
+        <span style="font-size:13px;font-weight:500;color:var(--tx2)">Segmented · Toggle</span>
+        <div style="display:flex;background:var(--sk);border-radius:999px;padding:4px;gap:4px">
+          <span style="flex:1;text-align:center;padding:8px;border-radius:999px;background:var(--sf);font-size:13px;font-weight:500;color:var(--tx)">الأرصدة</span>
+          <span style="flex:1;text-align:center;padding:8px;font-size:13px;color:var(--tx2)">طلباتي</span>
+          <span style="flex:1;text-align:center;padding:8px;font-size:13px;color:var(--tx2)">التقويم</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span style="width:46px;height:28px;border-radius:999px;background:var(--br);position:relative"><span style="position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff"></span></span>
+          <span style="width:46px;height:28px;border-radius:999px;background:var(--bd2);position:relative"><span style="position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff"></span></span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--bd);border-radius:14px">
+        <span style="width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--br);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:15px;font-weight:500">إجازة سنوية</b><span style="font-size:13px;color:var(--tx2)">١٢ – ١٤ ديسمبر · ٣ أيام</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tx3)" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </div>
+      <div style="padding:18px 20px;border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;font-weight:500;color:var(--tx2)">حاضرين الآن</span>
+        <b style="font-size:30px;font-weight:600">١٤٢ <span style="font-size:15px;font-weight:400;color:var(--tx2)">من ١٦٨</span></b>
+        <span style="font-size:13px;color:var(--okt)">▲ ٤٪ عن أمس</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--abb);color:var(--abt);font-size:14px;line-height:1.6">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        Alert: اقترب من مقر الشركة لتفعيل الحضور.
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names=[['bg/app','--bg'],['bg/surface','--sf'],['bg/sunken','--sk'],['brand/primary','--br'],['brand/tint','--tint'],['brand/accent','--ac'],['text/primary','--tx'],['text/secondary','--tx2'],['text/tertiary','--tx3'],['border/default','--bd'],['status/present','--ok'],['status/late','--lt'],['status/absent','--ab'],['status/leave','--lv'],['status/remote','--rm'],['status/field','--fd']];
+    return {
+      themes:[{name:'فاتح · Light',cls:'t'},{name:'داكن · Dark',cls:'t dark'}],
+      swatches:names.map(([n,v])=>({n,v:'var('+v+')'})),
+      type:[{sample:'08:42',spec:'Display/Time 44/52 · 600',size:'44px',w:600},{sample:'لوحة اليوم',spec:'Title/XL 32/44 · 600',size:'32px',w:600},{sample:'سجّل حضورك في موعدك',spec:'Title/Large 26/38 · 600',size:'26px',w:600},{sample:'سجل الحضور هذا الشهر',spec:'Title/Medium 20/30 · 600',size:'20px',w:600},{sample:'طلب إجازة سنوية',spec:'Title/Small 17/26 · 500',size:'17px',w:500},{sample:'تم تسجيل حضورك الساعة 08:42',spec:'Body 15/24 · 400',size:'15px',w:400},{sample:'متبقي لك ١٤ يوم إجازة',spec:'Body/Strong 15/24 · 500',size:'15px',w:500},{sample:'آخر تحديث منذ دقيقتين',spec:'Body/Small 13/20 · 400',size:'13px',w:400},{sample:'الخميس، ٣ ديسمبر',spec:'Caption 12/18 · 400',size:'12px',w:400}],
+      spaces:[4,8,12,16,20,24,32].map(n=>({n:String(n),px:n+'px'})),
+      chips:[['حاضر','var(--okb)','var(--okt)','var(--ok)'],['متأخر','var(--ltb)','var(--ltt)','var(--lt)'],['غائب','var(--abb)','var(--abt)','var(--ab)'],['إجازة','var(--lvb)','var(--lvt)','var(--lv)'],['عن بعد','var(--rmb)','var(--rmt)','var(--rm)'],['مهمة خارجية','var(--fdb)','var(--fdt)','var(--fd)'],['عطلة رسمية','var(--hdb)','var(--hdt)','var(--hd)'],['نصف يوم','var(--lvb)','var(--lvt)','var(--lv)']].map(([n,bg,fg,dot])=>({n,bg,fg,dot}))
+    };
+  }
+}
+</script>
+</body>
+</html>

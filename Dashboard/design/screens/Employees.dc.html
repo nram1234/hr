@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الموظفين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t" dir="rtl" style="min-height:1024px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:stretch">
+  <div style="flex:1 1 248px;min-width:240px"><dc-import name="Sidebar" active="employees" mode="hr" hint-size="264px,1024px"></dc-import></div>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px">
+    <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:2px"><h1 style="margin:0;font-size:28px;font-weight:600">الموظفين</h1><span style="font-size:14px;color:var(--tx2)">١٦٨ موظف · ٣ فروع · ٩ أقسام</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">استيراد من Excel</button>
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">دعوة بالإيميل</button>
+        <a href="EmployeeProfile.dc.html" style="height:42px;padding:0 16px;border-radius:12px;background:var(--br);color:var(--onb);font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>إضافة موظف</a>
+      </div>
+    </header>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <label style="display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx2);min-width:260px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="الاسم، الإيميل أو الرقم الوظيفي" aria-label="بحث" style="border:0;outline:0;background:transparent;font-size:14px;color:var(--tx);flex:1;text-align:right"></label>
+      <div role="group" aria-label="نوع الموظف" style="display:flex;background:var(--sk);border-radius:999px;padding:4px;gap:2px">
+        <sc-for list="{{types}}" as="ty" hint-placeholder-count="5">
+          <button aria-pressed="{{ty.p}}" style="height:34px;padding:0 14px;border:0;border-radius:999px;background:{{ty.bg}};color:{{ty.c}};font-size:13px;font-weight:{{ty.w}}">{{ty.t}}</button>
+        </sc-for>
+      </div>
+      <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">القسم ▾</button>
+      <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">الفرع ▾</button>
+    </div>
+
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow-x:auto">
+      <table style="width:100%;min-width:900px;border-collapse:collapse;font-size:14px">
+        <thead>
+          <tr style="background:var(--bg);color:var(--tx2);font-size:12px;text-align:right">
+            <th style="padding:12px 16px;font-weight:500">الموظف</th><th style="padding:12px;font-weight:500">القسم</th><th style="padding:12px;font-weight:500">المدير</th><th style="padding:12px;font-weight:500">النوع</th><th style="padding:12px;font-weight:500">الوردية</th><th style="padding:12px;font-weight:500">النهارده</th><th style="padding:12px;font-weight:500">الجهاز</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+            <tr style="border-top:1px solid var(--bd)">
+              <td style="padding:10px 16px"><a href="EmployeeProfile.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--br);display:grid;place-items:center;font-size:12px;font-weight:600">{{r.i}}</span><span style="display:flex;flex-direction:column"><b style="font-weight:500">{{r.n}}</b><span style="font-size:12px;color:var(--tx2);direction:ltr;text-align:right">{{r.e}}</span></span></a></td>
+              <td style="padding:10px 12px">{{r.dep}}</td>
+              <td style="padding:10px 12px;color:var(--tx2)">{{r.m}}</td>
+              <td style="padding:10px 12px"><span style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--sk);font-size:12px">{{r.ty}}</span></td>
+              <td style="padding:10px 12px;color:var(--tx2)">{{r.sh}}</td>
+              <td style="padding:10px 12px"><span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:{{r.bg}};color:{{r.fg}};font-size:12px;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:{{r.dot}}"></span>{{r.s}}</span></td>
+              <td style="padding:10px 12px;font-size:13px;color:{{r.devC}}">{{r.dev}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--bd);font-size:13px;color:var(--tx2)">
+        <span>عرض ١ – ١٠ من ١٦٨</span>
+        <span style="display:flex;gap:6px"><button style="width:34px;height:34px;border-radius:10px;border:0;background:var(--br);color:var(--onb);font-size:13px">١</button><button style="width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:13px">٢</button><button style="width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:13px">٣</button><span style="align-self:center">…</span><button style="width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:13px">١٧</button></span>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = { ok: ['حاضر', 'var(--okb)', 'var(--okt)', 'var(--ok)'], late: ['متأخر', 'var(--ltb)', 'var(--ltt)', 'var(--lt)'], rem: ['عن بعد', 'var(--rmb)', 'var(--rmt)', 'var(--rm)'], fd: ['ميداني', 'var(--fdb)', 'var(--fdt)', 'var(--fd)'], lv: ['إجازة', 'var(--lvb)', 'var(--lvt)', 'var(--lv)'], ab: ['غائب', 'var(--abb)', 'var(--abt)', 'var(--ab)'] };
+    const R = (i, n, e, dep, m, ty, sh, s, dev, devC) => { const [st, bg, fg, dot] = S[s]; return { i, n, e, dep, m, ty, sh, s: st, bg, fg, dot, dev, devC: devC || 'var(--tx2)' }; };
+    const sel = 'الكل';
+    return {
+      types: ['الكل', 'مكتبي', 'عن بعد', 'ميداني', 'هجين'].map(t => ({ t, p: t === sel ? 'true' : 'false', bg: t === sel ? 'var(--sf)' : 'transparent', c: t === sel ? 'var(--tx)' : 'var(--tx2)', w: t === sel ? 500 : 400 })),
+      rows: [
+        R('أس', 'أحمد سمير', 'ahmed.samir@nile-tech.com', 'الموبايل', 'محمد علي', 'هجين', 'صباحي ٩–٥', 'ok', 'iPhone 14'),
+        R('كم', 'كريم مجدي', 'karim.magdy@nile-tech.com', 'الموبايل', 'محمد علي', 'مكتبي', 'صباحي ٩–٥', 'late', 'Pixel 7'),
+        R('مخ', 'منى خالد', 'mona.khaled@nile-tech.com', 'المبيعات', 'طارق سعيد', 'ميداني', 'مرن', 'fd', 'Galaxy S23'),
+        R('نع', 'نور عادل', 'nour.adel@nile-tech.com', 'التصميم', 'ريم حسن', 'عن بعد', 'صباحي ٩–٥', 'rem', 'طلب تغيير معلّق', 'var(--ltt)'),
+        R('سم', 'سارة محمود', 'sara.mahmoud@nile-tech.com', 'الموبايل', 'محمد علي', 'هجين', 'صباحي ٩–٥', 'lv', 'iPhone 13'),
+        R('يع', 'يوسف عبدالله', 'youssef.a@nile-tech.com', 'الدعم الفني', 'هدى نبيل', 'مكتبي', 'مسائي ٣–١١', 'ab', 'محاولة Mock', 'var(--abt)'),
+        R('رف', 'رنا فؤاد', 'rana.fouad@nile-tech.com', 'العمليات', 'طارق سعيد', 'ميداني', 'مرن', 'fd', 'Redmi Note 12'),
+        R('عط', 'عمر طارق', 'omar.tarek@nile-tech.com', 'المبيعات', 'طارق سعيد', 'ميداني', 'مرن', 'fd', 'iPhone 12'),
+        R('هن', 'هدى نبيل', 'hoda.nabil@nile-tech.com', 'الدعم الفني', 'هالة رمضان', 'مكتبي', 'صباحي ٩–٥', 'ok', 'Galaxy A54'),
+        R('ري', 'ريم حسن', 'reem.hassan@nile-tech.com', 'التصميم', 'هالة رمضان', 'هجين', 'صباحي ٩–٥', 'rem', 'iPhone 15')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+package com.nrk.hrapp
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

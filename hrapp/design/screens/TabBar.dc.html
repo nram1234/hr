@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Tab Bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav dir="rtl" aria-label="التنقل الرئيسي" style="width:390px;height:84px;box-sizing:border-box;padding:8px 10px 22px;background:var(--sf,#FFFFFF);border-top:1px solid var(--bd,#D9E0DF);display:flex;justify-content:space-between;font-family:'Readex Pro',system-ui,sans-serif">
+  <a href="Home.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{c.home}}">
+    <span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{b.home}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</a>
+  <a href="Attendance.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{c.attendance}}">
+    <span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{b.attendance}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>الحضور</a>
+  <a href="Leaves.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{c.leave}}">
+    <span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{b.leave}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>الإجازات</a>
+  <a href="Projects.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{c.projects}}">
+    <span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{b.projects}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>المشاريع</a>
+  <a href="Profile.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{c.profile}}">
+    <span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{b.profile}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>حسابي</a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","attendance","leave","projects","profile"],"default":"home"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const keys = ['home','attendance','leave','projects','profile'];
+    const c = {}, b = {};
+    keys.forEach(k => { c[k] = k === a ? 'var(--br,#0F5D5F)' : 'var(--tx2,#55636B)'; b[k] = k === a ? 'var(--tint,#DCEDEC)' : 'transparent'; });
+    return { c, b };
+  }
+}
+</script>
+</body>
+</html>

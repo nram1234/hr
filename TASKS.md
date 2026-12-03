@@ -1,0 +1,230 @@
+# TASKS — HR SaaS (backend + mobile + dashboard)
+
+Source of truth for the build. Rules: `PROMPT.md` → "Working rules while executing".
+Markers: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (reason on the line).
+Prefixes: `S` setup/housekeeping · `A` backend (`hrapp/supabase/`) · `M` mobile (`hrapp/`) · `D` dashboard (`Dashboard/`) · `I` integration · `P2`/`P3` later phases.
+Line format: `ID · title · depends: … · done when: … · files: …`
+
+## Summary
+
+| Step | Scope | Total | Done | In progress | Blocked | Remaining |
+|---|---|---|---|---|---|---|
+| 0 | Planning, git | 2 | 0 | 1 | 0 | 1 |
+| 1 | Backend (A) | 34 | 0 | 0 | 0 | 34 |
+| 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
+| 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
+| 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
+| 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
+| 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
+| **All** | | **143** | **0** | **1** | **0** | **142** |
+
+Known risks / likely blockers (checked 2026-12-03):
+- Supabase CLI and Docker are **not installed** on this machine → A-00 needs the owner to install them (Docker Desktop / OrbStack / Colima + `brew install supabase/tap/supabase` + `brew install deno`). Without them, migrations can't be applied and `supabase test db` can't run.
+- FCM (Q12) needs a Firebase project + `google-services.json` / `GoogleService-Info.plist` + service account → M-28 / A-25 may be `[!]` until provided.
+- Root/jailbreak signal (hrapp B3 "Verify") needs a package not in the locked list (e.g. `flutter_jailbreak_detection`) → ask before adding (M-14).
+- `prompts/` is marked OBSOLETE and asks to be deleted → S-02, needs owner OK.
+
+---
+
+## Step 0 — Planning & repo
+
+- [~] S-01 · Task breakdown, PROGRESS.md, git init · depends: — · done when: `TASKS.md`, `PROGRESS.md`, root `.gitignore` committed as first commit; owner approved the plan · files: `TASKS.md`, `PROGRESS.md`, `.gitignore`
+- [ ] S-02 · Remove obsolete `prompts/` folder (after owner OK) · depends: S-01 · done when: folder deleted & committed, or kept by owner decision noted here · files: `prompts/`
+
+## Step 1 — Backend (`hrapp/supabase/`, spec: `hrapp/PROMPT.md` Part A)
+
+Setup
+- [ ] A-00 · Local toolchain: Docker runtime, Supabase CLI, Deno · depends: S-01 · done when: `supabase --version`, `docker info`, `deno --version` succeed (owner install if needed) · files: — (log only)
+- [ ] A-01 · `supabase init`, config.toml, extensions migration (postgis, pg_cron, pgcrypto, pg_net, pgtap), `.env.example`, README skeleton · depends: A-00 · done when: `supabase start` + `supabase db reset` apply cleanly; extensions listed in `pg_extension` · files: `hrapp/supabase/config.toml`, `migrations/0001_extensions.sql`, `hrapp/supabase/.env.example`, `hrapp/supabase/README.md`
+
+Schema
+- [ ] A-02 · Enums (work_type, app_role, day_status, check_method, event_result, request_status, cycle_type, cycle_stage) · depends: A-01 · done when: migration applies; enums visible · files: `migrations/0002_enums.sql`
+- [ ] A-03 · Core tenancy tables: plans, tenants (settings jsonb defaults), platform_admins, branches, departments, employees, user_roles + tenant_id indexes, RLS enabled (deny-all) · depends: A-02 · done when: `db reset` clean; every table has `relrowsecurity = true` · files: `migrations/0003_core.sql`
+- [ ] A-04 · Shifts, employee_shifts, sites (geography Point, radius check 50–300), devices (one active per employee — partial unique index), location_consents · depends: A-03 · done when: `db reset` clean; constraint violations raise · files: `migrations/0004_shifts_sites_devices.sql`
+- [ ] A-05 · Attendance tables: attendance_events (idempotency_key unique), attendance_days (unique employee+date), regularization_requests, site_visits, presence_status · depends: A-04 · done when: `db reset` clean · files: `migrations/0005_attendance.sql`
+- [ ] A-06 · Leave tables: leave_types, leave_balances (`available` generated, check ≥ 0), leave_requests, holidays · depends: A-03 · done when: `db reset` clean · files: `migrations/0006_leaves.sql`
+- [ ] A-07 · Work tables: projects, project_members, tasks, timesheet_entries, daily_reports · depends: A-03 · done when: `db reset` clean · files: `migrations/0007_work.sql`
+- [ ] A-08 · Evaluation tables: evaluation_criteria, evaluation_cycles, evaluations, evaluation_results · depends: A-03 · done when: `db reset` clean · files: `migrations/0008_evaluations.sql`
+- [ ] A-09 · Platform & comms: subscriptions, invoices, usage_snapshots, notifications, push_tokens, audit_log, support_access_grants · depends: A-03 · done when: `db reset` clean · files: `migrations/0009_platform.sql`
+
+Security
+- [ ] A-10 · Auth helpers (`auth_tenant_id`, `auth_employee_id`, `has_role`, `is_manager_of`, `is_super_admin`) + custom access token hook (tenant_id, employee_id, roles) registered in config.toml · depends: A-03 · done when: a test user's JWT contains the 3 claims; helpers return them · files: `migrations/0010_auth_helpers.sql`, `config.toml`
+- [ ] A-11 · pgTAP harness: test helpers to create users per role/tenant and impersonate (`set local role` + `request.jwt.claims`) · depends: A-10 · done when: `supabase test db` runs a smoke test green · files: `supabase/tests/00_helpers.sql`, `tests/01_smoke.test.sql`
+- [ ] A-12 · RLS core tables (tenants, branches, departments, employees, user_roles, shifts, employee_shifts, sites, devices, location_consents) · depends: A-04, A-11 · done when: policies exist for every op; quick pgTAP checks pass · files: `migrations/0011_rls_core.sql`
+- [ ] A-13 · RLS attendance + location privacy (raw lat/lng only for self, direct manager, HR — via column privileges / secured view) · depends: A-05, A-12 · done when: pgTAP: employee can't read colleague coords; manager direct reports only; HR whole tenant · files: `migrations/0012_rls_attendance.sql`, `tests/03_location_privacy.test.sql`
+- [ ] A-14 · RLS leaves, work, evaluations · depends: A-06, A-07, A-08, A-12 · done when: policies for every op; pgTAP role checks pass · files: `migrations/0013_rls_leaves_work_eval.sql`
+- [ ] A-15 · RLS platform/comms; Super Admin (tenants/subscriptions/usage only); `support_access_grants` (time-boxed, scoped, every read audited) · depends: A-09, A-12 · done when: pgTAP: Super Admin can't read employees without grant, can with active grant, read is logged · files: `migrations/0014_rls_platform.sql`, `tests/04_super_admin.test.sql`
+- [ ] A-16 · audit_log trigger on sensitive tables (employees, devices, attendance corrections, leave decisions, evaluations, settings, roles, support grants) · depends: A-15 · done when: pgTAP: update on each table writes before/after jsonb + actor · files: `migrations/0015_audit.sql`, `tests/05_audit.test.sql`
+- [ ] A-17 · pgTAP tenant isolation sweep: tenant-A user can't select/insert/update/delete any tenant-B row in **every** table (generated over `information_schema`) · depends: A-13, A-14, A-15 · done when: `supabase test db` green; test fails if a new table lacks RLS · files: `tests/02_tenant_isolation.test.sql`
+
+Attendance logic
+- [ ] A-18 · SQL attendance core: resolve allowed site(s) by work type / hybrid day / field assignment; geofence (`ST_DWithin`, `ST_Distance`); day computation (present/late via shift+grace, worked, early leave, overtime, breaks, night shift crossing midnight) as `record_attendance_event` (security definer, idempotent) · depends: A-13 · done when: pgTAP: accept at 42 m, reject at 380 m, pending_exception by policy; late/early/overtime incl. midnight; same idempotency key → one row · files: `migrations/0016_attendance_logic.sql`, `tests/06_geofence.test.sql`, `tests/07_day_math.test.sql`, `tests/08_idempotency.test.sql`
+- [ ] A-19 · Edge Function `attendance-check` + `_shared/` (client, auth, errors, cors): JWT → employee, device binding (pending device on mismatch), mock/accuracy rejects, offline window → `uploaded_late`, receipt JSON (CheckInSuccess) · depends: A-18 · done when: Deno tests pass; `supabase functions serve` + curl returns receipt / `device_not_bound` / `gps_too_weak` · files: `supabase/functions/attendance-check/`, `supabase/functions/_shared/`
+- [ ] A-20 · RPCs `submit_regularization`, `decide_regularization`, `decide_attendance_exception`, `approve_device_change` (+ reset device) · depends: A-18 · done when: pgTAP: only manager/HR can decide; day recomputed; audited · files: `migrations/0017_attendance_decisions.sql`, `tests/09_decisions.test.sql`
+
+Leaves
+- [ ] A-21 · Working-days function (weekend from tenant + holidays, half day) + `leave_request_preview` (balance after, team overlap, department `min_presence`, approval path) · depends: A-14 · done when: pgTAP: weekend/holiday exclusion, conflicts detected · files: `migrations/0018_leave_preview.sql`, `tests/10_leave_days.test.sql`
+- [ ] A-22 · `submit_leave_request`, `decide_leave_request` (manager → HR if type requires), `cancel_leave_request` (pending only); atomic `pending`/`used` balance updates; attendance_days marked `leave` · depends: A-21 · done when: pgTAP: balance never negative, path correct, cancel restores pending · files: `migrations/0019_leave_flow.sql`, `tests/11_leave_flow.test.sql`
+
+Aggregates, comms, import
+- [ ] A-23 · `team_today(manager)`, `tenant_today(branch?, department?)`, `tenant_trend(days)` (on-time vs late), pending-approval counters · depends: A-18, A-22 · done when: pgTAP on seeded fixtures returns expected counts; RLS respected · files: `migrations/0020_aggregates.sql`, `tests/12_aggregates.test.sql`
+- [ ] A-24 · `compute_auto_scores(cycle)` (discipline from attendance; project score from on-time delivery + hours vs budget) · depends: A-08, A-18 · done when: pgTAP on fixture data returns expected scores · files: `migrations/0021_auto_scores.sql`, `tests/13_auto_scores.test.sql`
+- [ ] A-25 · `notify` Edge Function (writes `notifications`, FCM HTTP v1 via `FCM_SERVICE_ACCOUNT`), `register_push_token` RPC, DB triggers → notify on leave decision / exception / regularization · depends: A-19, A-22 · done when: Deno test with mocked FCM passes; notification rows created by triggers (FCM send verified when secret exists) · files: `supabase/functions/notify/`, `migrations/0022_notifications.sql`
+- [ ] A-26 · Public `tenant_by_code(code)` RPC (login) + `employees-import` Edge Function (validate rows, dry-run errors, commit, invite emails via Auth admin, user_roles) · depends: A-19 · done when: Deno tests: dry-run returns row errors; commit creates employees + invites; duplicate rows rejected · files: `supabase/functions/employees-import/`, `migrations/0023_tenant_lookup.sql`
+- [ ] A-27 · Platform RPCs: `sa_create_tenant` (+ admin invite), `sa_list_tenants` (usage, seats), support grant create/revoke · depends: A-15, A-26 · done when: pgTAP: only platform admin can call; no employee data returned · files: `migrations/0024_platform_rpcs.sql`, `tests/14_platform_rpcs.test.sql`
+
+Cron, realtime, storage
+- [ ] A-28 · pg_cron (per tenant timezone): auto-close missing check-outs (+ notify), mark absences after shift end + grace, check-in/out reminders · depends: A-23, A-25 · done when: pgTAP calls the job functions directly with fixed clock → expected rows · files: `migrations/0025_cron_attendance.sql`, `tests/15_cron_attendance.test.sql`
+- [ ] A-29 · pg_cron: monthly accrual + yearly carry-over/expiry, nightly location retention purge (per tenant days), daily usage snapshot · depends: A-22, A-28 · done when: pgTAP on job functions; coords nulled after retention, distance/site/result kept · files: `migrations/0026_cron_leaves_retention.sql`, `tests/16_cron_leaves.test.sql`
+- [ ] A-30 · Realtime publication (attendance_events, attendance_days) + private Storage buckets (attachments, visit-photos, signatures, avatars, tenant-assets) with `tenant_id/employee_id` path policies · depends: A-13 · done when: pgTAP storage policy tests pass; publication lists both tables · files: `migrations/0027_realtime_storage.sql`, `tests/17_storage.test.sql`
+
+Seed & docs
+- [ ] A-31 · `seed.sql`: نايل تك (NILE-TECH, Africa/Cairo, Fri+Sat), 3 branches + client sites, departments, shifts (صباحي/مسائي), people from the designs (`renderVals()`), leave types/balances/requests, holidays, projects, evaluations, one Super Admin, second tenant · depends: A-17, A-29, A-30 · done when: `supabase db reset` seeds; demo logins documented · files: `hrapp/supabase/seed.sql`
+- [ ] A-32 · `hrapp/docs/BACKEND_API.md` (every table/RPC/Edge Function with request/response JSON) + full `supabase/README.md` (run locally, env, functions, RLS overview) · depends: A-31 · done when: every RPC/function in migrations is documented (grep check) · files: `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`
+- [ ] A-33 · Step 1 wrap: fresh `db reset` + `supabase test db` green, Deno tests green; DECISIONS/OPEN_QUESTIONS updated in both projects; summary table updated; report to owner · depends: A-32 · done when: all green and owner review requested · files: `TASKS.md`, `*/docs/DECISIONS.md`, `*/docs/OPEN_QUESTIONS.md`
+
+## Step 2 — Mobile MVP (`hrapp/`, spec: `hrapp/PROMPT.md` Part B, phase 1)
+
+Foundation
+- [ ] M-01 · Packages (pinned stable): riverpod 3 + generator, freezed, json_serializable, go_router, supabase_flutter, geolocator, device_info_plus, secure storage, connectivity_plus, permission_handler, drift, flutter_map, latlong2, intl, flutter_localizations; stricter `analysis_options.yaml` · depends: S-01 · done when: `flutter pub get` + `flutter analyze` clean · files: `hrapp/pubspec.yaml`, `hrapp/analysis_options.yaml`
+- [ ] M-02 · Env + bootstrap: `env/dev.example.json`, `env/prod.example.json`, `Env` class, `main.dart` (Supabase.initialize, ProviderScope, error zone, logging) · depends: M-01 · done when: app boots with `--dart-define-from-file=env/dev.json`; missing env → clear error · files: `hrapp/env/`, `lib/main.dart`, `lib/core/env/`
+- [ ] M-03 · l10n: `l10n.yaml`, `app_ar.arb` (default) + `app_en.arb`, locale provider (persisted), Arabic-Indic digits helper · depends: M-01 · done when: `flutter gen-l10n` OK; test switching locale flips direction · files: `lib/l10n/`, `lib/core/l10n/`
+- [ ] M-04 · Theme wiring (theme mode provider system/light/dark) + `tool/check_theme_sync.sh` in hrapp · depends: M-03 · done when: app uses `HrTheme.light()/dark()`; script exits 0 on identical theme, 1 on diff · files: `lib/app/`, `hrapp/tool/check_theme_sync.sh`
+- [ ] M-05 · Core: Failure/Result, connectivity provider, device hash (device_info + secure storage), secure session storage · depends: M-02 · done when: unit tests for Result + device hash stability · files: `lib/core/{failures,connectivity,device}/`
+- [ ] M-06 · Core widgets 1: HrStatusChip (dot + word, golden), HrCard, HrListRow, HrTopBar, HrPrimaryButton, HrSegmented · depends: M-04 · done when: golden for status chip (ar/en, light/dark) passes · files: `lib/core/widgets/`, `test/core/widgets/`
+- [ ] M-07 · Core widgets 2 (States board): HrSkeleton, HrEmpty, HrError (retry), offline banner, error toast · depends: M-06 · done when: widget tests match `States.dc.html` copy · files: `lib/core/widgets/`
+- [ ] M-08 · Shared Freezed models + DTOs from BACKEND_API (Tenant, Employee, Roles/Claims, Shift, Site, Device, AttendanceEvent, AttendanceDay, CheckReceipt, Regularization, LeaveType/Balance/Request/Preview, Holiday, AppNotification, TeamTodayRow) + `docs/SHARED_MODELS.md` · depends: A-32, M-01 · done when: JSON round-trip tests vs BACKEND_API samples pass · files: `lib/features/*/domain`, `lib/features/*/data/dto`, `hrapp/docs/SHARED_MODELS.md`
+- [ ] M-09 · Router (go_router) + guards (auth, consent, role) + shell with employee/manager TabBar (`TabBar.dc.html`), routes from design README · depends: M-04, M-06 · done when: widget test: unauth → /login, manager sees manager tabs · files: `lib/app/router.dart`, `lib/app/shell/`
+
+Auth & onboarding
+- [ ] M-10 · Auth data/domain: company code → `tenant_by_code`, sign in by email or phone, session persistence, JWT claims, device binding on first login · depends: M-05, M-08, A-26 · done when: unit tests (mocked repo) for success / wrong code / device needs approval · files: `lib/features/auth/`
+- [ ] M-11 · Login screen (`Login.dc.html`): language switch, show/hide password, device-binding note, "needs HR approval" state, forgot password · depends: M-09, M-10 · done when: widget tests ar/en pass; matches design · files: `lib/features/auth/presentation/`
+- [ ] M-12 · LocationConsent screen + `location_consents` repo + consent-version guard; OS permission only after accept; "مش دلوقتي" path · depends: M-11 · done when: widget test: OS prompt not requested before accept · files: `lib/features/onboarding/`
+- [ ] M-13 · Platform setup: iOS Info.plist + InfoPlist.strings (ar/en), CFBundleLocalizations, no background location; Android perms, no background location, minSdk ≥ 23; app label (Q9 placeholder); placeholder icon/splash · depends: M-01 · done when: `flutter build apk --debug` and `flutter build ios --no-codesign` succeed · files: `hrapp/ios/Runner/`, `hrapp/android/app/`
+
+Attendance
+- [ ] M-14 · Location service: on-demand geolocator read (no stream), accuracy, `isMocked`; root/jailbreak signal (package needs owner OK) · depends: M-12 · done when: unit tests with fake geolocator · files: `lib/core/location/`
+- [ ] M-15 · Attendance repository: `attendance-check` call, error → Arabic message mapping, today's day + sites + shift fetch · depends: M-08, M-14, A-19 · done when: unit tests for every error code mapping · files: `lib/features/attendance/{data,domain}/`
+- [ ] M-16 · Home — inside-zone state (big button, time, shift line, minutes to start) · depends: M-15, M-07 · done when: matches `Home.dc.html` state 1 · files: `lib/features/attendance/presentation/home/`
+- [ ] M-17 · Home — outside-zone state (disabled, distance, alert, exception request sheet with reason) · depends: M-16 · done when: exception request sends `exception_reason` · files: same
+- [ ] M-18 · Home — working state (ticking timer, progress to shift end, check-out, shortcuts) + widget tests for 3 states ar/en light/dark · depends: M-17 · done when: 12 widget test variants pass · files: same, `test/features/attendance/`
+- [ ] M-19 · Verify screen: checklist (device, server time, inside circle w/ distance+accuracy, real location), refresh, static map (flutter_map) · depends: M-15 · done when: widget test; matches `Verify.dc.html` · files: `lib/features/attendance/presentation/verify/`
+- [ ] M-20 · CheckInSuccess receipt from server response · depends: M-19 · done when: matches `CheckInSuccess.dc.html`; widget test · files: `lib/features/attendance/presentation/success/`
+- [ ] M-21 · Offline queue (drift): save with idempotency key + `captured_offline_at`, auto-sync on reconnect, "حضورك اتسجّل على الموبايل" card · depends: M-15 · done when: unit tests: enqueue, retry, no duplicates, late-upload flag · files: `lib/core/offline/`, `lib/features/attendance/`
+- [ ] M-22 · Attendance history: month switcher, summary tiles, calendar (Sat–Fri, tenant weekend, dot + semantics label), recent days · depends: M-15 · done when: matches `Attendance.dc.html`; widget test · files: `lib/features/attendance/presentation/history/`
+- [ ] M-23 · Regularization sheet (time + reason) + repo · depends: M-22, A-20 · done when: submits and shows pending state · files: `lib/features/attendance/`
+
+Leaves
+- [ ] M-24 · Leaves data layer: balances, my requests, team calendar, holidays, preview, submit, cancel · depends: M-08, A-22 · done when: unit tests for preview mapping · files: `lib/features/leaves/{data,domain}/`
+- [ ] M-25 · Leaves screen: annual hero + other balances, segmented (my requests / team calendar / holidays), status chips, cancel pending · depends: M-24, M-07 · done when: matches `Leaves.dc.html`; widget test · files: `lib/features/leaves/presentation/`
+- [ ] M-26 · LeaveRequest: type chips w/ balance, date range, live preview (days, balance after, conflict, approval path), note + attachment (Storage), submit · depends: M-25 · done when: widget tests ar/en light/dark · files: `lib/features/leaves/presentation/request/`
+
+Notifications & profile
+- [ ] M-27 · Notifications: data layer, grouped list, unread dot, mark read, deep links · depends: M-09, M-08 · done when: matches `Notifications.dc.html`; deep-link test · files: `lib/features/notifications/`
+- [ ] M-28 · Push: firebase_messaging + token registration (`register_push_token`) + local check-in/out reminders from shift · depends: M-27, A-25 · done when: token stored server-side on a device (needs Firebase project — may be `[!]`) · files: `lib/core/push/`, platform config
+- [ ] M-29 · Profile: work type + schedule, shift, bound device, language (instant), theme, logout · depends: M-09, M-10 · done when: matches `Profile.dc.html`; switching language flips RTL/LTR live · files: `lib/features/profile/`
+- [ ] M-30 · "My location data": my last 90 days of check-ins + who can see them · depends: M-29 · done when: shows only own rows (RLS) · files: `lib/features/profile/`
+
+Manager
+- [ ] M-31 · Approvals: filters, leave (with conflicts), out-of-zone exception (distance/accuracy/reason), regularization; approve/reject + reason · depends: M-09, A-20, A-22 · done when: matches `Approvals.dc.html`; widget test · files: `lib/features/manager/approvals/`
+- [ ] M-32 · TeamToday: counts bar + list + remind button · depends: M-09, A-23 · done when: matches `TeamToday.dc.html` · files: `lib/features/manager/team_today/`
+
+Wrap
+- [ ] M-33 · Dark/RTL/a11y pass: `DarkMode.dc.html`, text scale 1.3, tap targets ≥ 44, semantics; golden for TabBar · depends: M-11…M-32 · done when: goldens + a11y guideline tests pass · files: `test/`
+- [ ] M-34 · Step 2 wrap: analyze + tests green, theme sync OK, SHARED_MODELS final, deviations + OPEN_QUESTIONS, summary updated, report · depends: M-33 · done when: owner review requested · files: `TASKS.md`, `hrapp/docs/`
+
+## Step 3 — Dashboard MVP (`Dashboard/`, spec: `Dashboard/PROMPT.md` phase 1)
+
+Foundation
+- [ ] D-01 · Packages (riverpod 3, freezed, go_router, supabase_flutter, fl_chart, flutter_map, data_table_2, excel, file_picker, url_launcher), analysis options, bundled Readex Pro + `allowRuntimeFetching = false` · depends: M-01 · done when: `flutter analyze` clean, no runtime font fetch · files: `Dashboard/pubspec.yaml`, `Dashboard/assets/fonts/`
+- [ ] D-02 · Env + bootstrap (`usePathUrlStrategy`, Supabase init) + `env/*.example.json` · depends: D-01 · done when: `flutter run -d chrome --dart-define-from-file=env/dev.json` boots · files: `Dashboard/lib/main.dart`, `Dashboard/env/`
+- [ ] D-03 · `tool/check_theme_sync.sh` in Dashboard + locale/theme providers · depends: D-02, M-04 · done when: script exits 0 against hrapp · files: `Dashboard/tool/`, `lib/app/`
+- [ ] D-04 · Mirror ARB keys from hrapp + Dashboard-only keys (same naming) · depends: M-34 · done when: key-diff check script shows hrapp keys ⊆ Dashboard keys · files: `Dashboard/lib/l10n/`
+- [ ] D-05 · Mirror shared Freezed models (same names/JSON keys) + `docs/SHARED_MODELS.md` · depends: M-08 · done when: JSON round-trip tests pass · files: `Dashboard/lib/features/*/domain`, `Dashboard/docs/SHARED_MODELS.md`
+- [ ] D-06 · Core widgets: HrPageHeader, HrKpiTile, HrDataTable, HrFilterBar, HrStatusChip, HrMapCard, Empty/Error/Skeleton/permission-denied, HrConfirmDialog · depends: D-03 · done when: widget tests ar/en light/dark · files: `Dashboard/lib/core/widgets/`
+- [ ] D-07 · Router + guards (auth, role, tenant; "no access" page for employees; `/sa/*`) + AppShell + Sidebar (HR & SA modes; full ≥1200 / rail 800–1199 / drawer <800) · depends: D-06 · done when: matches `Sidebar.dc.html`; guard tests · files: `Dashboard/lib/app/`
+- [ ] D-08 · Auth: login (company code + email + password), forgot password, invite acceptance, session timeout/refresh, sign-out clears caches · depends: D-07, A-26 · done when: widget + provider tests · files: `Dashboard/lib/features/auth/`
+
+Pages
+- [ ] D-09 · Overview data + 7 KPI tiles + "مستني موافقتك" counters + branch/department filters (query params) · depends: D-07, A-23 · done when: matches `Overview.dc.html` top half; provider tests · files: `features/overview/`
+- [ ] D-10 · Overview: branch map, alerts (mock attempts, repeated absence, device requests), 14-day chart, Excel export + widget test · depends: D-09 · done when: widget test ar/en light/dark · files: `features/overview/`
+- [ ] D-11 · Employees table: server pagination 25/50/100, debounced search, sort, type segmented, dept/branch filters, deep links · depends: D-07 · done when: matches `Employees.dc.html`; widget test · files: `features/employees/`
+- [ ] D-12 · Employee create/edit form (work type, hybrid schedule, shift, manager, sites) + invite by email · depends: D-11 · done when: creates employee via API; validation tests · files: `features/employees/`
+- [ ] D-13 · Import from Excel: template download → upload → validation preview (row errors) → commit via `employees-import` → invites · depends: D-12, A-26 · done when: unit tests for parsing/validation · files: `features/employees/import/`
+- [ ] D-14 · EmployeeProfile: header w/ live status, tabs overview / attendance (log: place · distance · method · status + privacy note) / leaves (balances) · depends: D-11 · done when: matches `EmployeeProfile.dc.html` · files: `features/employees/profile/`
+- [ ] D-15 · EmployeeProfile: projects / evaluations / audit tabs (lazy) + edit + reset device binding (confirm, audited) · depends: D-14, A-20 · done when: reset device works and appears in audit tab · files: same
+- [ ] D-16 · LiveAttendance: map with geofence circles + today's points by result (Realtime, scoped, disposed), legend, live feed · depends: D-07, A-30 · done when: new event appears without refresh (manual test logged) · files: `features/attendance/live/`
+- [ ] D-17 · LiveAttendance tabs: monthly log + regularizations + exceptions approve/reject · depends: D-16, A-20 · done when: decisions update rows; widget test · files: `features/attendance/`
+- [ ] D-18 · HRLeaves requests table: multi-select bulk approve/reject (manager-approved only when HR needed), conflict notes · depends: D-07, A-22 · done when: matches `HRLeaves.dc.html`; bulk approve unit tests · files: `features/leaves/`
+- [ ] D-19 · HRLeaves: month calendar heatmap, holidays CRUD, balances tab with audited adjustments · depends: D-18 · done when: widget test · files: `features/leaves/`
+- [ ] D-20 · Settings shell (tabs) + Sites & geofences editor (list + map, drag center, radius 50–300, coords, methods, out-of-zone policy, accuracy limit) + widget test · depends: D-07 · done when: matches `Settings.dc.html`; saved radius read back from DB · files: `features/settings/sites/`
+- [ ] D-21 · Settings: Shifts editor (night shifts, grace, breaks, work days) · depends: D-20 · done when: CRUD works; validation tests · files: `features/settings/shifts/`
+- [ ] D-22 · Settings: Leave policies editor (accrual, carry-over, expiry, attachment, approval path) · depends: D-20 · done when: CRUD works · files: `features/settings/leave_policies/`
+- [ ] D-23 · Settings: Roles & permissions, Anti-cheat, Company profile (name, logo, language, timezone, weekend) · depends: D-20 · done when: changes persist + audited · files: `features/settings/`
+- [ ] D-24 · Reports (basic): catalog, filters, preview chart + table for monthly attendance / lateness & absence / leave balances, Excel export · depends: D-07, A-23 · done when: matches `Reports.dc.html`; exported xlsx opens with Arabic · files: `features/reports/`
+- [ ] D-25 · Super Admin (basic): Tenants KPIs + table (plan, seats bar, status, renewal), tenant detail (usage, support grants), create tenant · depends: D-07, A-27 · done when: matches `Tenants.dc.html`; no employee data visible · files: `features/super_admin/`
+- [ ] D-26 · Responsive/a11y/dark/en pass + `flutter build web --release` (try `--wasm`) + bundle size + README deployment notes · depends: D-09…D-25 · done when: build OK, sizes logged · files: `Dashboard/README.md`
+- [ ] D-27 · Step 3 wrap: analyze + tests green, theme sync OK, deviations + OPEN_QUESTIONS, summary updated, report · depends: D-26 · done when: owner review requested · files: `TASKS.md`, `Dashboard/docs/`
+
+## Step 4 — Integration pass (local Supabase + seed)
+
+- [ ] I-01 · Local runbook + script: `supabase start`, seed, write both apps' `env/dev.json`, run mobile + web · depends: A-33, M-34, D-27 · done when: both apps log in with seed users · files: `README.md` (root), `tool/dev_up.sh`
+- [ ] I-02 · Flow: mobile check-in → Dashboard LiveAttendance + Overview counters via Realtime within seconds · depends: I-01 · done when: verified manually + logged · files: fixes as needed
+- [ ] I-03 · Flow: out-of-zone exception → mobile Approvals + Dashboard → decision updates employee's day on mobile · depends: I-01 · done when: verified + logged
+- [ ] I-04 · Flow: leave request → manager approves (mobile) → HR approves (Dashboard) → balance/calendar update both apps + push · depends: I-01 · done when: verified + logged (push if FCM available)
+- [ ] I-05 · Flow: missing check-out → cron auto-close → regularization on mobile → approve on mobile or Dashboard · depends: I-01 · done when: verified (cron function invoked with fixed clock) + logged
+- [ ] I-06 · Flow: HR edits site radius in Settings → next mobile check-in uses new radius · depends: I-01 · done when: verified + logged
+- [ ] I-07 · Flow: Excel import → invite email (Inbucket) → mobile sign-in with company code → device bound → HR resets device in EmployeeProfile · depends: I-01 · done when: verified + logged
+- [ ] I-08 · Flow: Super Admin creates tenant → company admin sets sites/shifts → employee uses mobile; tenant A never sees tenant B · depends: I-01 · done when: verified + logged
+- [ ] I-09 · Mobile `integration_test`: login → check-in → receipt; leave request · depends: I-02, I-04 · done when: runs green on simulator against local stack · files: `hrapp/integration_test/`
+- [ ] I-10 · Dashboard widget/integration tests for bulk approve, geofence edit, import · depends: I-04, I-06, I-07 · done when: green · files: `Dashboard/test/`, `Dashboard/integration_test/`
+- [ ] I-11 · `docs/E2E_CHECKLIST.md` in both projects (manual script for every live link) · depends: I-02…I-08 · done when: checklist walked once, results logged · files: `hrapp/docs/E2E_CHECKLIST.md`, `Dashboard/docs/E2E_CHECKLIST.md`
+- [ ] I-12 · Step 4 wrap: summary updated, blockers listed, report · depends: I-09, I-10, I-11 · done when: owner review requested
+- Note: live link "evaluation cycle" needs Phase 2 UI → covered by P2-I01.
+
+## Step 5a — Phase 2 (projects & timesheets, daily report, field visits, monthly evaluation)
+
+Backend
+- [ ] P2-A01 · Projects/timesheets RPCs: timer start/stop, entries CRUD, submit, review (approve/reject), utilization aggregate + pgTAP · depends: I-12 · files: `migrations/`, `tests/`
+- [ ] P2-A02 · Daily report + presence status RPCs + pgTAP · depends: I-12
+- [ ] P2-A03 · Site visits: field check-in/out via `attendance-check` (site_id), visit close, photo/signature storage paths + pgTAP · depends: I-12
+- [ ] P2-A04 · Evaluation cycle RPCs: open (weights snapshot), stage transitions, submit self/manager, calibrate, publish → results, reminders + pgTAP · depends: A-24, I-12
+- [ ] P2-A05 · QR + Wi-Fi check-in methods (Q16) in `attendance-check` + tests · depends: I-12
+- [ ] P2-A06 · BACKEND_API.md update for all P2 RPCs · depends: P2-A01…A05
+
+Mobile
+- [ ] P2-M01 · Projects screen: running timer card, week bars, my projects with budget use (`Projects.dc.html`) · depends: P2-A01
+- [ ] P2-M02 · Timesheet entry/edit/submit · depends: P2-M01
+- [ ] P2-M03 · DailyReport + presence status (`DailyReport.dc.html`) · depends: P2-A02
+- [ ] P2-M04 · Field visits: site check-in/out, photo (image_picker, < 300 KB), note, client signature; camera usage strings · depends: P2-A03
+- [ ] P2-M05 · Manager FieldMap: last check-in per field employee + today's visits (`FieldMap.dc.html`) · depends: P2-A03
+- [ ] P2-M06 · Evaluations: breakdown by formula, 6-month trend, manager note, self-assessment when stage = self (`Evaluations.dc.html`) · depends: P2-A04
+- [ ] P2-M07 · TeamEvaluation: auto scores read-only, 1–5 ratings, notes, draft/submit, total (`TeamEvaluation.dc.html`) · depends: P2-A04
+- [ ] P2-M08 · QR / Wi-Fi check-in on mobile · depends: P2-A05
+
+Dashboard
+- [ ] P2-D01 · HRProjects: KPIs, projects table with budget bars + status (`HRProjects.dc.html`) · depends: P2-A01
+- [ ] P2-D02 · Project members/allocation, timesheets review, utilization by department · depends: P2-D01
+- [ ] P2-D03 · HREvaluations: cycle stepper, open cycle, criteria & weights editor (also Settings tab) · depends: P2-A04
+- [ ] P2-D04 · HREvaluations: distribution, managers' progress + reminders, calibration, publish, PIP/development plans · depends: P2-D03
+- [ ] P2-D05 · More reports (overtime, project hours, evaluation distribution) + PDF export (Arabic shaping, RTL) · depends: P2-D02, P2-D04
+- [ ] P2-D06 · Audit log UI (filterable, read-only) · depends: I-12
+
+Integration
+- [ ] P2-I01 · Flow: evaluation cycle opened in Dashboard → self (mobile) → manager rating (mobile) → calibrate/publish (Dashboard) → visible on mobile · depends: P2-M06, P2-M07, P2-D04
+- [ ] P2-I02 · Flows: timesheets, daily report, field visits end-to-end; E2E_CHECKLIST + integration tests updated; Phase 2 wrap + report · depends: P2-I01, P2-M01…M08, P2-D01…D06
+
+## Step 5b — Phase 3 (annual + 360°, billing, payroll export)
+
+- [ ] P3-A01 · Annual evaluation + 360° (peer evaluations, monthly roll-up, next-year goals) RPCs + pgTAP · depends: P2-I02
+- [ ] P3-A02 · Billing: `PaymentProvider` interface (Q10) in Edge Functions, subscription lifecycle, invoices, seat limits enforced · depends: P2-I02
+- [ ] P3-A03 · Payroll export (attendance/leave/overtime summary per period, CSV/XLSX) · depends: P2-I02
+- [ ] P3-M01 · Annual + 360° evaluation on mobile · depends: P3-A01
+- [ ] P3-M02 · Mobile polish + extra personal reports · depends: P2-I02
+- [ ] P3-D01 · Annual + 360° in HREvaluations · depends: P3-A01
+- [ ] P3-D02 · Plans & subscriptions (`Plans.dc.html`, `[PRICE]` placeholders) · depends: P3-A02
+- [ ] P3-D03 · Payroll export UI · depends: P3-A03
+- [ ] P3-D04 · Company onboarding wizard (create tenant → admin invite → sites & shifts → import) · depends: D-25, D-13
+- [ ] P3-D05 · Advanced reports (turnover, visits report, utilization trends) · depends: P2-D05
+- [ ] P3-I01 · Phase 3 integration flows + E2E_CHECKLIST + tests · depends: P3-M01…P3-D05
+- [ ] P3-I02 · Phase 3 wrap + final report · depends: P3-I01

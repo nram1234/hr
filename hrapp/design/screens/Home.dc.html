@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column">
+  <main style="flex:1;padding:56px 20px 12px;display:flex;flex-direction:column;gap:20px">
+    <header style="display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <h1 style="margin:0;font-size:20px;font-weight:600;line-height:1.5">صباح الخير يا أحمد</h1>
+        <span style="font-size:12px;color:var(--tx2)">الخميس، ٣ ديسمبر · وردية الصباح ٠٩:٠٠ – ١٧:٠٠</span>
+      </div>
+      <a href="Notifications.dc.html" aria-label="الإشعارات، ٢ جديد" style="position:relative;width:44px;height:44px;border-radius:50%;background:var(--sf);border:1px solid var(--bd);display:grid;place-items:center;color:var(--tx2)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+        <span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--ab);border:2px solid var(--sf)"></span>
+      </a>
+    </header>
+
+    <section aria-label="موقعك بالنسبة لمقر الشركة" style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;overflow:hidden">
+      <div style="height:186px;position:relative;background:var(--sk)" aria-hidden="true">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(var(--bg) 6px,transparent 6px),linear-gradient(90deg,var(--bg) 6px,transparent 6px);background-size:70px 62px;opacity:.9"></div>
+        <div style="position:absolute;left:105px;top:19px;width:148px;height:148px;border-radius:50%;background:color-mix(in srgb,var(--br) 16%,transparent);border:2px solid var(--br)"></div>
+        <div style="position:absolute;left:172px;top:86px;width:14px;height:14px;border-radius:4px;background:var(--br);border:2px solid var(--sf)"></div>
+        <div style="position:absolute;left:{{dotX}};top:{{dotY}};width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,{{dotColor}} 22%,transparent)"></div>
+        <div style="position:absolute;left:{{dotIX}};top:{{dotIY}};width:16px;height:16px;border-radius:50%;background:{{dotColor}};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)"></div>
+        <span style="position:absolute;left:{{tagX}};top:{{tagY}};font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--sf);color:var(--tx);border:1px solid var(--bd)">موقعك</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+        <span style="flex:none;width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--br);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+          <b style="font-size:15px;font-weight:500">مقر الشركة، القاهرة الجديدة</b>
+          <span style="font-size:12px;color:var(--tx2)">{{distance}}</span>
+        </span>
+        <span style="flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:{{chipBg}};color:{{chipFg}};font-size:13px;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:{{dotColor}}"></span>{{chipText}}</span>
+      </div>
+    </section>
+
+    <sc-if value="{{isInside}}" hint-placeholder-val="{{ true }}">
+      <section style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+        <a href="Verify.dc.html" aria-label="سجّل حضورك الآن" style="width:184px;height:184px;border-radius:50%;background:var(--tint);display:grid;place-items:center;text-decoration:none">
+          <span style="width:156px;height:156px;border-radius:50%;background:var(--br);color:var(--onb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 10px 28px color-mix(in srgb,var(--br) 35%,transparent)">
+            <b style="font-size:44px;font-weight:600;line-height:1.1;direction:ltr">08:42</b>
+            <span style="font-size:13px;font-weight:500">اضغط لتسجيل الحضور</span>
+          </span>
+        </a>
+        <span style="font-size:13px;color:var(--tx2)">فاضل ١٨ دقيقة على بداية الوردية</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isOutside}}" hint-placeholder-val="{{ false }}">
+      <section style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div aria-disabled="true" style="width:164px;height:164px;border-radius:50%;background:var(--sk);border:8px solid color-mix(in srgb,var(--sk) 50%,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tx3)">
+          <b style="font-size:40px;font-weight:600;line-height:1.1;direction:ltr">08:42</b>
+          <span style="font-size:13px">غير متاح الآن</span>
+        </div>
+        <div role="alert" style="align-self:stretch;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--abb);color:var(--abt);font-size:13px;line-height:1.6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" style="flex:none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          إنت على بعد ٣٨٠ متر من المقر. قرّب لحد ١٠٠ متر عشان الحضور يتفعّل، أو اطلب تسجيل استثنائي.
+        </div>
+        <button style="align-self:stretch;height:52px;border-radius:14px;border:1.5px solid var(--bd2);background:var(--sf);color:var(--tx);font-size:15px;font-weight:500">اطلب تسجيلًا استثنائيًا</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isWorking}}" hint-placeholder-val="{{ false }}">
+      <section style="flex:1;display:flex;flex-direction:column;gap:12px">
+        <div style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--tx2)">مدة العمل النهارده</span><b style="font-size:34px;font-weight:600;line-height:1.2;direction:ltr;text-align:right">3:18</b></span>
+            <span style="font-size:12px;color:var(--tx2);text-align:left">حضور ٠٨:٤٢<br>انصراف متوقع ١٧:٠٠</span>
+          </div>
+          <div role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة اليوم" style="height:8px;border-radius:999px;background:var(--sk);overflow:hidden"><div style="width:40%;height:100%;background:var(--br);border-radius:999px;margin-inline-start:0"></div></div>
+          <a href="Verify.dc.html" style="height:52px;border-radius:14px;background:var(--br);color:var(--onb);font-size:15px;font-weight:500;display:grid;place-items:center;text-decoration:none">تسجيل الانصراف</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <a href="DailyReport.dc.html" style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:14px;font-weight:500"><span style="color:var(--br);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></svg></span>التقرير اليومي</a>
+          <button style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--sf);border:1px solid var(--bd);color:var(--tx);font-size:14px;font-weight:500"><span style="color:var(--lt);display:grid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg></span>بدء استراحة</button>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+  <dc-import name="TabBar" active="home" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["inside","outside","working"],"default":"inside"},"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.state ?? 'inside';
+    const out = s === 'outside';
+    return {
+      theme: this.props.dark ? 'dark' : '',
+      isInside: s === 'inside', isOutside: out, isWorking: s === 'working',
+      dotX: out ? '286px' : '196px', dotY: out ? '128px' : '98px',
+      dotIX: out ? '298px' : '208px', dotIY: out ? '140px' : '110px',
+      tagX: out ? '230px' : '230px', tagY: out ? '102px' : '72px',
+      dotColor: out ? 'var(--ab)' : 'var(--ok)',
+      chipBg: out ? 'var(--abb)' : 'var(--okb)', chipFg: out ? 'var(--abt)' : 'var(--okt)',
+      chipText: out ? 'خارج النطاق' : (s === 'working' ? 'حاضر' : 'داخل النطاق'),
+      distance: out ? 'على بعد ٣٨٠ متر من مركز الدائرة' : 'على بعد ٤٢ متر · دقة GPS ±٨ م'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التقارير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t" dir="rtl" style="min-height:1024px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:stretch">
+  <div style="flex:1 1 248px;min-width:240px"><dc-import name="Sidebar" active="reports" mode="hr" hint-size="264px,1024px"></dc-import></div>
+  <main style="flex:999 1 560px;min-width:0;padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px">
+    <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:2px"><h1 style="margin:0;font-size:28px;font-weight:600">التقارير</h1><span style="font-size:14px;color:var(--tx2)">اختار تقرير، ظبّط الفلاتر، وصدّره Excel أو PDF</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">نوفمبر ٢٠٢٦ ▾</button>
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">كل الأقسام ▾</button>
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">كل الأنواع ▾</button>
+        <button style="height:42px;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font-size:14px">PDF</button>
+        <button style="height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--br);color:var(--onb);font-size:14px;font-weight:500">تصدير Excel</button>
+      </div>
+    </header>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <sc-for list="{{reports}}" as="r" hint-placeholder-count="7">
+        <button aria-pressed="{{r.p}}" style="text-align:right;padding:14px 16px;border-radius:16px;border:{{r.bd}};background:{{r.bg}};display:flex;flex-direction:column;gap:4px;color:var(--tx)"><b style="font-size:14px;font-weight:500;color:{{r.tc}}">{{r.t}}</b><span style="font-size:12px;color:var(--tx2)">{{r.d}}</span></button>
+      </sc-for>
+    </section>
+
+    <section style="background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+        <h2 style="margin:0;font-size:17px;font-weight:500">التأخير والغياب حسب القسم · نوفمبر</h2>
+        <span style="display:flex;gap:14px;font-size:12px;color:var(--tx2)"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--lt)"></span>دقائق تأخير لكل موظف</span><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:var(--ab)"></span>أيام غياب</span></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{deps}}" as="d" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:13px">
+            <span>{{d.n}}</span>
+            <div style="display:flex;flex-direction:column;gap:3px"><div style="height:10px;width:{{d.lw}};border-radius:999px;background:var(--lt)"></div><div style="height:10px;width:{{d.aw}};border-radius:999px;background:var(--ab)"></div></div>
+            <span style="color:var(--tx2);text-align:left">{{d.l}} د · {{d.a}} يوم</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:13px;line-height:1.7;color:var(--tx2)"><b style="color:var(--tx);font-weight:500">الملاحظة الأهم:</b> العمليات أعلى قسم في التأخير، و٧٠٪ منه يوم الأحد. ممكن تجرّبوا فترة سماح ٢٠ دقيقة للوردية دي.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1024}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sel = 'التأخير والغياب';
+    const ar = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+    const list = [['الحضور الشهري', 'أيام وساعات كل موظف'], ['التأخير والغياب', 'حسب القسم والفترة'], ['الساعات الإضافية', 'للرواتب · Excel'], ['أرصدة الإجازات', 'المستخدم والمتبقي'], ['ساعات المشاريع', 'الاستغلال لكل مشروع'], ['توزيع التقييمات', 'شهري وسنوي'], ['معدل الدوران', 'اللي دخلوا واللي مشيوا']];
+    const deps = [['العمليات', 48, 9], ['المبيعات', 31, 4], ['الدعم الفني', 26, 6], ['الموبايل', 14, 1], ['الويب', 12, 2], ['التصميم', 8, 0]];
+    return {
+      reports: list.map(([t, d]) => ({ t, d, p: t === sel ? 'true' : 'false', bd: t === sel ? '1.5px solid var(--br)' : '1px solid var(--bd)', bg: t === sel ? 'var(--tint)' : 'var(--sf)', tc: t === sel ? 'var(--br)' : 'var(--tx)' })),
+      deps: deps.map(([n, l, a]) => ({ n, l: ar(l), a: ar(a), lw: Math.round(l / 50 * 100) + '%', aw: Math.max(2, Math.round(a / 10 * 100)) + '%' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

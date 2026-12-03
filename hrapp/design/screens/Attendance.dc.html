@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سجل الحضور</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column">
+  <main style="flex:1;overflow:hidden;padding:52px 20px 12px;display:flex;flex-direction:column;gap:12px">
+    <header style="display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-size:20px;font-weight:600">سجل الحضور</h1>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button aria-label="الشهر السابق" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--sf);color:var(--tx);display:grid;place-items:center;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <b style="font-size:14px;font-weight:500;min-width:96px;text-align:center">نوفمبر ٢٠٢٦</b>
+        <button aria-label="الشهر التالي" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--sf);color:var(--tx);display:grid;place-items:center;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      </div>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div style="background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:2px">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2)"><span style="width:7px;height:7px;border-radius:50%;background:{{s.c}}"></span>{{s.k}}</span>
+          <b style="font-size:20px;font-weight:600">{{s.v}}</b>
+        </div>
+      </sc-for>
+    </div>
+
+    <section aria-label="تقويم نوفمبر" style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:12px 12px 10px">
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:11px;color:var(--tx2);padding-bottom:6px">
+        <span>سبت</span><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="31">
+          <div aria-label="{{d.label}}" style="height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;background:{{d.bg}}">
+            <span style="font-size:13px;font-weight:500;color:{{d.fg}}">{{d.n}}</span>
+            <span style="width:6px;height:6px;border-radius:50%;background:{{d.dot}}"></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:var(--tx2)">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ok)"></span>حاضر</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--lt)"></span>متأخر</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--ab)"></span>غياب</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--lv)"></span>إجازة</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--rm)"></span>عن بعد</span>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sf);border:1.5px solid var(--lt);border-radius:14px">
+        <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px;font-weight:500">الأربعاء ٢٥ نوفمبر</b><span style="font-size:12px;color:var(--ltt)">حضور ٠٨:٤٧ · مفيش انصراف مسجّل</span></span>
+        <button style="height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--ltb);color:var(--ltt);font-size:13px;font-weight:500">طلب تصحيح</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sf);border:1px solid var(--bd);border-radius:14px">
+        <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px;font-weight:500">الخميس ٢٦ نوفمبر</b><span style="font-size:12px;color:var(--tx2)">٠٨:٥١ – ١٧:٠٤ · ٨ س ١٣ د</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--okb);color:var(--okt);font-size:13px;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>حاضر</span>
+      </div>
+    </section>
+  </main>
+  <dc-import name="TabBar" active="attendance" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ar = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+    const st = { 4: 'late', 17: 'late', 11: 'absent', 18: 'leave', 19: 'leave', 9: 'remote', 23: 'remote', 25: 'missing' };
+    const dotC = { present: 'var(--ok)', late: 'var(--lt)', absent: 'var(--ab)', leave: 'var(--lv)', remote: 'var(--rm)', missing: 'var(--lt)', off: 'transparent' };
+    const nameC = { present: 'حاضر', late: 'متأخر', absent: 'غياب', leave: 'إجازة', remote: 'عن بعد', missing: 'انصراف ناقص', off: 'عطلة أسبوعية' };
+    const days = [{ n: '', dot: 'transparent', bg: 'transparent', fg: 'var(--tx)', label: '' }];
+    for (let d = 1; d <= 30; d++) {
+      const dow = (d) % 7; // 0 Sat .. 6 Fri (Nov 1 = Sun)
+      const off = dow === 0 || dow === 6;
+      const s = off ? 'off' : (st[d] || 'present');
+      days.push({ n: ar(d), dot: dotC[s], bg: s === 'missing' ? 'var(--ltb)' : (off ? 'var(--bg)' : 'transparent'), fg: off ? 'var(--tx3)' : 'var(--tx)', label: ar(d) + ' نوفمبر: ' + nameC[s] });
+    }
+    return {
+      theme: this.props.dark ? 'dark' : '',
+      stats: [{ k: 'حاضر', v: '١٦', c: 'var(--ok)' }, { k: 'متأخر', v: '٢', c: 'var(--lt)' }, { k: 'غياب', v: '١', c: 'var(--ab)' }, { k: 'ساعات', v: '١٧٤', c: 'var(--br)' }],
+      days
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقييم الفريق</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column">
+  <main style="flex:1;overflow:hidden;padding:52px 20px 12px;display:flex;flex-direction:column;gap:12px">
+    <header style="display:flex;align-items:center;gap:12px">
+      <span style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--sk);display:grid;place-items:center;font-size:14px;font-weight:600">كم</span>
+      <span style="flex:1;display:flex;flex-direction:column"><h1 style="margin:0;font-size:17px;font-weight:600">كريم مجدي · نوفمبر</h1><span style="font-size:12px;color:var(--tx2)">٣ من ٧ في الفريق اتقيّموا · آخر ميعاد ٧ ديسمبر</span></span>
+    </header>
+
+    <section style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px;font-weight:500">درجات تلقائية</b><span style="font-size:11px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--br);font-weight:500">من النظام</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>الانضباط <span style="color:var(--tx2)">· ٢ تأخير، ١ انصراف ناقص</span></span><b style="font-weight:600">١٥ / ٢٠</b></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px"><span>أداء المشاريع <span style="color:var(--tx2)">· ٩٠٪ تسليم في الموعد</span></span><b style="font-weight:600">٣٦ / ٤٠</b></div>
+    </section>
+
+    <section style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px">
+      <b style="font-size:14px;font-weight:500">تقييمك</b>
+      <sc-for list="{{crit}}" as="c" hint-placeholder-count="3">
+        <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+          <legend style="display:flex;justify-content:space-between;width:100%;font-size:13px;margin-bottom:8px"><span>{{c.k}} <span style="color:var(--tx2)">{{c.w}}</span></span><span style="color:var(--tx2)">ذاتي: {{c.self}}</span></legend>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+            <sc-for list="{{c.opts}}" as="o" hint-placeholder-count="5">
+              <button aria-pressed="{{o.p}}" style="height:40px;border-radius:10px;border:{{o.bd}};background:{{o.bg}};color:{{o.fg}};font-size:14px;font-weight:500">{{o.n}}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+      </sc-for>
+    </section>
+
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--tx2)">ملاحظاتك وخطة التطوير
+      <textarea rows="2" style="padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx);font-size:14px;line-height:1.6;resize:none;text-align:right">تعاون ممتاز مع الفريق. الهدف الشهر الجاي: الالتزام بمواعيد الصبح.</textarea>
+    </label>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <button style="height:48px;border-radius:14px;border:0;background:var(--br);color:var(--onb);font-size:14px;font-weight:500">إرسال · ٨٦ / ١٠٠</button>
+      <button style="height:48px;border-radius:14px;border:1.5px solid var(--bd2);background:var(--sf);color:var(--tx);font-size:14px;font-weight:500">حفظ مسودة</button>
+    </div>
+  </main>
+  <nav aria-label="تنقل المدير" style="height:84px;padding:8px 10px 22px;background:var(--sf);border-top:1px solid var(--bd);display:flex">
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{tb.c}}"><span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{tb.b}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.icon}}"/></svg></span>{{tb.t}}</a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = 'eval';
+    const tabs = [
+      ['team', 'الفريق', 'TeamToday.dc.html', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+      ['map', 'الميدان', 'FieldMap.dc.html', 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+      ['approvals', 'الموافقات', 'Approvals.dc.html', 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
+      ['eval', 'التقييم', 'TeamEvaluation.dc.html', 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z']
+    ].map(([k, t, href, icon]) => ({ t, href, icon, c: k === active ? 'var(--br)' : 'var(--tx2)', b: k === active ? 'var(--tint)' : 'transparent' }));
+
+    const ar = n => '٠١٢٣٤٥٦٧٨٩'[n];
+    const scale = sel => [1, 2, 3, 4, 5].map(n => ({ n: ar(n), p: n === sel ? 'true' : 'false', bd: n === sel ? '1.5px solid var(--br)' : '1px solid var(--bd)', bg: n === sel ? 'var(--tint)' : 'var(--sf)', fg: n === sel ? 'var(--br)' : 'var(--tx)' }));
+    return {
+      theme: this.props.dark ? 'dark' : '', tabs,
+      crit: [
+        { k: 'مؤشرات KPIs', w: '٢٥٪', self: '٤', opts: scale(4) },
+        { k: 'السلوك والتعاون', w: '١٥٪', self: '٥', opts: scale(5) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

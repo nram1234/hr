@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقييماتي</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;padding:52px 20px 34px;gap:14px">
+  <header style="display:flex;align-items:center;justify-content:space-between">
+    <a href="Profile.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:50%;background:var(--sf);border:1px solid var(--bd);display:grid;place-items:center;color:var(--tx)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <h1 style="margin:0;font-size:17px;font-weight:500">تقييماتي</h1>
+    <span style="width:44px"></span>
+  </header>
+
+  <div role="tablist" style="display:flex;background:var(--sk);border-radius:999px;padding:4px;gap:4px">
+    <button role="tab" aria-selected="true" style="flex:1;height:36px;border:0;border-radius:999px;background:var(--sf);font-size:13px;font-weight:500;color:var(--tx)">شهري</button>
+    <button role="tab" aria-selected="false" style="flex:1;height:36px;border:0;border-radius:999px;background:transparent;font-size:13px;color:var(--tx2)">سنوي</button>
+    <button role="tab" aria-selected="false" style="flex:1;height:36px;border:0;border-radius:999px;background:transparent;font-size:13px;color:var(--tx2)">المشاريع</button>
+  </div>
+
+  <section style="background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:var(--tx2)">تقييم نوفمبر ٢٠٢٦ · منشور</span><b style="font-size:40px;font-weight:600;line-height:1.2">٨٧<span style="font-size:17px;font-weight:400;color:var(--tx2)"> / ١٠٠</span></b></span>
+      <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--okb);color:var(--okt);font-size:13px;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>جيد جدًا · +٢</span>
+    </div>
+    <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>{{p.k}} <span style="color:var(--tx2)">{{p.w}}</span></span><b style="font-weight:500">{{p.v}}</b></div>
+        <div style="height:6px;border-radius:999px;background:var(--sk);overflow:hidden"><div style="height:100%;width:{{p.pct}};background:var(--br);border-radius:999px"></div></div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+    <b style="font-size:14px;font-weight:500">آخر ٦ شهور</b>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:84px">
+      <sc-for list="{{trend}}" as="t" hint-placeholder-count="6">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <span style="font-size:11px;color:var(--tx2)">{{t.v}}</span>
+          <div style="width:100%;height:{{t.h}};border-radius:6px;background:{{t.c}}"></div>
+          <span style="font-size:11px;color:var(--tx2)">{{t.m}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <blockquote style="margin:0;padding:12px 14px;border-radius:14px;background:var(--tint);font-size:13px;line-height:1.7;color:var(--tx)">
+    <b style="display:block;font-weight:500;color:var(--br);margin-bottom:2px">ملاحظة محمد علي</b>
+    شغل ممتاز في شاشة الدفع. محتاجين نقلّل التأخير الصبح — هدف ديسمبر: صفر تأخير.
+  </blockquote>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const vals = [['يونيو', 78], ['يوليو', 81], ['أغسطس', 80], ['سبتمبر', 84], ['أكتوبر', 85], ['نوفمبر', 87]];
+    const ar = n => String(n).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+    return {
+      theme: this.props.dark ? 'dark' : '',
+      parts: [
+        { k: 'أداء المشاريع', w: '٤٠٪', v: '٣٥ / ٤٠', pct: '87.5%' },
+        { k: 'مؤشرات KPIs', w: '٢٥٪', v: '٢١ / ٢٥', pct: '84%' },
+        { k: 'الانضباط · تلقائي من الحضور', w: '٢٠٪', v: '١٧ / ٢٠', pct: '85%' },
+        { k: 'السلوك والتعاون', w: '١٥٪', v: '١٤ / ١٥', pct: '93%' }
+      ],
+      trend: vals.map(([m, v], i) => ({ m: m.slice(0, 3), v: ar(v), h: Math.round((v - 60) * 1.6) + 'px', c: i === 5 ? 'var(--br)' : 'var(--tint)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

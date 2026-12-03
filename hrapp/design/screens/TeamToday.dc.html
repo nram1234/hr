@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الفريق اليوم</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column">
+  <main style="flex:1;overflow:hidden;padding:52px 20px 12px;display:flex;flex-direction:column;gap:12px">
+    <header style="display:flex;flex-direction:column;gap:2px">
+      <h1 style="margin:0;font-size:20px;font-weight:600">فريق الموبايل النهارده</h1>
+      <span style="font-size:12px;color:var(--tx2)">الخميس ٣ ديسمبر · آخر تحديث ١٠:٣٢ ص</span>
+    </header>
+
+    <section aria-label="ملخص الفريق" style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px;font-weight:600">٥ <span style="font-size:14px;font-weight:400;color:var(--tx2)">من ٧ شغالين</span></b><span style="font-size:12px;color:var(--tx2)">١ إجازة · ١ لسه</span></div>
+      <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px" role="img" aria-label="٢ حاضر، ١ متأخر، ١ ميداني، ١ عن بعد، ١ إجازة، ١ لم يسجل">
+        <span style="flex:1;background:var(--ok)"></span><span style="flex:1;background:var(--ok)"></span><span style="flex:1;background:var(--lt)"></span><span style="flex:1;background:var(--fd)"></span><span style="flex:1;background:var(--rm)"></span><span style="flex:1;background:var(--lv)"></span><span style="flex:1;background:var(--hd)"></span>
+      </div>
+    </section>
+
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{people}}" as="p" hint-placeholder-count="6">
+        <li style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:14px">
+          <span style="flex:none;width:38px;height:38px;border-radius:50%;background:var(--sk);color:var(--tx);display:grid;place-items:center;font-size:13px;font-weight:600">{{p.i}}</span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:14px;font-weight:500">{{p.n}}</b><span style="font-size:12px;color:var(--tx2)">{{p.d}}</span></span>
+          <span style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:{{p.bg}};color:{{p.fg}};font-size:12px;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:{{p.dot}}"></span>{{p.s}}</span>
+        </li>
+      </sc-for>
+    </ul>
+    <button style="height:44px;border-radius:12px;border:1.5px solid var(--bd2);background:var(--sf);color:var(--tx);font-size:14px;font-weight:500">ابعت تذكير لليلى</button>
+  </main>
+  <nav aria-label="تنقل المدير" style="height:84px;padding:8px 10px 22px;background:var(--sf);border-top:1px solid var(--bd);display:flex">
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:12px;font-weight:500;color:{{tb.c}}"><span style="width:52px;height:30px;border-radius:999px;display:grid;place-items:center;background:{{tb.b}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.icon}}"/></svg></span>{{tb.t}}</a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = {
+      ok: { s: 'حاضر', bg: 'var(--okb)', fg: 'var(--okt)', dot: 'var(--ok)' },
+      late: { s: 'متأخر', bg: 'var(--ltb)', fg: 'var(--ltt)', dot: 'var(--lt)' },
+      field: { s: 'ميداني', bg: 'var(--fdb)', fg: 'var(--fdt)', dot: 'var(--fd)' },
+      remote: { s: 'عن بعد', bg: 'var(--rmb)', fg: 'var(--rmt)', dot: 'var(--rm)' },
+      leave: { s: 'إجازة', bg: 'var(--lvb)', fg: 'var(--lvt)', dot: 'var(--lv)' },
+      none: { s: 'لسه', bg: 'var(--hdb)', fg: 'var(--hdt)', dot: 'var(--hd)' }
+    };
+    const active = 'team';
+    const tabs = [
+      ['team', 'الفريق', 'TeamToday.dc.html', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+      ['map', 'الميدان', 'FieldMap.dc.html', 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+      ['approvals', 'الموافقات', 'Approvals.dc.html', 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'],
+      ['eval', 'التقييم', 'TeamEvaluation.dc.html', 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z']
+    ].map(([k, t, href, icon]) => ({ t, href, icon, c: k === active ? 'var(--br)' : 'var(--tx2)', b: k === active ? 'var(--tint)' : 'transparent' }));
+
+    return {
+      theme: this.props.dark ? 'dark' : '', tabs,
+      people: [
+        { i: 'أس', n: 'أحمد سمير', d: '٠٨:٤٢ · المقر · ٤٢ م', ...S.ok },
+        { i: 'يح', n: 'يوسف حسن', d: '٠٨:٥٥ · المقر · ٦٠ م', ...S.ok },
+        { i: 'كم', n: 'كريم مجدي', d: '٠٩:٢١ · متأخر ٢١ دقيقة', ...S.late },
+        { i: 'مخ', n: 'منى خالد', d: '٠٩:٠٤ · مكتب رُكن ماركت', ...S.field },
+        { i: 'نع', n: 'نور عادل', d: '٠٨:٥٨ · من البيت · موقع مسجّل', ...S.remote },
+        { i: 'سم', n: 'سارة محمود', d: 'سنوية لحد ١٤ ديسمبر', ...S.leave },
+        { i: 'لي', n: 'ليلى إبراهيم', d: 'الوردية بدأت من ٩٠ دقيقة', ...S.none }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

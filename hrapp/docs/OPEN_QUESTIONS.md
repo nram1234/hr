@@ -1,0 +1,29 @@
+# Open questions
+
+Answers change the build. Until answered, the prompts use the **default** in the last column and keep it configurable.
+
+## From the analysis (§11) — still open
+
+| # | Question | Default used in prompts |
+|---|----------|------------------------|
+| Q1 | Employees per company, branches/sites per company? (drives plans and limits) | Plans: Starter ≤20, Growth ≤50, Business ≤200, Enterprise custom. |
+| Q2 | Pricing model (per employee/month vs fixed plans) and target markets (Egypt, Gulf?) | Per employee / month; prices are `[PRICE]` placeholders; currency per tenant. |
+| Q3 | Geofence default radius; behavior with weak GPS or outside the circle (reject vs exception with manager approval) | 100 m default (50–300 allowed); accuracy limit ±50 m; outside = "exception needs manager approval" (configurable per tenant to "reject"). |
+| Q4 | Real leave and shift policies (days, holidays, weekend Fri+Sat?) | Everything is policy data per tenant, nothing hardcoded. Seed values only: weekend Fri+Sat, annual 21, casual 6 — **must be checked by HR/legal against the labor law in force (Egypt issued a new labor law in 2025) and each Gulf country's law**. |
+| Q5 | Evaluation criteria and weights — fixed or per company? | Per company; default 40/25/20/15 (projects / KPIs / discipline / behavior). |
+| Q6 | Payroll in scope later? | Out of v1; Phase 3 = payroll **export** only. |
+| Q7 | Languages | Arabic + English. |
+| Q8 | Integrations (fingerprint devices, ERP, Slack/Email) | Email only (Supabase Auth + transactional email). Others Phase 3. |
+
+## New questions found while preparing the build
+
+| # | Question | Default used in prompts |
+|---|----------|------------------------|
+| Q9 | Product name, logo, app icon? (designs use "HR SaaS" as a placeholder) | "HR SaaS" placeholder; app name configurable. |
+| Q10 | Payment gateway: Stripe doesn't onboard Egyptian merchants directly — Paymob / Fawry / Tap / Moyasar? | Abstract `PaymentProvider` interface; Phase 3. |
+| Q12 | Push notifications: Firebase Cloud Messaging OK? (needs a Firebase project just for FCM) | FCM via `firebase_messaging`; sending from a Supabase Edge Function. |
+| Q13 | Maps provider for web/mobile maps: Google Maps (needs billing key) or OpenStreetMap (`flutter_map`, free)? | `flutter_map` + OpenStreetMap tiles (swap later). |
+| Q14 | Hosting for the web dashboard (Vercel/Netlify/Firebase Hosting/own server) and domain per tenant (`company.app.com`) or one domain? | One domain, tenant chosen at login by company code. |
+| Q15 | Who creates employee accounts — invite by email/SMS, or HR sets passwords? Login by email, phone, or both? | HR imports/creates → invite link by email; login with company code + email or phone + password. |
+| Q16 | Is QR / Wi-Fi check-in needed in MVP, or GPS only? | MVP: GPS only; QR & Wi-Fi in Phase 2. |
+| Q17 | Data residency: any client requiring data inside KSA/UAE? | Single Supabase region (Frankfurt `eu-central-1`). |

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الإشعارات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--bg:#EEF1F0;--sf:#FFFFFF;--sk:#E4E9E8;--br:#0F5D5F;--brp:#0A4647;--tint:#DCEDEC;--onb:#FFFFFF;--tx:#1C2733;--tx2:#55636B;--tx3:#66747A;--bd:#D9E0DF;--bd2:#B9C4C3;--ok:#2F8F5B;--okb:#DDF1E5;--okt:#1F6B42;--lt:#C98410;--ltb:#FBEED2;--ltt:#8A5A06;--ab:#C9453F;--abb:#F8DFDD;--abt:#A12F2A;--lv:#3F6FB5;--lvb:#DEE8F5;--lvt:#2C5593;--rm:#7A62B3;--rmb:#E8E2F3;--rmt:#5B4690;--fd:#B5562B;--fdb:#F7E3D8;--fdt:#8A3D1A;--hd:#6B7A80;--hdb:#E6EBEA;--hdt:#47555B;--ac:#E7B54A;font-family:'Readex Pro',system-ui,sans-serif;color:var(--tx)}
+.t.dark{--bg:#0E1514;--sf:#161F1E;--sk:#1F2A29;--br:#4FB3B0;--brp:#3E9895;--tint:#183433;--onb:#06201F;--tx:#E7EEED;--tx2:#A9B7B6;--tx3:#8A9A9E;--bd:#263332;--bd2:#36494A;--ok:#4CC283;--okb:#15301F;--okt:#7DDBA6;--lt:#E3A33A;--ltb:#33280F;--ltt:#F0C371;--ab:#EA6C66;--abb:#3A1B1A;--abt:#F4A19C;--lv:#6E9BE0;--lvb:#172540;--lvt:#A5C2EE;--rm:#A58FDB;--rmb:#261F3A;--rmt:#C8B8F0;--fd:#E08559;--fdb:#3A2316;--fdt:#F2B08F;--hd:#93A2A6;--hdb:#242E2E;--hdt:#BCC7C9}
+.t button,.t input,.t textarea,.t select{font-family:inherit}
+.t *{box-sizing:border-box}
+</style>
+</helmet>
+<div class="t {{theme}}" dir="rtl" style="width:390px;height:844px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;padding:52px 20px 34px;gap:12px">
+  <header style="display:flex;align-items:center;justify-content:space-between">
+    <a href="Home.dc.html" aria-label="رجوع" style="width:44px;height:44px;border-radius:50%;background:var(--sf);border:1px solid var(--bd);display:grid;place-items:center;color:var(--tx)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <h1 style="margin:0;font-size:17px;font-weight:500">الإشعارات</h1>
+    <button style="height:44px;border:0;background:transparent;color:var(--br);font-size:13px;font-weight:500;padding:0">قراءة الكل</button>
+  </header>
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+    <section style="display:flex;flex-direction:column;gap:8px">
+      <h2 style="margin:6px 0 0;font-size:13px;font-weight:500;color:var(--tx2)">{{g.t}}</h2>
+      <sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+        <article style="display:flex;gap:12px;padding:12px 14px;background:{{n.bg}};border:1px solid var(--bd);border-radius:14px">
+          <span style="flex:none;width:40px;height:40px;border-radius:12px;background:{{n.ib}};color:{{n.ic}};display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <b style="font-size:14px;font-weight:500">{{n.t}}</b>
+            <span style="font-size:13px;line-height:1.55;color:var(--tx2)">{{n.d}}</span>
+            <span style="font-size:11px;color:var(--tx3)">{{n.time}}</span>
+          </span>
+          <span aria-label="{{n.unreadLabel}}" style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:{{n.dot}}"></span>
+        </article>
+      </sc-for>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = { clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', cal: 'M3 6h18v15H3zM16 2v4M8 2v4M3 10h18', alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', star: 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z', phone: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01' };
+    const unread = { bg: 'var(--sf)', dot: 'var(--br)', unreadLabel: 'غير مقروء' };
+    const read = { bg: 'transparent', dot: 'transparent', unreadLabel: 'مقروء' };
+    return {
+      theme: this.props.dark ? 'dark' : '',
+      groups: [
+        { t: 'النهارده', items: [
+          { t: 'متنساش الانصراف', d: 'ورديتك بتخلص ١٧:٠٠. لو مشيت من غير تسجيل، اليوم هيتقفل تلقائيًا ١٢ بالليل.', time: 'من ٥ دقايق', icon: I.clock, ib: 'var(--tint)', ic: 'var(--br)', ...unread },
+          { t: 'إجازتك وصلت لمديرك', d: 'طلب الإجازة السنوية ١٣ – ١٥ ديسمبر مستني موافقة محمد علي.', time: '١٠:١٥ ص', icon: I.cal, ib: 'var(--lvb)', ic: 'var(--lv)', ...unread }
+        ] },
+        { t: 'الأسبوع ده', items: [
+          { t: 'تقييم نوفمبر اتنشر', d: 'درجتك ٨٧ من ١٠٠. شوف التفاصيل وملاحظات مديرك.', time: 'الثلاثاء', icon: I.star, ib: 'var(--okb)', ic: 'var(--ok)', ...read },
+          { t: 'انصراف ناقص يوم ٢٥ نوفمبر', d: 'ابعت طلب تصحيح قبل ٥ ديسمبر عشان اليوم يتحسب كامل.', time: 'الأربعاء', icon: I.alert, ib: 'var(--ltb)', ic: 'var(--lt)', ...read },
+          { t: 'تم ربط جهاز جديد', d: 'الـ HR وافق على ربط iPhone 14 بحسابك.', time: 'الأحد', icon: I.phone, ib: 'var(--sk)', ic: 'var(--tx2)', ...read }
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

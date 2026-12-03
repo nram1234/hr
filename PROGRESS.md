@@ -133,3 +133,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000012_rls_attendance.sql`, `tests/13_location_privacy.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 13/13 files, 140 assertions ✓.
 - **Next:** A-14.
+
+## 2026-12-03 · A-14 · RLS leaves, work, evaluations
+
+- **Done:** `is_project_manager_of()` helper. Leaves: types/holidays tenant-read, HR-write; balances self/manager/HR/exec read, HR may only set entitled/carried/adjusted (used/pending via RPCs); requests read self/manager/HR/exec, no client DML (A-22 RPCs); **new view `leave_calendar`** (dates/type/status + dept/manager, no reason/attachment). Work: projects/members/tasks tenant-read; HR or the project's manager writes; timesheets: own draft/submitted only (no self-approval), PM/manager/HR read; daily reports own write. Evaluations: criteria/cycles HR-write; forms visible to evaluator, manager, HR (evaluated employee sees only published results); insert rules per kind; auto_scores not client-writable.
+- **Files:** `migrations/20261203000013_rls_leaves_work_eval.sql`, `tests/14_rls_leaves_work_eval.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 14/14 files, 156 assertions ✓.
+- **Next:** A-15.

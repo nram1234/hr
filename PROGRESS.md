@@ -97,3 +97,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000010_auth_helpers.sql`, `tests/10_auth_helpers.test.sql`, `config.toml`, `TASKS.md`.
 - **Commands:** `migrate` ✓ · `test` → 10/10 files, 100 assertions ✓.
 - **Next:** A-11.
+
+## 2026-12-03 · A-11 · pgTAP harness
+
+- **Done:** `tests/_helpers.sql` (schema `tests`: create_tenant, create_employee with auth user + roles, user_of, create_super_admin, authenticate_as / authenticate_as_user via the real hook, authenticate_anon, clear_authentication). Runner now skips `_*.sql` and runs `_helpers.sql` inside each test transaction, so helpers are rolled back (verified: no `tests` schema left in DB). Note: `supabase test db` (pg_prove) won't prepend helpers — revisit if we switch to the CLI. Smoke test `tests/11_harness.test.sql`.
+- **Files:** `tests/_helpers.sql`, `tests/11_harness.test.sql`, `scripts/db.mjs`.
+- **Commands:** `test` → 11/11 files, 107 assertions ✓ (first run: expected value read under RLS → computed before impersonating).
+- **Next:** S-03 (owner sent access token), then A-12.

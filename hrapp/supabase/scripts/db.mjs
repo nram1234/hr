@@ -160,9 +160,16 @@ async function test(args) {
   const files = args.length
     ? args.map((f) => (path.isAbsolute(f) ? f : path.join(testsDir, path.basename(f))))
     : fs.existsSync(testsDir)
-      ? fs.readdirSync(testsDir).filter((f) => f.endsWith('.sql')).sort().map((f) => path.join(testsDir, f))
+      ? fs
+          .readdirSync(testsDir)
+          .filter((f) => f.endsWith('.sql') && !f.startsWith('_'))
+          .sort()
+          .map((f) => path.join(testsDir, f))
       : [];
   if (!files.length) return console.log('no test files');
+  // tests/_helpers.sql runs inside each test's transaction, before the test file (rolled back with it)
+  const helpersFile = path.join(testsDir, '_helpers.sql');
+  const helpers = fs.existsSync(helpersFile) ? fs.readFileSync(helpersFile, 'utf8') : null;
   let failedFiles = 0;
   let total = 0;
   await withClient(async (c) => {
@@ -172,6 +179,7 @@ async function test(args) {
       let lines;
       try {
         await c.query('begin');
+        if (helpers) await c.query(helpers);
         lines = tapLines(await c.query(sql));
       } catch (e) {
         console.log(`✗ ${name} — error`);

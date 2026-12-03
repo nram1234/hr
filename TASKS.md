@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 3 | 2 | 0 | 1 | 0 |
-| 1 | Backend (A) | 34 | 11 | 0 | 0 | 23 |
+| 1 | Backend (A) | 34 | 12 | 0 | 0 | 22 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **144** | **13** | **0** | **1** | **130** |
+| **All** | | **144** | **14** | **0** | **1** | **129** |
 
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
@@ -50,7 +50,7 @@ Schema
 
 Security
 - [x] A-10 · Auth helpers (`auth_tenant_id`, `auth_employee_id`, `has_role`, `is_manager_of`, `is_super_admin`) + custom access token hook (tenant_id, employee_id, roles) registered in config.toml · depends: A-03 · done when: a test user's JWT contains the 3 claims; helpers return them · files: `migrations/0010_auth_helpers.sql`, `config.toml`
-- [ ] A-11 · pgTAP harness: test helpers to create users per role/tenant and impersonate (`set local role` + `request.jwt.claims`) · depends: A-10 · done when: `supabase test db` runs a smoke test green · files: `supabase/tests/00_helpers.sql`, `tests/01_smoke.test.sql`
+- [x] A-11 · pgTAP harness: test helpers to create users per role/tenant and impersonate (`set local role` + `request.jwt.claims`) · depends: A-10 · done when: `supabase test db` runs a smoke test green · files: `supabase/tests/00_helpers.sql`, `tests/01_smoke.test.sql`
 - [ ] A-12 · RLS core tables (tenants, branches, departments, employees, user_roles, shifts, employee_shifts, sites, devices, location_consents) · depends: A-04, A-11 · done when: policies exist for every op; quick pgTAP checks pass · files: `migrations/0011_rls_core.sql`
 - [ ] A-13 · RLS attendance + location privacy (raw lat/lng only for self, direct manager, HR — via column privileges / secured view) · depends: A-05, A-12 · done when: pgTAP: employee can't read colleague coords; manager direct reports only; HR whole tenant · files: `migrations/0012_rls_attendance.sql`, `tests/03_location_privacy.test.sql`
 - [ ] A-14 · RLS leaves, work, evaluations · depends: A-06, A-07, A-08, A-12 · done when: policies for every op; pgTAP role checks pass · files: `migrations/0013_rls_leaves_work_eval.sql`

@@ -54,3 +54,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000004_shifts_sites_devices.sql`, `tests/04_shifts_sites_devices.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 4/4 files, 42 assertions ✓ (first run: non-hex chars in my test UUIDs → fixed).
 - **Next:** A-05.
+
+## 2026-12-03 · A-05 · Attendance tables
+
+- **Done:** `attendance_events` (adds `work_date` for night shifts, `decision_note`; idempotency unique per employee; rejected ⇒ reject_reason; partial index for pending exceptions), `attendance_days` (unique employee+date), `regularization_requests` (needs a requested time; one open request per employee/day), `site_visits` (events via composite FK), `presence_status` (PK employee). RLS on all.
+- **Files:** `migrations/20261203000005_attendance.sql`, `tests/05_attendance_schema.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 5/5 files, 52 assertions ✓ (plan count fixed 11 → 10).
+- **Next:** A-06.

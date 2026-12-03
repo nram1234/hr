@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n/l10n.dart';
+import '../features/attendance/presentation/attendance_page.dart';
 import '../features/common/coming_soon_page.dart';
 import '../features/employees/data/employees_repository.dart';
 import '../features/employees/presentation/employees_page.dart';
@@ -17,7 +18,8 @@ abstract final class Pages {
   static Widget employees(GoRouterState s) => EmployeesPage(query: EmployeeQuery.fromUri(s.uri.queryParameters));
   static Widget employeeProfile(GoRouterState s) =>
       EmployeeProfilePage(employeeId: s.pathParameters['id']!, tab: s.uri.queryParameters['tab'] ?? 'overview');
-  static Widget attendance(GoRouterState s) => _soon((l) => l.attendanceTitle);
+  static Widget attendance(GoRouterState s) =>
+      AttendancePage(tab: s.uri.queryParameters['tab'] ?? 'live', siteId: s.uri.queryParameters['site']);
   static Widget leaves(GoRouterState s) => _soon((l) => l.leavesTitle);
   static Widget reports(GoRouterState s) => _soon((l) => l.reportsTitle);
   static Widget settings(GoRouterState s) => _soon((l) => l.settingsTitle);

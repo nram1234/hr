@@ -367,3 +367,11 @@ Never edit old entries; add a new one.
 - **Tests:** evaluations breakdown, audit change summary, reset-device confirmation/cancel.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 60/60 ✓.
 - **Next:** D-16.
+
+## 2026-12-03 · D-16 · Live attendance (map + Realtime feed)
+
+- **Done:** `live_attendance.dart`: `LiveBoardSource` (Supabase: today's events with explicit columns, coordinates from `attendance_event_locations`, today's day statuses; Realtime channel on `attendance_events` + `attendance_days` filtered by tenant) and `liveBoardProvider` (autoDispose AsyncNotifier: debounced 600 ms refresh on changes; channel removed on dispose). `AttendancePage` (`?tab=live|monthly|regularizations|exceptions&site=`): live tab with site picker, OSM map with the site's circle and each employee's latest check-in point coloured by result (on time / late / out of zone or rejected / remote), legend, privacy note; live feed (time, name, "site · distance · method" / pending manager / offline captured→uploaded / mock rejected / home, status chip). Other tabs stubbed for D-17.
+- **Live Realtime check (hosted, `scripts/realtime_check.mjs`):** HR of NILE-TECH subscribed with a tenant filter received an inserted event **without `position`** (23 keys) and an `attendance_days` insert; HR of RIYADA subscribing to NILE-TECH's filter received **nothing**. (First attempt missed the event — channel still joining; two re-runs consistent.) Probe rows deleted.
+- **Tests:** feed in 4 variants (all six chip kinds, design detail strings, privacy note), Realtime trigger → refresh, leaving disposes the channel, tone rules.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 66/66 ✓.
+- **Next:** D-17.

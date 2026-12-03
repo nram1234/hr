@@ -55,3 +55,6 @@ Future<void> setViewSize(WidgetTester tester, Size size) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
+
+/// Arabic strings without a widget tree (for pure-function tests).
+AppLocalizations lookupAppLocalizationsForTest([String lang = 'ar']) => lookupAppLocalizations(Locale(lang));

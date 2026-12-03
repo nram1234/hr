@@ -11,13 +11,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | Step | Scope | Total | Done | In progress | Blocked | Remaining |
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 2 | 2 | 0 | 0 | 0 |
-| 1 | Backend (A) | 34 | 4 | 0 | 0 | 30 |
+| 1 | Backend (A) | 34 | 5 | 0 | 0 | 29 |
 | 2 | Mobile MVP (M) | 34 | 0 | 0 | 0 | 34 |
 | 3 | Dashboard MVP (D) | 27 | 0 | 0 | 0 | 27 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| **All** | | **143** | **6** | **0** | **0** | **137** |
+| **All** | | **143** | **7** | **0** | **0** | **136** |
 
 Known risks / likely blockers (checked 2026-12-03):
 - No Docker / Supabase CLI / Deno (brew blocked until Xcode CLT installed). Owner decision 2026-12-03: develop against the **hosted** project via the IPv4 session pooler with a Node `pg` runner. Consequences: no `supabase start` / `supabase test db` → own runner for migrations + pgTAP; the custom access token hook, Edge Function deploys and Realtime/Storage config need either a `SUPABASE_ACCESS_TOKEN` (Management API) or manual dashboard steps; Deno tests for Edge Functions can't run locally until Deno is available.
@@ -40,7 +40,7 @@ Setup
 Schema
 - [x] A-02 · Enums (work_type, app_role, day_status, check_method, event_result, request_status, cycle_type, cycle_stage) · depends: A-01 · done when: migration applies; enums visible · files: `migrations/0002_enums.sql`
 - [x] A-03 · Core tenancy tables: plans, tenants (settings jsonb defaults), platform_admins, branches, departments, employees, user_roles + tenant_id indexes, RLS enabled (deny-all) · depends: A-02 · done when: `db reset` clean; every table has `relrowsecurity = true` · files: `migrations/0003_core.sql`
-- [ ] A-04 · Shifts, employee_shifts, sites (geography Point, radius check 50–300), devices (one active per employee — partial unique index), location_consents · depends: A-03 · done when: `db reset` clean; constraint violations raise · files: `migrations/0004_shifts_sites_devices.sql`
+- [x] A-04 · Shifts, employee_shifts, sites (geography Point, radius check 50–300), devices (one active per employee — partial unique index), location_consents · depends: A-03 · done when: `db reset` clean; constraint violations raise · files: `migrations/0004_shifts_sites_devices.sql`
 - [ ] A-05 · Attendance tables: attendance_events (idempotency_key unique), attendance_days (unique employee+date), regularization_requests, site_visits, presence_status · depends: A-04 · done when: `db reset` clean · files: `migrations/0005_attendance.sql`
 - [ ] A-06 · Leave tables: leave_types, leave_balances (`available` generated, check ≥ 0), leave_requests, holidays · depends: A-03 · done when: `db reset` clean · files: `migrations/0006_leaves.sql`
 - [ ] A-07 · Work tables: projects, project_members, tasks, timesheet_entries, daily_reports · depends: A-03 · done when: `db reset` clean · files: `migrations/0007_work.sql`

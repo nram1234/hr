@@ -47,3 +47,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261203000003_core.sql`, `tests/03_core_schema.test.sql`.
 - **Commands:** `migrate` ✓ · `test` → 3/3 files, 26 assertions ✓ (first run failed on my wrong `plan(14)` count → fixed to 13).
 - **Next:** A-04.
+
+## 2026-12-03 · A-04 · Shifts, sites, devices, consents
+
+- **Done:** `btree_gist` extension; `shifts` (flexible "مرن" with required_minutes, generated `crosses_midnight`, grace null = tenant default, work_days dow default Sun–Thu); `employees.shift_id` (composite FK); `employee_shifts` (no overlapping date ranges via exclusion constraint); `sites` (geography Point 4326 + GiST, radius 50–300, kind branch/client/other, branch sites need branch_id, per-site out_of_zone_policy / accuracy_limit overrides, wifi_bssids, qr_secret); **new** `employee_sites` (field employee ↔ allowed sites — needed by the Employees form "sites" and geofence step 5); `devices` (one active per employee, one open request per hash, approved/revoked by); `location_consents` (unique per text version). RLS on all.
+- **Files:** `migrations/20261203000004_shifts_sites_devices.sql`, `tests/04_shifts_sites_devices.test.sql`.
+- **Commands:** `migrate` ✓ · `test` → 4/4 files, 42 assertions ✓ (first run: non-hex chars in my test UUIDs → fixed).
+- **Next:** A-05.

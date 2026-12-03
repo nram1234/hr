@@ -264,3 +264,9 @@ Never edit old entries; add a new one.
 - **Done:** dependencies flutter_riverpod 3.0.3, riverpod_annotation 3.0.3, freezed_annotation 3.1, json_annotation 4.9 (4.12 needs Dart 3.12 for json_serializable; we're on 3.11), go_router 17.5, supabase_flutter 2.18.3, fl_chart, flutter_map 8 + latlong2, data_table_2, excel, file_picker, url_launcher, intl, flutter_localizations, flutter_web_plugins; dev: build_runner, riverpod_generator 3.0.3, freezed 3.2.3, json_serializable 6.11.2. Stricter `analysis_options.yaml` (strict casts/raw types, extra lints, generated files excluded). Readex Pro 400/500/600 TTFs bundled in `assets/google_fonts/` (verified Arabic + Arabic-Indic digits coverage) for `allowRuntimeFetching = false` (set in D-02). `flutter: generate: true` for l10n.
 - **Commands:** `flutter pub get` ✓ · `flutter analyze` → No issues.
 - **Next:** D-02.
+
+## 2026-12-03 · D-02 · Dashboard env + bootstrap
+
+- **Done:** `lib/core/env/env.dart` (`SUPABASE_URL`, `SUPABASE_ANON_KEY` = publishable key, `APP_ENV`; clear screen when missing), `env/dev.example.json`, `env/prod.example.json` (tracked) + `env/dev.json` (ignored, hosted project + publishable key). `main.dart`: `runZonedGuarded`, `usePathUrlStrategy()`, `GoogleFonts.config.allowRuntimeFetching = false`, `Supabase.initialize(publishableKey: …)`, SharedPreferences override, `ProviderScope`. `app/preferences.dart`: locale (ar default) + theme mode controllers persisted in SharedPreferences. `app/app.dart` placeholder MaterialApp (router in D-07, l10n in D-04). Replaced the counter test.
+- **Commands:** `flutter analyze` ✓ · `flutter test` 1/1 ✓ · `flutter build web --dart-define-from-file=env/dev.json` ✓ (104 s).
+- **Next:** D-03.

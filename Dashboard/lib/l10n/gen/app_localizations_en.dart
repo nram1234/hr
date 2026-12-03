@@ -1568,4 +1568,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get evalGroupBehavior => 'Behaviour & teamwork';
+
+  @override
+  String get settingsLeaveTierYears => 'After years of service';
 }

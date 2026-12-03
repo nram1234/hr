@@ -2965,6 +2965,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'السلوك والتعاون'**
   String get evalGroupBehavior;
+
+  /// No description provided for @settingsLeaveTierYears.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد كام سنة خدمة'**
+  String get settingsLeaveTierYears;
 }
 
 class _AppLocalizationsDelegate

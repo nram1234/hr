@@ -766,5 +766,6 @@
   "evalGroupProjects": "أداء المشاريع",
   "evalGroupKpis": "مؤشرات KPIs",
   "evalGroupDiscipline": "الانضباط",
-  "evalGroupBehavior": "السلوك والتعاون"
+  "evalGroupBehavior": "السلوك والتعاون",
+  "settingsLeaveTierYears": "بعد كام سنة خدمة"
 }

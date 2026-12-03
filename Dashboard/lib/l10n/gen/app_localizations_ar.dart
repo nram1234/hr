@@ -1563,4 +1563,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get evalGroupBehavior => 'السلوك والتعاون';
+
+  @override
+  String get settingsLeaveTierYears => 'بعد كام سنة خدمة';
 }

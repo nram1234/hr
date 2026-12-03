@@ -477,5 +477,6 @@
   "evalGroupProjects": "Project performance",
   "evalGroupKpis": "KPIs",
   "evalGroupDiscipline": "Discipline",
-  "evalGroupBehavior": "Behaviour & teamwork"
+  "evalGroupBehavior": "Behaviour & teamwork",
+  "settingsLeaveTierYears": "After years of service"
 }

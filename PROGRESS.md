@@ -411,3 +411,11 @@ Never edit old entries; add a new one.
 - **Tests:** table formats (Arabic digits, night badge, flexible hours), validation, edit prefill in English.
 - **Commands:** `flutter analyze` ✓ · `flutter test` 91/91 ✓.
 - **Next:** D-22.
+
+## 2026-12-03 · D-22 · Leave policies editor (+ a corrupted file restored)
+
+- **Done:** `LeavePoliciesTab` (law note, table: name, days/year, carry-over max, approval path "مدير مباشر ← موارد بشرية", chips for unpaid / attachment / monthly / service tiers / inactive) and `LeaveTypeDialog` (Arabic/English name, code (fixed after creation), tracks balance, per-year days, monthly accrual, service-year tiers add/remove, carry-over max, expiry months, max days per request, paid, attachment, HR approval, counts weekends, half days, active). Saves `accrual` jsonb `{per_year, monthly, by_service_years[]}` used by the A-29 jobs. New ARB key `settingsLeaveTierYears`.
+- **Incident:** `Dashboard/lib/core/models/platform.freezed.dart` became corrupted on disk (garbage bytes mid-line, same size/mtime so `git status` didn't show it) → analyzer errors. Compared **every tracked file's content hash with HEAD**: only that file differed. Restored it from git (`git show HEAD:… >`), refreshed the index. Possible external-volume issue (`/Volumes/work`) — worth watching.
+- **Tests:** table + law note + chips; edit prefill (tier 30 days, carry-over 5, code locked); validation (English).
+- **Commands:** `flutter analyze` ✓ · `flutter test` 94/94 ✓.
+- **Next:** D-23.

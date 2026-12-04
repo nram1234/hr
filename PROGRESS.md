@@ -488,3 +488,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261204000030_attendance_check_channel.sql`, `tests/30_web_check_in.test.sql`, `tests/28_function_allowlist.test.sql`.
 - **Commands:** dry run 17/17 (first run: my test exceeded the rate limit for one employee → adjusted count); `migrate` ✓; `test` → 30/30 files, 545 assertions ✓ (all A-18 mobile attendance tests unchanged and green).
 - **Next:** A-38.
+
+## 2026-12-04 · A-38 · HR review of web check-ins
+
+- **Done (migration 0031, `tenant_today` regenerated from 0020 with one extra alert branch):** alert `web_unusual` — web attempts today by an employee whose day mode is office and that were out of zone (rejected `outside_zone` or `pending_exception`) or had accuracy worse than 100 m; one alert per employee with the count (owner-approved default rule). New `web_days_by_employee(from, to)` (security **invoker** → RLS decides who is counted) = distinct accepted web days per employee, for the monthly report column. Allowlist updated.
+- **Files:** `migrations/20261204000031_web_review.sql`, `tests/31_web_review.test.sql`, `tests/28_function_allowlist.test.sql`.
+- **Commands:** dry run 6/6 (test keys too short at first); `migrate` ✓; `test` → 31/31 files ✓.
+- **Next:** A-39.

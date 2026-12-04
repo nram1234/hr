@@ -15,7 +15,7 @@ select is(
         'is_hr','is_manager_of','is_project_manager_of','is_super_admin','leave_request_preview','pending_approvals',
         'reset_device_binding','sa_change_plan','sa_create_tenant','sa_invitable_admins','sa_list_tenants',
         'sa_set_tenant_status','sa_tenant_detail','server_time','storage_employee','storage_tenant','submit_leave_request',
-        'submit_regularization','support_read','team_today','tenant_by_code','tenant_today','tenant_trend'],
+        'submit_regularization','support_read','team_today','tenant_by_code','tenant_today','tenant_trend','web_days_by_employee'],
   'authenticated can execute exactly the documented RPCs');
 
 select is(

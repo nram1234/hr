@@ -14,5 +14,11 @@ fi
 run $PM run build
 echo "▶ bundle size"
 find dist/assets -type f \( -name '*.js' -o -name '*.css' \) -exec sh -c 'printf "%8s gz  %s\n" "$(gzip -c "$1" | wc -c | tr -d " ")" "$(basename "$1")"' _ {} \;
-if [ "${1:-}" = "--e2e" ]; then run $PM run e2e; fi
+if [ "${1:-}" = "--e2e" ]; then
+  # live auth e2e uses the seed password (never committed); skipped when absent
+  if [ -z "${E2E_PASSWORD:-}" ] && [ -f ../hrapp/supabase/.env ]; then
+    E2E_PASSWORD="$(grep -E '^SEED_PASSWORD=' ../hrapp/supabase/.env | head -1 | cut -d= -f2-)"; export E2E_PASSWORD
+  fi
+  run $PM run e2e
+fi
 echo "✓ web gate green"

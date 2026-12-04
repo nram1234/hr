@@ -509,3 +509,11 @@ Never edit old entries; add a new one.
 - **Noticed:** pnpm isn't installed and the corepack cache is broken → npm (allowed fallback in `web/PROMPT.md`); the gate uses pnpm automatically if a `pnpm-lock.yaml` appears. `eslint-plugin-jsx-a11y` doesn't support ESLint 10 yet → pinned ESLint 9. TS 6 deprecates `baseUrl` → `paths` only.
 - **Commands:** `tool/web_check.sh` ✓ (bundle: JS 79 KB gz, CSS 4 KB gz); negative checks: lint rule + hex grep both catch a planted bad file; `npm run e2e` 1/1 ✓.
 - **Next:** W-02.
+
+## 2026-12-04 · W-02 · i18n + RTL + formatting
+
+- **Done:** i18next/react-i18next, Arabic default + English; all 494 Dashboard ARB strings ported with the same key names by `tool/arb_to_i18n.py` → `web/src/locales/dashboard.{ar,en}.json` (generated; `{x}` → `{{x}}`), web-only keys in `locales/{ar,en}.json` override. `<html lang dir>` follows the language live. Persisted preferences store (`lib/preferences.ts`, `hr.prefs` in localStorage: language + theme light/dark/system; system follows `prefers-color-scheme` live via `app/theme.ts` → `html[data-theme]`). `PreferencesControls` (language toggle + theme radiogroup). Self-hosted fonts (`@fontsource` IBM Plex Sans Arabic + Readex Pro 400–700, `styles/fonts.css`). `lib/format.ts`: Western digits (`ar-EG-u-nu-latn` / `en-GB`), numbers, percent, long/short/numeric dates and 12-hour times in the tenant timezone (default Africa/Cairo), `localDateKey` for the tenant day boundary, `formatDuration` h:mm, `formatTimeParts` + `TimeText` (digits in `.num`, period word in the text direction).
+- **Fixed during the task:** a calendar date (`work_date` "yyyy-mm-dd") shifted a day in UTC+14 — now formatted in UTC; `.num` on a whole Arabic time showed "ص 5:05" → split into parts (screenshot checked).
+- **Noticed (for W-05):** in dark mode `--br` turns light blue, so a `bg-brand` hero card becomes light; the shells/hero cards should follow `hrapp/design/screens/DarkMode.dc.html` (probably `--navy` for hero surfaces).
+- **Commands:** `tool/web_check.sh --e2e` ✓ — 11 unit/component tests (formatters, dir/lang flip + persistence, theme), 3 Playwright (RTL→LTR survives reload, dark token set applied, fonts loaded); bundle JS 110 KB gz, CSS 15 KB gz (font-face subsets).
+- **Next:** W-03.

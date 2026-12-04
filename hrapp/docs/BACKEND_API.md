@@ -5,7 +5,7 @@ Both apps' repositories are written against this file. **Any backend change upda
 
 - Project: hosted Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY` = publishable key via `--dart-define-from-file`).
 - Schema source: `hrapp/supabase/migrations/` · tests: `hrapp/supabase/tests/` (pgTAP, `scripts/db.mjs test`).
-- Last updated: 2026-12-03 (migrations 0001–0028).
+- Last updated: 2026-12-04 (migrations 0001–0031 — web check-in channel, D20).
 
 ---
 
@@ -48,7 +48,7 @@ PostgREST returns `{ "code": "<sqlstate>", "message": "<text>", "details": … }
 | SQLSTATE | Meaning | Typical messages |
 |---|---|---|
 | `42501` | not allowed (role, tenant, ownership) | `not allowed`, `not_an_employee`, `waiting for HR`, `no active support grant…` |
-| `22023` | invalid request / business rule | `insufficient_balance`, `attachment_required`, `request is not pending`, `unknown plan`, `import has N errors` (details = errors JSON) |
+| `22023` | invalid request / business rule | `insufficient_balance`, `attachment_required`, `request is not pending`, `unknown plan`, `import has N errors` (details = errors JSON), `too_many_attempts` (attendance_check: > 10 calls per employee in 5 min) |
 | `23505` | duplicate | one open regularization per day, duplicate company code |
 | `23P01` | overlap | overlapping leave requests (also reported by preview as `overlaps_existing`) |
 | `23514` | constraint | radius out of range, balance would go negative |
@@ -92,26 +92,27 @@ Columns listed are the client-visible ones. `tenant_id` is on every tenant table
 | `sites` | id, branch_id, name_ar, name_en, kind, location (geography — write `SRID=4326;POINT(lng lat)`; **read sites from the `site_list` view**, which adds `lat`, `lng`), radius_m 50–300, address, client_name, project_id, allowed_methods check_method[], out_of_zone_policy (null = tenant), accuracy_limit_m (null = tenant), wifi_bssids, active | `qr_secret` never exposed |
 | `employee_sites` | employee_id, site_id | field employee ↔ allowed client sites |
 | `devices` | id, employee_id, device_hash, platform, model, os_version, app_version, status, requested_at, approved_by, approved_at, revoked_by, revoked_at | read-only; use RPCs |
-| `location_consents` | id, employee_id, text_version, accepted_at, platform, app_version | employee inserts own |
+| `location_consents` | id, employee_id, text_version, accepted_at, platform (`ios`/`android`/`web`), app_version | employee inserts own |
 
 `tenants.settings` (defaults):
 ```json
 { "grace_minutes": 15,
   "geofence": { "radius_m": 100, "accuracy_limit_m": 50, "out_of_zone_policy": "exception" },
   "offline_window_hours": 12, "location_retention_days": 90,
-  "evaluation_weights": { "projects": 40, "kpis": 25, "discipline": 20, "behavior": 15 } }
+  "evaluation_weights": { "projects": 40, "kpis": 25, "discipline": 20, "behavior": 15 },
+  "web_check_in_enabled": true, "web_accuracy_limit_m": null }
 ```
 
 ### Attendance
 | Table | Key columns | Notes |
 |---|---|---|
-| `attendance_events` | id, employee_id, kind, work_date, server_time, client_time, captured_offline_at, uploaded_late, accuracy_m, distance_m, site_id, method, device_id, is_mock, idempotency_key, result, reject_reason, exception_reason, decided_by, decided_at, decision_note | read-only; **no `position`** (see `attendance_event_locations`). For `method = manual` (approved corrections) `server_time` = corrected time |
+| `attendance_events` | id, employee_id, kind, work_date, server_time, client_time, captured_offline_at, uploaded_late, accuracy_m, distance_m, site_id, method, device_id, is_mock, idempotency_key, result, reject_reason, exception_reason, decided_by, decided_at, decision_note, channel (`mobile`/`web`) | read-only; **no `position`** (see `attendance_event_locations`). For `method = manual` (approved corrections) `server_time` = corrected time |
 | `attendance_days` | id, employee_id, work_date, shift_id, status, first_in, last_out, worked_minutes, late_minutes, early_leave_minutes, overtime_minutes, break_minutes, auto_closed, needs_regularization, note | computed server-side, read-only |
 | `regularization_requests` | id, employee_id, work_date, requested_in, requested_out, reason, status, approver_id, decided_at, note | via RPCs |
 | `site_visits` | id, employee_id, site_id, check_in_event, check_out_event, started_at, ended_at, duration_minutes, photo_path, note, client_signature_path, completed | Phase 2 |
 | `presence_status` | employee_id, status, updated_at | employee upserts own |
 
-`reject_reason` values: `device_not_bound, mock_location, location_required, gps_too_weak, outside_zone, no_site_assigned, already_checked_in, no_check_in, offline_too_old, invalid_offline_time, exception_rejected`.
+`reject_reason` values: `device_not_bound, mock_location, location_required, gps_too_weak, outside_zone, no_site_assigned, already_checked_in, no_check_in, offline_too_old, invalid_offline_time, exception_rejected, web_disabled, offline_not_allowed_web`.
 
 ### Leaves
 | Table | Key columns | Notes |
@@ -144,7 +145,7 @@ Notification `type` values so far: `missing_checkout` (data `{route:"/attendance
 |---|---|---|
 | `site_list` | all client-visible `sites` columns + lat, lng (security invoker: caller's RLS applies) | every tenant user — use this to read sites |
 | `employee_directory` | id, tenant_id, full_name_ar, full_name_en, job_title, department_id, branch_id, manager_id, work_type, avatar_path, status | every tenant user (no email/phone) |
-| `attendance_event_locations` | id, tenant_id, employee_id, kind, work_date, server_time, site_id, result, distance_m, accuracy_m, lat, lng | self, direct manager, HR (raw coords kept 90 days) |
+| `attendance_event_locations` | id, tenant_id, employee_id, kind, work_date, server_time, site_id, result, distance_m, accuracy_m, lat, lng, channel | self, direct manager, HR (raw coords kept 90 days) |
 | `leave_calendar` | id, tenant_id, employee_id, leave_type_id, start_date, end_date, half_day, status, department_id, manager_id | every tenant user (no reason/attachment) |
 
 ---
@@ -162,8 +163,9 @@ Notification `type` values so far: `missing_checkout` (data `{route:"/attendance
 
 ### Attendance
 **`attendance_check(...)`** — employee. Called by the `attendance-check` Edge Function (or directly).
-Params: `p_kind` in|out, `p_lat`, `p_lng`, `p_accuracy`, `p_is_mock`, `p_device_hash`, `p_idempotency_key` (≥ 8 chars, client UUID), `p_method` gps (default), `p_client_time?`, `p_captured_offline_at?` (offline queue), `p_exception_reason?` (out-of-zone request), `p_site_id?` (field employee picks a site), `p_platform?`, `p_device_model?`, `p_os_version?` (to file a device request).
-Order: idempotency → offline window → work date (night shifts) → device binding → mock → location → sequence → geofence (branch sites on office days, assigned sites for field, none on remote days) → accuracy (site override) → out-of-zone policy.
+Params: `p_kind` in|out, `p_lat`, `p_lng`, `p_accuracy`, `p_is_mock`, `p_device_hash`, `p_idempotency_key` (≥ 8 chars, client UUID), `p_method` gps (default), `p_client_time?`, `p_captured_offline_at?` (offline queue), `p_exception_reason?` (out-of-zone request), `p_site_id?` (field employee picks a site), `p_platform?`, `p_device_model?`, `p_os_version?` (to file a device request), `p_channel` `mobile` (default) | `web`.
+**Web (`p_channel: 'web'`, D20):** `p_device_hash: null`, `p_platform: 'web'`, `p_device_model: '<browser · OS>'`, `p_is_mock: false`, no `p_captured_offline_at`. Rejected with `web_disabled` when the tenant's `web_check_in_enabled` is false; no device binding (never files a device request); `p_is_mock` ignored; offline capture → `offline_not_allowed_web`; `web_accuracy_limit_m` (when set) replaces the accuracy limit. Both channels: more than 10 calls per employee in 5 minutes → `22023 too_many_attempts` (a retried idempotency key returns the receipt and doesn't count).
+Order: idempotency → rate limit → web switch → offline window (mobile) → work date (night shifts) → device binding → mock → location → sequence → geofence (branch sites on office days, assigned sites for field, none on remote days) → accuracy (site override) → out-of-zone policy.
 → receipt (also returned for a retried idempotency key):
 ```json
 { "event_id": "uuid", "kind": "in", "result": "accepted", "reject_reason": null,
@@ -208,11 +210,17 @@ Order: idempotency → offline window → work date (night shifts) → device bi
   "counts": { "present": 112, "late": 9, "remote": 14, "field": 7, "leave": 12, "absent": 6, "not_yet": 8, "holiday": 0, "weekend": 0 },
   "avg_late_minutes": 18, "remote_with_plan": 12, "field_visits_open": 9, "leave_sick": 3,
   "by_branch": [ { "branch_id": "uuid", "name_ar": "المقر · القاهرة الجديدة", "name_en": "HQ", "on_site": 78, "total": 98 } ],
-  "alerts": [ { "type": "mock_location" | "repeated_absence" | "device_change", "employee_id": "uuid",
+  "alerts": [ { "type": "mock_location" | "repeated_absence" | "device_change" | "web_unusual", "employee_id": "uuid",
                 "full_name_ar": "…", "full_name_en": "…", "at": "…", "count": 3 } ],
   "pending": { …pending_approvals() } }
 ```
 `not_yet` = active, working today, no check-in yet (the absence job turns it into `absent` after shift end + grace).
+
+`web_unusual` = web attempts today by an employee on an office day that were out of zone (`outside_zone` / `pending_exception`) or had accuracy worse than 100 m (`count` = attempts).
+
+**`server_time()`** — any signed-in user → `"2026-12-04T06:42:10.123Z"` (the web check-in clock: keep the offset, tick locally).
+
+**`web_days_by_employee(p_from, p_to)`** — security invoker (RLS decides who is counted) → `[ { "employee_id": "uuid", "web_days": 4 } ]` (distinct accepted web check-in days; monthly report column).
 
 **`tenant_trend(p_days = 14, p_branch?, p_department?)`** — same roles → `[ { "date": "2026-11-16", "on_time": 86, "late": 7 }, … ]` (working days, oldest first; on_time = present + remote + field).
 **`pending_approvals()`** — any tenant user (HR → tenant, manager → direct reports) →
@@ -258,14 +266,14 @@ All: `POST https://<project>.supabase.co/functions/v1/<name>`, header `Authoriza
 | Function | Status | Request | Response |
 |---|---|---|---|
 | `invite-employees` | written, **not deployed** (S-04) | `{ "employee_ids": [uuid], "redirect_to"?: url, "tenant_admin"?: true }` | `{ "invited": [{employee_id, user_id}], "skipped": [{employee_id, reason}] }` |
-| `attendance-check` | A-19 (mobile step) | same fields as `attendance_check` without `p_` | receipt |
+| `attendance-check` | A-19 (mobile step) | same fields as `attendance_check` without `p_` (incl. `channel`) | receipt |
 | `notify` | A-25 (mobile step) | internal | — |
 
 ---
 
 ## 7. Realtime
 
-Publication `supabase_realtime`: `attendance_events` (all columns **except** `position`), `attendance_days`, `notifications`. RLS applies to subscribers. Subscribe with a `tenant_id=eq.<tenant>` filter (and `work_date=eq.<today>` where possible) and dispose on leave; fetch coordinates from `attendance_event_locations` when a row arrives.
+Publication `supabase_realtime`: `attendance_events` (all columns **except** `position`; includes `channel`), `attendance_days`, `notifications`. RLS applies to subscribers. Subscribe with a `tenant_id=eq.<tenant>` filter (and `work_date=eq.<today>` where possible) and dispose on leave; fetch coordinates from `attendance_event_locations` when a row arrives.
 
 ## 8. Storage
 

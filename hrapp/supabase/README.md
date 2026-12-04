@@ -50,6 +50,9 @@ node db.mjs seed          # idempotent; password for every demo login = SEED_PAS
 
 All other Nile Tech people in `seed.sql` (`firstname.lastname@niletech.test`) can log in too.
 
+Web check-ins (`channel = 'web'`, D20): Nour Adel (remote) and Ahmed Samir's home days check in from the browser;
+on working days the seed also adds Karim's rejected out-of-zone web attempt today (shows the `web_unusual` alert).
+
 ## API, security model, jobs
 
 See [`../docs/BACKEND_API.md`](../docs/BACKEND_API.md): claims, RLS matrix, every table/view/RPC with JSON, Edge Functions, Realtime, Storage, cron.
@@ -60,6 +63,10 @@ custom access token hook puts `tenant_id`, `employee_id`, `roles` in the JWT; ra
 through security-definer RPCs that re-check the caller; Super Admins read tenant data only through `support_read` with
 a time-boxed grant (audited). `tests/17_tenant_isolation` attacks every tenant table; `tests/28_function_allowlist`
 fails if a new RPC becomes callable without being documented.
+
+Web check-in (D20): the browser portal calls the same `attendance_check` with `p_channel: 'web'` — no device
+binding, no offline capture, company switch `settings.web_check_in_enabled`, optional `settings.web_accuracy_limit_m`;
+both channels are rate-limited (10 calls / employee / 5 min). Clock for the web UI: `server_time()`.
 
 ## Hosted-project setup (done once, via Management API or dashboard)
 

@@ -340,6 +340,20 @@ begin
     on conflict (employee_id) do nothing;
   end if;
 
+  -- ── web check-ins (D20): Nour (remote) checks in from the browser, Ahmed on his home days; Karim tried from home today ──
+  update public.attendance_events ev set channel = 'web', device_id = null
+   where ev.tenant_id = t and ev.idempotency_key like 'seed-%' and ev.kind = 'in' and ev.channel = 'mobile'
+     and (ev.employee_id = pg_temp.uid('emp:nour')
+          or (ev.employee_id = pg_temp.uid('emp:ahmed') and public.employee_day_mode(ev.employee_id, ev.work_date) = 'remote'));
+  if extract(dow from v_today) not in (5, 6) and (v_today + time '09:15') at time zone 'Africa/Cairo' <= now() then
+    insert into public.attendance_events (tenant_id, employee_id, kind, work_date, server_time, position, accuracy_m, distance_m,
+        site_id, method, idempotency_key, result, reject_reason, channel)
+    values (t, pg_temp.uid('emp:karim'), 'in', v_today, (v_today + time '09:15') at time zone 'Africa/Cairo',
+        extensions.st_setsrid(extensions.st_makepoint(31.4913, pg_temp.lat(640)), 4326)::extensions.geography,
+        35, 640, pg_temp.uid('site:hq'), 'gps', 'seed-karim-' || v_today || '-web', 'rejected', 'outside_zone', 'web')
+    on conflict (employee_id, idempotency_key) do nothing;
+  end if;
+
   -- a pending regularization for Ahmed's forgotten check-out
   insert into public.regularization_requests (id, tenant_id, employee_id, work_date, requested_out, reason, status)
   select pg_temp.uid('reg:ahmed'), t, d.employee_id, d.work_date, (d.work_date + time '17:05') at time zone 'Africa/Cairo',

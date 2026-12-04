@@ -495,3 +495,10 @@ Never edit old entries; add a new one.
 - **Files:** `migrations/20261204000031_web_review.sql`, `tests/31_web_review.test.sql`, `tests/28_function_allowlist.test.sql`.
 - **Commands:** dry run 6/6 (test keys too short at first); `migrate` ✓; `test` → 31/31 files ✓.
 - **Next:** A-39.
+
+## 2026-12-04 · A-39 · Docs + seed for the web channel
+
+- **Done:** `BACKEND_API.md` documents `channel` (table, view, Realtime, Edge Function field), `p_channel` + web rules, check order, `web_disabled` / `offline_not_allowed_web` / `too_many_attempts`, settings keys, `web_unusual` alert, `server_time()`, `web_days_by_employee`. `supabase/README.md` gains the web-channel paragraph and demo-data note. Seed (idempotent) marks Nour's check-ins and Ahmed's remote-day check-ins as `web`, and on working days adds Karim's rejected out-of-zone web attempt today (skipped today: Friday).
+- **Files:** `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`, `hrapp/supabase/seed.sql`.
+- **Commands:** `seed --dry` ✓; `seed` ×2 ✓ (idempotent; 16 web events Nour, 6 Ahmed); `test` → 31/31 files, 551 assertions ✓.
+- **Next:** W-01.

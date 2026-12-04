@@ -473,3 +473,11 @@ Never edit old entries; add a new one.
 - **Done:** read `web/PROMPT.md`, `web/CLAUDE.md`, D18–D21 (present and identical in all three `DECISIONS.md`), `web/docs/OPEN_QUESTIONS.md`, `web/design/README.md` + `WebCheckIn.dc.html` copy. Added `## Step 6` to `TASKS.md`: A-36…A-39 (web channel schema, `attendance_check(p_channel)` + `server_time()` + rate limit, HR review alert + web days, docs/seed) and W-01…W-32 (foundation, employee portal first, HR pages in Dashboard phase-1 order, Super Admin, wrap/integration, Phase 2/3). D-28 marked `[!]` deferred. `tool/tasks.py` gained a Step 6 row (A-36…A-39 + W).
 - **Noticed:** `web/docs/OPEN_QUESTIONS.md` reuses Q18–Q20 for the new web questions (already used by backend questions in the same file) → proposed renumbering to Q29–Q31 (in A-39). Type generation without the Supabase CLI → planned `scripts/gen-types.mjs` (catalog → TS). The web prompt names an `employees-import` function; the real contract is the `import_employees` RPC + `invite-employees` (noted in Step 6 header). The owner's design v2.1 changes (designs, tokens, Flutter theme, decisions) are in the working tree, uncommitted — not touched.
 - **Next:** owner approval → A-36.
+
+## 2026-12-04 · A-36 · Web channel schema
+
+- **Owner approved Step 6** (1: renumber duplicate web questions · 2: default "web unusual" rule · 3: types generated from the catalog · 4: use the existing `import_employees` RPC). Renumbered `web/docs/OPEN_QUESTIONS.md` web questions Q18–Q20 → **Q29–Q31**.
+- **Done (migration 0029):** `attendance_events.channel` (`mobile|web`, default `mobile`, partial index on web rows), client column grant for `channel`, Realtime column list re-published with `channel` (still no `position`), `attendance_event_locations` view appends `channel`, `tenants.settings` default gains `web_check_in_enabled: true` + `web_accuracy_limit_m: null` and existing tenants back-filled, `location_consents.platform` accepts `web`.
+- **Files:** `hrapp/supabase/migrations/20261204000029_web_channel.sql`, `hrapp/supabase/tests/29_web_channel_schema.test.sql`, `web/docs/OPEN_QUESTIONS.md`.
+- **Commands:** dry run 10/10; `migrate` ✓; `test` → 29/29 files, 528 assertions ✓ (incl. tenant isolation sweep).
+- **Next:** A-37.

@@ -481,3 +481,10 @@ Never edit old entries; add a new one.
 - **Files:** `hrapp/supabase/migrations/20261204000029_web_channel.sql`, `hrapp/supabase/tests/29_web_channel_schema.test.sql`, `web/docs/OPEN_QUESTIONS.md`.
 - **Commands:** dry run 10/10; `migrate` ✓; `test` → 29/29 files, 528 assertions ✓ (incl. tenant isolation sweep).
 - **Next:** A-37.
+
+## 2026-12-04 · A-37 · attendance_check(p_channel) + server_time() + abuse guard
+
+- **Done (migration 0030, generated from the 0016 definitions so mobile logic is byte-for-byte the same apart from the guarded branches):** both `_attendance_check` and `attendance_check` gain `p_channel text default 'mobile'` (old signatures dropped). Web: `web_disabled` when the tenant switch is off; device binding skipped (no `device_id`, never files a device request); `p_is_mock` ignored; offline capture rejected (`offline_not_allowed_web`); `web_accuracy_limit_m` overrides the accuracy limit when set; event stored with `channel`. Both channels: more than 10 attempts per employee in 5 minutes (real clock) → `22023 too_many_attempts` (idempotent retries don't count). New `server_time()` RPC. Function allowlist updated.
+- **Files:** `migrations/20261204000030_attendance_check_channel.sql`, `tests/30_web_check_in.test.sql`, `tests/28_function_allowlist.test.sql`.
+- **Commands:** dry run 17/17 (first run: my test exceeded the rate limit for one employee → adjusted count); `migrate` ✓; `test` → 30/30 files, 545 assertions ✓ (all A-18 mobile attendance tests unchanged and green).
+- **Next:** A-38.

@@ -19,6 +19,7 @@ node db.mjs status               # applied vs pending
 node db.mjs migrate              # apply pending, one transaction per file
 node db.mjs test                 # run every pgTAP file in tests/ (each rolled back)
 node db.mjs sql "select 1"       # ad-hoc query
+node gen-types.mjs               # TS types for supabase-js → web/src/lib/database.types.ts (run after every migration)
 ```
 
 The runner records applied files in `supabase_migrations.schema_migrations`, the same table the Supabase CLI uses, so `supabase db push` / `supabase test db` can take over once the CLI is installed.

@@ -466,3 +466,10 @@ Never edit old entries; add a new one.
 - **Bug found and fixed:** maps (`HrMap`) read `initialCenter` once, so when sites arrived after the first frame the Overview map stayed on downtown Cairo without branch bubbles. `HrMap` now re-creates the map when centre/zoom/fit change and supports `fit:` (camera fits all coordinates); Overview fits all branch sites (Alexandria + HQ + Maadi visible).
 - **Note:** two `TypeError … toString` page errors came from the Flutter engine's `keyboard_binding.dart` reacting to puppeteer's synthetic key events (resolved via source maps) — not app code.
 - **Commands:** `tool/dash_check.sh` ✓.
+
+## 2026-12-04 · Plan · Step 6 — React web app (owner decision D18–D21)
+
+- **Owner:** web app rebuilt in React in `web/` (dashboard + employee portal with browser check-in); Flutter `Dashboard/` stays as reference; D-28 deferred. Asked for the Step 6 breakdown and to wait for approval.
+- **Done:** read `web/PROMPT.md`, `web/CLAUDE.md`, D18–D21 (present and identical in all three `DECISIONS.md`), `web/docs/OPEN_QUESTIONS.md`, `web/design/README.md` + `WebCheckIn.dc.html` copy. Added `## Step 6` to `TASKS.md`: A-36…A-39 (web channel schema, `attendance_check(p_channel)` + `server_time()` + rate limit, HR review alert + web days, docs/seed) and W-01…W-32 (foundation, employee portal first, HR pages in Dashboard phase-1 order, Super Admin, wrap/integration, Phase 2/3). D-28 marked `[!]` deferred. `tool/tasks.py` gained a Step 6 row (A-36…A-39 + W).
+- **Noticed:** `web/docs/OPEN_QUESTIONS.md` reuses Q18–Q20 for the new web questions (already used by backend questions in the same file) → proposed renumbering to Q29–Q31 (in A-39). Type generation without the Supabase CLI → planned `scripts/gen-types.mjs` (catalog → TS). The web prompt names an `employees-import` function; the real contract is the `import_employees` RPC + `invite-employees` (noted in Step 6 header). The owner's design v2.1 changes (designs, tokens, Flutter theme, decisions) are in the working tree, uncommitted — not touched.
+- **Next:** owner approval → A-36.

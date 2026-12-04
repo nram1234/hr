@@ -17,12 +17,13 @@ MARK = {"done": "x", "start": "~", "block": "!", "todo": " "}
 # summary rows: (step label, scope label, task-id prefix regex)
 ROWS = [
     ("0", "Planning, git", r"S-"),
-    ("1", "Backend (A)", r"A-"),
+    ("1", "Backend (A)", r"A-(?!3[6-9]\b)"),
     ("2", "Mobile MVP (M)", r"M-"),
     ("3", "Dashboard MVP (D)", r"D-"),
     ("4", "Integration (I)", r"I-"),
     ("5a", "Phase 2 (P2)", r"P2-"),
     ("5b", "Phase 3 (P3)", r"P3-"),
+    ("6", "React web (A-36…39 + W)", r"(?:A-3[6-9]\b|W-)"),
 ]
 
 
@@ -41,7 +42,7 @@ def summary(text: str) -> str:
     lines = ["| Step | Scope | Total | Done | In progress | Blocked | Remaining |", "|---|---|---|---|---|---|---|"]
     tot = [0, 0, 0, 0, 0]
     for step, scope, prefix in ROWS:
-        marks = re.findall(rf"^- \[(.)\] {prefix}[A-Z0-9]", text, re.M)
+        marks = re.findall(rf"^- \[(.)\] {prefix}", text, re.M)
         c = [len(marks), marks.count("x"), marks.count("~"), marks.count("!")]
         c.append(c[0] - c[1] - c[2] - c[3])
         tot = [a + b for a, b in zip(tot, c)]

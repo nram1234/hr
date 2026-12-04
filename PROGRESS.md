@@ -502,3 +502,10 @@ Never edit old entries; add a new one.
 - **Files:** `hrapp/docs/BACKEND_API.md`, `hrapp/supabase/README.md`, `hrapp/supabase/seed.sql`.
 - **Commands:** `seed --dry` ✓; `seed` ×2 ✓ (idempotent; 16 web events Nour, 6 Ahmed); `test` → 31/31 files, 551 assertions ✓.
 - **Next:** W-01.
+
+## 2026-12-04 · W-01 · Scaffold web/
+
+- **Done:** Vite 8 + React 19 + TS (`strict`, `noUncheckedIndexedAccess`, `@/` alias), Tailwind v4 via `@tailwindcss/vite` with `src/styles/tokens.css` (copy of `design/tokens.css`) mapped in `@theme inline` — default palette cleared so only token colours exist (`bg-brand`, `bg-cta text-on-cta`, `bg-ok-bg text-ok-tx` …), shadcn semantic names pointed at the same tokens, `num` utility, dark variant on `[data-theme=dark]`/`.dark`, navy focus ring, reduced motion. shadcn `components.json` + `cn()` + restyled `Button` (coral primary + navy label). ESLint 9 (typescript-eslint, react-hooks, react-refresh, jsx-a11y) with a rule that fails on physical `ml/mr/pl/pr/left/right/text-left/text-right` classes; Prettier (+ tailwind plugin); Vitest + Testing Library (jsdom); Playwright smoke; `.env.example`; `tool/web_check.sh` gate (typecheck, lint, test, no-hex check, build + gz sizes, `--e2e`). `web/README.md` run section.
+- **Noticed:** pnpm isn't installed and the corepack cache is broken → npm (allowed fallback in `web/PROMPT.md`); the gate uses pnpm automatically if a `pnpm-lock.yaml` appears. `eslint-plugin-jsx-a11y` doesn't support ESLint 10 yet → pinned ESLint 9. TS 6 deprecates `baseUrl` → `paths` only.
+- **Commands:** `tool/web_check.sh` ✓ (bundle: JS 79 KB gz, CSS 4 KB gz); negative checks: lint rule + hex grep both catch a planted bad file; `npm run e2e` 1/1 ✓.
+- **Next:** W-02.

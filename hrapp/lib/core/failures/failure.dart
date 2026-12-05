@@ -33,6 +33,11 @@ final class ServerFailure extends Failure {
   const ServerFailure(super.code, [super.detail]);
 }
 
+/// A problem on the phone itself (location permission / GPS off / no fix) — no server involved.
+final class DeviceFailure extends Failure {
+  const DeviceFailure(super.code, [super.detail]);
+}
+
 final class UnknownFailure extends Failure {
   const UnknownFailure([String? detail]) : super('unknown', detail);
 }

@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 13 | 0 | 0 | 22 |
+| 2 | Mobile MVP (M) | 35 | 14 | 0 | 0 | 21 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **100** | **0** | **2** | **82** |
+| **All** | | **184** | **101** | **0** | **2** | **81** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -115,7 +115,7 @@ Auth & onboarding
 - [x] M-13 · Platform setup: iOS Info.plist + InfoPlist.strings (ar/en), CFBundleLocalizations, no background location; Android perms, no background location, minSdk ≥ 23; app label (Q9 placeholder); placeholder icon/splash · depends: M-01 · done when: `flutter build apk --debug` and `flutter build ios --no-codesign` succeed · files: `hrapp/ios/Runner/`, `hrapp/android/app/`
 
 Attendance
-- [ ] M-14 · Location service: on-demand geolocator read (no stream), accuracy, `isMocked`; root/jailbreak signal (package needs owner OK) · depends: M-12 · done when: unit tests with fake geolocator · files: `lib/core/location/`
+- [x] M-14 · Location service: on-demand geolocator read (no stream), accuracy, `isMocked`; root/jailbreak signal (package needs owner OK) · depends: M-12 · done when: unit tests with fake geolocator · files: `lib/core/location/`
 - [ ] M-15 · Attendance repository: `attendance-check` call, error → Arabic message mapping, today's day + sites + shift fetch · depends: M-08, M-14, A-19 · done when: unit tests for every error code mapping · files: `lib/features/attendance/{data,domain}/`
 - [ ] M-16 · Home — inside-zone state (big button, time, shift line, minutes to start) · depends: M-15, M-07 · done when: matches `Home.dc.html` state 1 · files: `lib/features/attendance/presentation/home/`
 - [ ] M-17 · Home — outside-zone state (disabled, distance, alert, exception request sheet with reason) · depends: M-16 · done when: exception request sends `exception_reason` · files: same

@@ -1,0 +1,57 @@
+{
+  "@@locale": "ar",
+  "appName": "HR SaaS",
+  "commonSave": "حفظ",
+  "commonCancel": "إلغاء",
+  "commonConfirm": "تأكيد",
+  "commonRetry": "حاول تاني",
+  "commonClose": "إغلاق",
+  "commonBack": "رجوع",
+  "commonNext": "التالي",
+  "commonSend": "إرسال",
+  "commonLoading": "جاري التحميل…",
+  "commonEmpty": "مفيش بيانات لسه",
+  "commonErrorTitle": "حصلت مشكلة",
+  "commonErrorBody": "مقدرناش نجيب البيانات. اتأكد من الاتصال وحاول تاني.",
+  "commonOffline": "مفيش إنترنت · بنحفظ على الموبايل",
+  "commonRequired": "مطلوب",
+  "commonOptional": "اختياري",
+  "commonReason": "السبب",
+  "commonNote": "ملاحظة",
+  "commonMinutesShort": "{n} د",
+  "commonHoursShort": "{n} س",
+  "commonDays": "{n, plural, =1{يوم} =2{يومين} few{{n} أيام} other{{n} يوم}}",
+  "tabHome": "الرئيسية",
+  "tabAttendance": "الحضور",
+  "tabLeaves": "الإجازات",
+  "tabProjects": "المشاريع",
+  "tabProfile": "حسابي",
+  "tabApprovals": "الموافقات",
+  "tabTeam": "فريقي",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "themeSystem": "حسب الجهاز",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "@commonMinutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "@commonHoursShort": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "@commonDays": {
+    "placeholders": {
+      "n": {
+        "type": "num"
+      }
+    }
+  }
+}

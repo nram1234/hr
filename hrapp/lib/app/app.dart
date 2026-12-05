@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/env/env.dart';
+import '../core/l10n/l10n.dart';
 import '../core/theme/theme.dart';
+import 'preferences.dart';
+
+const localizationsDelegates = <LocalizationsDelegate<Object>>[
+  AppLocalizations.delegate,
+  GlobalMaterialLocalizations.delegate,
+  GlobalWidgetsLocalizations.delegate,
+  GlobalCupertinoLocalizations.delegate,
+];
 
 /// Root widget.
 class HrApp extends ConsumerWidget {
@@ -12,6 +22,10 @@ class HrApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: localizationsDelegates,
+      onGenerateTitle: (context) => context.l10n.appName,
       theme: HrTheme.light(),
       darkTheme: HrTheme.dark(),
       home: const Scaffold(body: SizedBox.shrink()),

@@ -632,3 +632,9 @@ Never edit old entries; add a new one.
 - **Done:** `hrapp/env/{dev,prod}.example.json` (real `env/*.json` git-ignored; local `env/dev.json` written from `web/.env.local`); `core/env/Env` (`--dart-define-from-file`, `validate()` reports missing/invalid URL and **refuses `sb_secret_` and service-role JWT keys**); `core/log/Log` (debug-only, never logs personal data/locations); `main.dart` — error zone + `FlutterError.onError`, invalid env → `MissingEnvApp` with the problems and the run command, else `Supabase.initialize(publishableKey)` + SharedPreferences override + `ProviderScope` → `HrApp`. `analysis_options.yaml`: formatter page width 120.
 - **Commands:** `flutter analyze` ✓; `flutter test` ✓ (env 4: valid config, missing values, secret/service-role refused, missing-env screen); `flutter run` on iPhone 17 Pro simulator with `env/dev.json` → `[hr] Started (dev).` ✓.
 - **Next:** M-03.
+
+## 2026-12-05 · M-03 · l10n
+
+- **Done:** `hrapp/l10n.yaml` (template `app_ar.arb`, output `lib/l10n/gen`, non-nullable getter) + `pubspec` `generate: true`; starter ARB keys ar/en (common actions/states incl. the States board offline line, minutes/hours, `commonDays` ICU plural, tab labels from `TabBar.dc.html` + manager tabs, language + theme names). `core/l10n`: `context.l10n / lang / isArabic`; `Fmt` — **Western digits in the UI per D6** (the PROMPT's Arabic-Indic line predates D6), `westernDigits()` normalises Arabic-Indic / Persian digits typed by users (company code, phone), `arabicIndicDigits()` kept for any board that asks for it, number/time/date helpers. `localeProvider` (Arabic default, persisted in SharedPreferences, `toggle()`); `HrApp` wires locale + delegates; `main` initialises ar/en date symbols.
+- **Commands:** `flutter gen-l10n` ✓; `flutter analyze` ✓; `flutter test` ✓ 7 (l10n 3: Arabic default RTL → toggle → English LTR + persisted, saved language restored, digit/format helpers).
+- **Next:** M-04.

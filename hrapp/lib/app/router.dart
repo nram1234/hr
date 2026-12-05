@@ -10,6 +10,7 @@ import '../features/auth/presentation/login_page.dart';
 import '../features/auth/presentation/session_provider.dart';
 import '../features/common/simple_pages.dart';
 import '../features/onboarding/consent_provider.dart';
+import '../features/onboarding/location_consent_page.dart';
 import 'routes.dart';
 import 'shell/app_shell.dart';
 
@@ -40,7 +41,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) => redirectFor(ref.read(sessionProvider), ref.read(consentProvider), state.uri.path),
     routes: [
       GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
-      GoRoute(path: Routes.consent, builder: (c, _) => soon(c.l10n.consentTitle)), // M-12
+      GoRoute(path: Routes.consent, builder: (_, _) => const LocationConsentPage()),
       GoRoute(
         path: Routes.noAccess,
         builder: (_, _) => NoAccessPage(onSignOut: () => Supabase.instance.client.auth.signOut()),

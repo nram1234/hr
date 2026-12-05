@@ -226,4 +226,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deviceApprovalBody =>
       'We filed a request to link this phone. Until HR approves it you can\'t check in from it.';
+
+  @override
+  String get consentMapBadge => 'A 100 m circle around the office';
+
+  @override
+  String get consentHeading => 'We use your location only when you check in';
+
+  @override
+  String get consentLead =>
+      'To confirm you\'re at work when you check in and out. No continuous tracking during the day.';
+
+  @override
+  String get consentWhenTitle => 'When?';
+
+  @override
+  String get consentWhenBody => 'Only when you tap Check in or Check out. A closed app never reads your location.';
+
+  @override
+  String get consentWhatTitle => 'What do we record?';
+
+  @override
+  String get consentWhatBody => 'Coordinates, GPS accuracy and the distance from the site.';
+
+  @override
+  String get consentWhoTitle => 'Who sees it?';
+
+  @override
+  String get consentWhoBody =>
+      'Only your direct manager and HR. Coordinates are deleted after 90 days, and you can see your data under Profile.';
+
+  @override
+  String get consentAccept => 'OK, allow location';
+
+  @override
+  String get consentLater => 'Not now';
+
+  @override
+  String get consentPolicy => 'Read the full privacy policy';
+
+  @override
+  String get consentPolicyTitle => 'Privacy and location data';
+
+  @override
+  String get consentPolicyBody =>
+      '• We read your location once when you tap Check in or Check out — no background or all-day tracking.\n• We record the coordinates, GPS accuracy, distance from the work site and the result.\n• Only your direct manager and your company\'s HR see them. Executives see numbers without coordinates.\n• Coordinates are deleted automatically after 90 days; only the distance and result remain.\n• You can see your last 90 days under Profile → My location data.\n• You can revoke location permission in your phone settings at any time, but then GPS check-in won\'t work.';
+
+  @override
+  String get consentDeniedForever => 'Location permission is off for this app. Turn it on in Settings to check in.';
+
+  @override
+  String get consentOpenSettings => 'Open Settings';
 }

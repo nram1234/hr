@@ -231,4 +231,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deviceApprovalBody => 'سجّلنا طلب ربط الموبايل ده. لحد ما الـ HR يوافق مش هتقدر تسجّل حضور منه.';
+
+  @override
+  String get consentMapBadge => 'دائرة 100 متر حوالين المقر';
+
+  @override
+  String get consentHeading => 'بنستخدم موقعك لحظة التسجيل بس';
+
+  @override
+  String get consentLead => 'عشان نتأكد إنك في مكان الشغل وقت الحضور والانصراف. مفيش أي تتبع مستمر طول اليوم.';
+
+  @override
+  String get consentWhenTitle => 'إمتى؟';
+
+  @override
+  String get consentWhenBody => 'لما تضغط «حضور» أو «انصراف» بس، والتطبيق مقفول مش بيقرأ موقعك.';
+
+  @override
+  String get consentWhatTitle => 'بنسجّل إيه؟';
+
+  @override
+  String get consentWhatBody => 'الإحداثيات ودقة الـ GPS والمسافة من الموقع.';
+
+  @override
+  String get consentWhoTitle => 'مين يشوفه؟';
+
+  @override
+  String get consentWhoBody => 'مديرك المباشر والـ HR بس. الإحداثيات بتتمسح بعد 90 يوم، وتقدر تشوف بياناتك من «حسابي».';
+
+  @override
+  String get consentAccept => 'موافق، اسمح بالموقع';
+
+  @override
+  String get consentLater => 'مش دلوقتي';
+
+  @override
+  String get consentPolicy => 'اقرأ سياسة الخصوصية الكاملة';
+
+  @override
+  String get consentPolicyTitle => 'الخصوصية وبيانات الموقع';
+
+  @override
+  String get consentPolicyBody =>
+      '• بنقرأ الموقع مرة واحدة لما تضغط «حضور» أو «انصراف» — مفيش تتبع في الخلفية ولا طول اليوم.\n• بنسجّل الإحداثيات ودقة الـ GPS والمسافة من موقع الشغل، ونتيجة التسجيل.\n• يشوفها مديرك المباشر والـ HR في شركتك بس. الإدارة التنفيذية بتشوف الأرقام من غير إحداثيات.\n• الإحداثيات بتتمسح تلقائيًا بعد 90 يوم، ويفضل المسافة والنتيجة بس.\n• تقدر تشوف آخر 90 يوم من بياناتك من «حسابي» ← «بيانات موقعي».\n• تقدر تسحب إذن الموقع من إعدادات الموبايل في أي وقت، بس ساعتها مش هتقدر تسجّل حضور بالـ GPS.';
+
+  @override
+  String get consentDeniedForever => 'إذن الموقع مقفول للتطبيق. افتحه من الإعدادات علشان تقدر تسجّل حضور.';
+
+  @override
+  String get consentOpenSettings => 'افتح الإعدادات';
 }

@@ -511,6 +511,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سجّلنا طلب ربط الموبايل ده. لحد ما الـ HR يوافق مش هتقدر تسجّل حضور منه.'**
   String get deviceApprovalBody;
+
+  /// No description provided for @consentMapBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'دائرة 100 متر حوالين المقر'**
+  String get consentMapBadge;
+
+  /// No description provided for @consentHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنستخدم موقعك لحظة التسجيل بس'**
+  String get consentHeading;
+
+  /// No description provided for @consentLead.
+  ///
+  /// In ar, this message translates to:
+  /// **'عشان نتأكد إنك في مكان الشغل وقت الحضور والانصراف. مفيش أي تتبع مستمر طول اليوم.'**
+  String get consentLead;
+
+  /// No description provided for @consentWhenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمتى؟'**
+  String get consentWhenTitle;
+
+  /// No description provided for @consentWhenBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لما تضغط «حضور» أو «انصراف» بس، والتطبيق مقفول مش بيقرأ موقعك.'**
+  String get consentWhenBody;
+
+  /// No description provided for @consentWhatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنسجّل إيه؟'**
+  String get consentWhatTitle;
+
+  /// No description provided for @consentWhatBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحداثيات ودقة الـ GPS والمسافة من الموقع.'**
+  String get consentWhatBody;
+
+  /// No description provided for @consentWhoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مين يشوفه؟'**
+  String get consentWhoTitle;
+
+  /// No description provided for @consentWhoBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مديرك المباشر والـ HR بس. الإحداثيات بتتمسح بعد 90 يوم، وتقدر تشوف بياناتك من «حسابي».'**
+  String get consentWhoBody;
+
+  /// No description provided for @consentAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافق، اسمح بالموقع'**
+  String get consentAccept;
+
+  /// No description provided for @consentLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش دلوقتي'**
+  String get consentLater;
+
+  /// No description provided for @consentPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ سياسة الخصوصية الكاملة'**
+  String get consentPolicy;
+
+  /// No description provided for @consentPolicyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية وبيانات الموقع'**
+  String get consentPolicyTitle;
+
+  /// No description provided for @consentPolicyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'• بنقرأ الموقع مرة واحدة لما تضغط «حضور» أو «انصراف» — مفيش تتبع في الخلفية ولا طول اليوم.\n• بنسجّل الإحداثيات ودقة الـ GPS والمسافة من موقع الشغل، ونتيجة التسجيل.\n• يشوفها مديرك المباشر والـ HR في شركتك بس. الإدارة التنفيذية بتشوف الأرقام من غير إحداثيات.\n• الإحداثيات بتتمسح تلقائيًا بعد 90 يوم، ويفضل المسافة والنتيجة بس.\n• تقدر تشوف آخر 90 يوم من بياناتك من «حسابي» ← «بيانات موقعي».\n• تقدر تسحب إذن الموقع من إعدادات الموبايل في أي وقت، بس ساعتها مش هتقدر تسجّل حضور بالـ GPS.'**
+  String get consentPolicyBody;
+
+  /// No description provided for @consentDeniedForever.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذن الموقع مقفول للتطبيق. افتحه من الإعدادات علشان تقدر تسجّل حضور.'**
+  String get consentDeniedForever;
+
+  /// No description provided for @consentOpenSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الإعدادات'**
+  String get consentOpenSettings;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

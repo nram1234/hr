@@ -48,10 +48,16 @@ void main() {
   });
 
   Future<ProviderContainer> pumpApp(WidgetTester tester, {AppSession? session, String consent = 'v1:accepted'}) async {
-    SharedPreferences.setMockInitialValues({ConsentController.key: consent});
+    SharedPreferences.setMockInitialValues({
+      for (final s in [employeeSession, managerSession]) ConsentController.keyFor(s.userId): consent,
+    });
     final prefs = await SharedPreferences.getInstance();
     final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs), sessionOverride(session)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        sessionOverride(session),
+        consentRepoOverride(FakeConsentRepository()),
+      ],
     );
     addTearDown(container.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const HrApp()));
@@ -101,17 +107,24 @@ void main() {
   testWidgets('first sign-in without consent → consent screen', (tester) async {
     final c = await pumpApp(tester, session: employeeSession, consent: '');
     expect(location(c), Routes.consent);
-    await c.read(consentProvider.notifier).set(ConsentState.deferred);
+    await c.read(consentProvider.notifier).defer();
     await tester.pumpAndSettle();
     expect(location(c), Routes.home);
   });
 
   testWidgets('English: tabs flip to LTR order', (tester) async {
-    SharedPreferences.setMockInitialValues({ConsentController.key: 'v1:accepted', LocaleController.key: 'en'});
+    SharedPreferences.setMockInitialValues({
+      ConsentController.keyFor(employeeSession.userId): 'v1:accepted',
+      LocaleController.key: 'en',
+    });
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [sharedPreferencesProvider.overrideWithValue(prefs), sessionOverride(employeeSession)],
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          sessionOverride(employeeSession),
+          consentRepoOverride(FakeConsentRepository()),
+        ],
         child: const HrApp(),
       ),
     );

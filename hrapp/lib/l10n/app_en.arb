@@ -69,5 +69,21 @@
   "loginForgotSent": "If this email is registered, a link will arrive in a few minutes.",
   "commonInvalidEmail": "Enter a valid email",
   "deviceApprovalTitle": "Your phone needs HR approval",
-  "deviceApprovalBody": "We filed a request to link this phone. Until HR approves it you can't check in from it."
+  "deviceApprovalBody": "We filed a request to link this phone. Until HR approves it you can't check in from it.",
+  "consentMapBadge": "A 100 m circle around the office",
+  "consentHeading": "We use your location only when you check in",
+  "consentLead": "To confirm you're at work when you check in and out. No continuous tracking during the day.",
+  "consentWhenTitle": "When?",
+  "consentWhenBody": "Only when you tap Check in or Check out. A closed app never reads your location.",
+  "consentWhatTitle": "What do we record?",
+  "consentWhatBody": "Coordinates, GPS accuracy and the distance from the site.",
+  "consentWhoTitle": "Who sees it?",
+  "consentWhoBody": "Only your direct manager and HR. Coordinates are deleted after 90 days, and you can see your data under Profile.",
+  "consentAccept": "OK, allow location",
+  "consentLater": "Not now",
+  "consentPolicy": "Read the full privacy policy",
+  "consentPolicyTitle": "Privacy and location data",
+  "consentPolicyBody": "• We read your location once when you tap Check in or Check out — no background or all-day tracking.\n• We record the coordinates, GPS accuracy, distance from the work site and the result.\n• Only your direct manager and your company's HR see them. Executives see numbers without coordinates.\n• Coordinates are deleted automatically after 90 days; only the distance and result remain.\n• You can see your last 90 days under Profile → My location data.\n• You can revoke location permission in your phone settings at any time, but then GPS check-in won't work.",
+  "consentDeniedForever": "Location permission is off for this app. Turn it on in Settings to check in.",
+  "consentOpenSettings": "Open Settings"
 }

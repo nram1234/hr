@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:hrapp/core/models/models.dart';
 import 'package:hrapp/features/auth/domain/session.dart';
 import 'package:hrapp/features/auth/presentation/session_provider.dart';
+import 'package:hrapp/features/onboarding/data/consent_repository.dart';
 
 const employeeSession = AppSession(
   userId: 'u-emp',
@@ -25,3 +26,20 @@ class FakeSession extends SessionController {
 }
 
 Override sessionOverride(AppSession? s) => sessionProvider.overrideWith(() => FakeSession(s));
+
+class FakeConsentRepository implements ConsentRepository {
+  bool serverAccepted = false;
+  Object? acceptError;
+  final accepted = <({String version, String platform})>[];
+
+  @override
+  Future<bool> hasAccepted(String version) async => serverAccepted;
+
+  @override
+  Future<void> accept({required String version, required String platform, String? appVersion}) async {
+    if (acceptError != null) throw acceptError!;
+    accepted.add((version: version, platform: platform));
+  }
+}
+
+Override consentRepoOverride(ConsentRepository repo) => consentRepositoryProvider.overrideWithValue(repo);

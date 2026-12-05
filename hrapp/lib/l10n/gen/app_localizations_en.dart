@@ -113,4 +113,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeDark => 'Dark';
+
+  @override
+  String get toastRetry => 'Retry';
+
+  @override
+  String get commonErrorRetryHint => 'Check your connection and try again.';
 }

@@ -289,6 +289,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'داكن'**
   String get themeDark;
+
+  /// No description provided for @toastRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get toastRetry;
+
+  /// No description provided for @commonErrorRetryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتأكد من النت وجرّب تاني.'**
+  String get commonErrorRetryHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

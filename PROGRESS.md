@@ -658,3 +658,9 @@ Never edit old entries; add a new one.
 - **Fonts:** Readex Pro + IBM Plex Sans Arabic 400/500/600/700 static TTFs (OFL, full Arabic coverage — checked with fontTools; the Google CSS endpoint only served Latin subsets) bundled in `assets/google_fonts/` + OFL texts registered in `LicenseRegistry`; `GoogleFonts.config.allowRuntimeFetching = false` (works offline, no fallback-font flash). Test helper `pumpHr()` loads them, so goldens show real glyphs.
 - **Commands:** `flutter analyze` ✓; `flutter test` ✓ (golden status chips ar/en × light/dark — checked visually; chip semantics; button colours/height/tap/loading/disabled; segmented selection + semantics; top bar RTL/LTR + back; list row/cards tokens); `tool/check_theme_sync.sh` ✓.
 - **Next:** M-07.
+
+## 2026-12-05 · M-07 · Core widgets 2 (States board)
+
+- **Done:** `core/widgets/hr_states.dart` per `States.dc.html`: `HrSkeleton` (sunken block) + `HrSkeletonPage` (title + pill, 4 tiles, 270 block, 3 rows at 100/70/45 % — one "جاري التحميل…" live-region node); `HrEmpty` (120 tint circle + 52 icon, 17/500 title, 14 secondary body, coral CTA); `HrError` (absent-tint icon, default `commonErrorTitle/Body`, secondary "حاول تاني"); `HrOfflineBanner` ("مفيش إنترنت · بنحفظ على الموبايل", holiday tones, wifi-off) + `HrOfflineAware` (banner above content while `isOnlineProvider` is false); `showHrErrorToast` (floating dark pill = text-primary bg, info icon, coral "إعادة المحاولة" — coral on dark, never on white). New ARB keys `toastRetry`, `commonErrorRetryHint`. The offline-queue card ("حضورك اتسجّل على الموبايل") is left for M-21 where the queue exists.
+- **Commands:** `flutter analyze` ✓; `flutter test` ✓ 29 (states 6: skeleton semantics, empty copy + CTA, error ar/en + retry, offline banner ar/en, offline-aware toggles with a fake connectivity stream, toast copy + retry dismisses).
+- **Next:** M-08 (shared models — depends on A-32 ✓, M-01 ✓).

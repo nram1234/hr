@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 6 | 0 | 0 | 29 |
+| 2 | Mobile MVP (M) | 35 | 7 | 0 | 0 | 28 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **93** | **0** | **2** | **89** |
+| **All** | | **184** | **94** | **0** | **2** | **88** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -104,7 +104,7 @@ Foundation
 - [x] M-04 · Theme wiring (theme mode provider system/light/dark) + `tool/check_theme_sync.sh` in hrapp · depends: M-03 · done when: app uses `HrTheme.light()/dark()`; script exits 0 on identical theme, 1 on diff · files: `lib/app/`, `hrapp/tool/check_theme_sync.sh`
 - [x] M-05 · Core: Failure/Result, connectivity provider, device hash (device_info + secure storage), secure session storage · depends: M-02 · done when: unit tests for Result + device hash stability · files: `lib/core/{failures,connectivity,device}/`
 - [x] M-06 · Core widgets 1: HrStatusChip (dot + word, golden), HrCard, HrListRow, HrTopBar, HrPrimaryButton, HrSegmented · depends: M-04 · done when: golden for status chip (ar/en, light/dark) passes · files: `lib/core/widgets/`, `test/core/widgets/`
-- [ ] M-07 · Core widgets 2 (States board): HrSkeleton, HrEmpty, HrError (retry), offline banner, error toast · depends: M-06 · done when: widget tests match `States.dc.html` copy · files: `lib/core/widgets/`
+- [x] M-07 · Core widgets 2 (States board): HrSkeleton, HrEmpty, HrError (retry), offline banner, error toast · depends: M-06 · done when: widget tests match `States.dc.html` copy · files: `lib/core/widgets/`
 - [ ] M-08 · Shared Freezed models + DTOs from BACKEND_API (Tenant, Employee, Roles/Claims, Shift, Site, Device, AttendanceEvent, AttendanceDay, CheckReceipt, Regularization, LeaveType/Balance/Request/Preview, Holiday, AppNotification, TeamTodayRow) + `docs/SHARED_MODELS.md` · depends: A-32, M-01 · done when: JSON round-trip tests vs BACKEND_API samples pass · files: `lib/features/*/domain`, `lib/features/*/data/dto`, `hrapp/docs/SHARED_MODELS.md`
 - [ ] M-09 · Router (go_router) + guards (auth, consent, role) + shell with employee/manager TabBar (`TabBar.dc.html`), routes from design README · depends: M-04, M-06 · done when: widget test: unauth → /login, manager sees manager tabs · files: `lib/app/router.dart`, `lib/app/shell/`
 

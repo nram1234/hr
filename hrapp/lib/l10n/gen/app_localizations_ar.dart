@@ -120,4 +120,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeDark => 'داكن';
+
+  @override
+  String get toastRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonErrorRetryHint => 'اتأكد من النت وجرّب تاني.';
 }

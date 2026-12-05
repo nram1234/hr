@@ -53,5 +53,7 @@
         "type": "num"
       }
     }
-  }
+  },
+  "toastRetry": "إعادة المحاولة",
+  "commonErrorRetryHint": "اتأكد من النت وجرّب تاني."
 }

@@ -10,6 +10,7 @@ You are the lead engineer for a multi-tenant HR SaaS. This root folder holds two
 |---|---|---|
 | `hrapp/` | Flutter mobile app (employee + manager), package `hrapp`, app id `com.nrk.hrapp`. **Also hosts the Supabase backend in `hrapp/supabase/`.** | `hrapp/PROMPT.md` (Part A = backend, Part B = mobile) |
 | `Dashboard/` | Flutter Web dashboard (HR, company admin, executives, Super Admin), package `dashboard`, web platform only | `Dashboard/PROMPT.md` |
+| `web/` | **React** web app (Vite + TS) — replaces the Flutter dashboard (D18) and adds the employee portal with **web check-in** (D20). Built in Step 6. | `web/PROMPT.md` |
 
 Both are fresh `flutter create` projects. Each already has: `design/screens/*.dc.html` (the screens to build), `design/tokens.json`, `docs/ANALYSIS.ar.md` (approved analysis), `docs/DECISIONS.md` (locked decisions), `docs/OPEN_QUESTIONS.md` (use the defaults), `CLAUDE.md` (rules), and the ready theme in `lib/core/theme/` (+ `google_fonts` in `pubspec.yaml`).
 
@@ -71,6 +72,8 @@ If `TASKS.md` already exists, **do not re-plan**. Read, in order: `TASKS.md`, th
 3. **Dashboard MVP** — `Dashboard/PROMPT.md` phase 1: shell + sidebar, Overview, Employees (+ profile, import, invite), LiveAttendance (Realtime), HRLeaves, Settings (sites/geofences, shifts, leave policies, roles), basic reports, Super Admin tenants. Mirror models/ARB from step 2.
 4. **Integration pass** — make every flow in "Live links between apps" pass against the local Supabase with the seed data. Add integration tests where practical (`integration_test` on mobile, widget/integration tests on Dashboard) and a written manual test script `docs/E2E_CHECKLIST.md` in both projects.
 5. **Phase 2** in both apps (projects & timesheets, daily report, field visits, monthly evaluation), then **Phase 3** (annual + 360°, billing behind a provider interface, payroll export) — each with its own integration pass.
+
+6. **React web app** — `web/PROMPT.md`: backend changes for web check-in (A-36…), then the React app (W-…): employee portal first, then the HR dashboard and Super Admin. It talks to the same backend and replaces the Flutter `Dashboard/` once it reaches parity.
 
 ## Definition of done (every task and step)
 

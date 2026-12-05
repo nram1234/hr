@@ -16,3 +16,10 @@
 # Flutter / Dart (per-app .gitignore files cover the rest)
 .dart_tool/
 build/
+# Node / React (web/)
+node_modules/
+web/dist/
+web/coverage/
+web/playwright-report/
+web/test-results/
+*.tsbuildinfo

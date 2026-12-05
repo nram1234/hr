@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 36 | 21 | 0 | 0 | 15 |
-| **All** | | **184** | **81** | **0** | **2** | **101** |
+| 6 | React web (A-36…39 + W) | 36 | 23 | 0 | 0 | 13 |
+| **All** | | **184** | **83** | **0** | **2** | **99** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -279,8 +279,8 @@ HR dashboard (order of `Dashboard/PROMPT.md` phase 1)
 - [x] W-15 · Import from Excel (exceljs): template download → upload → `import_employees` dry run (row errors) → commit → invites · depends: W-14 · done when: parser tests (Arabic/English headers, dates, numbers); live dry run · files: `web/src/features/employees/import/`
 - [x] W-16 · EmployeeProfile: header with live status, tabs overview / attendance (log: place · distance · method · **channel badge** · status, privacy note) / leaves · depends: W-13, A-36 · done when: matches `EmployeeProfile.dc.html`; tests · files: `web/src/features/employees/profile/`
 - [x] W-17 · EmployeeProfile: projects / evaluations / audit tabs + edit + reset device / approve pending device (confirm, audited) · depends: W-16 · done when: tests · files: same
-- [ ] W-18 · LiveAttendance: map (coral circles, points by result), navy live feed with coral times and "ويب" badge, Realtime (tenant + today, unsubscribe on leave), site picker · depends: W-05, A-36 · done when: matches `LiveAttendance.dc.html`; Realtime refresh test; live check that a web check-in appears with the badge · files: `web/src/features/attendance/`
-- [ ] W-19 · LiveAttendance tabs: monthly log, regularizations, exceptions with approve/reject + note · depends: W-18 · done when: tests · files: same
+- [x] W-18 · LiveAttendance: map (coral circles, points by result), navy live feed with coral times and "ويب" badge, Realtime (tenant + today, unsubscribe on leave), site picker · depends: W-05, A-36 · done when: matches `LiveAttendance.dc.html`; Realtime refresh test; live check that a web check-in appears with the badge · files: `web/src/features/attendance/`
+- [x] W-19 · LiveAttendance tabs: monthly log, regularizations, exceptions with approve/reject + note · depends: W-18 · done when: tests · files: same
 - [ ] W-20 · HRLeaves requests: table, conflicts, bulk approve/reject (HR stage only) · depends: W-05 · done when: matches `HRLeaves.dc.html`; bulk tests · files: `web/src/features/leaves/`
 - [ ] W-21 · HRLeaves: month heatmap, holidays CRUD, balances tab (audited adjustments), policies link · depends: W-20 · done when: tests · files: same
 - [ ] W-22 · Settings shell + sites & geofences editor (list + map, drag centre, radius 50–300, coordinates, methods, out-of-zone policy, accuracy limit) · depends: W-05 · done when: matches `Settings.dc.html`; live update probe (reverted) · files: `web/src/features/settings/`

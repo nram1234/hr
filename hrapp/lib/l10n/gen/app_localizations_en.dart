@@ -119,4 +119,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonErrorRetryHint => 'Check your connection and try again.';
+
+  @override
+  String get commonComingSoon => 'This screen is coming soon';
+
+  @override
+  String get noAccessTitle => 'No access to the app';
+
+  @override
+  String get noAccessBody => 'Your account isn\'t active in a company right now. Contact your HR.';
+
+  @override
+  String get authSignOut => 'Sign out';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get tabNav => 'Main navigation';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get approvalsTitle => 'Approvals';
+
+  @override
+  String get teamTodayTitle => 'My team today';
+
+  @override
+  String get consentTitle => 'Location at check-in only';
 }

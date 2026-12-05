@@ -34,5 +34,15 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "toastRetry": "Retry",
-  "commonErrorRetryHint": "Check your connection and try again."
+  "commonErrorRetryHint": "Check your connection and try again.",
+  "commonComingSoon": "This screen is coming soon",
+  "noAccessTitle": "No access to the app",
+  "noAccessBody": "Your account isn't active in a company right now. Contact your HR.",
+  "authSignOut": "Sign out",
+  "loginTitle": "Sign in",
+  "tabNav": "Main navigation",
+  "notificationsTitle": "Notifications",
+  "approvalsTitle": "Approvals",
+  "teamTodayTitle": "My team today",
+  "consentTitle": "Location at check-in only"
 }

@@ -6,6 +6,7 @@ import '../core/env/env.dart';
 import '../core/l10n/l10n.dart';
 import '../core/theme/theme.dart';
 import 'preferences.dart';
+import 'router.dart';
 
 const localizationsDelegates = <LocalizationsDelegate<Object>>[
   AppLocalizations.delegate,
@@ -20,7 +21,8 @@ class HrApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,
@@ -29,7 +31,6 @@ class HrApp extends ConsumerWidget {
       theme: HrTheme.light(),
       darkTheme: HrTheme.dark(),
       themeMode: ref.watch(themeModeProvider),
-      home: const Scaffold(body: SizedBox.shrink()),
     );
   }
 }

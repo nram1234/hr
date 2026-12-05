@@ -54,6 +54,8 @@ void main() {
     expect(back.dx, greaterThan(action.dx)); // RTL
     await tester.tap(find.bySemanticsLabel('رجوع'));
     expect(backs, 1);
+    tester.semantics.tap(find.semantics.byLabel('رجوع')); // screen-reader activation
+    expect(backs, 2);
 
     await pumpHr(
       tester,

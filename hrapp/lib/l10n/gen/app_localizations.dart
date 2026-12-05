@@ -301,6 +301,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتأكد من النت وجرّب تاني.'**
   String get commonErrorRetryHint;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشاشة دي جاية قريب'**
+  String get commonComingSoon;
+
+  /// No description provided for @noAccessTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالكش وصول للتطبيق'**
+  String get noAccessTitle;
+
+  /// No description provided for @noAccessBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابك مش مفعّل في شركة دلوقتي. كلّم الـ HR في شركتك.'**
+  String get noAccessBody;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get authSignOut;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get loginTitle;
+
+  /// No description provided for @tabNav.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنقل الرئيسي'**
+  String get tabNav;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @approvalsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقات'**
+  String get approvalsTitle;
+
+  /// No description provided for @teamTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فريقي النهارده'**
+  String get teamTodayTitle;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع وقت الحضور بس'**
+  String get consentTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

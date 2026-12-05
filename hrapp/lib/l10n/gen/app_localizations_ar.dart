@@ -126,4 +126,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonErrorRetryHint => 'اتأكد من النت وجرّب تاني.';
+
+  @override
+  String get commonComingSoon => 'الشاشة دي جاية قريب';
+
+  @override
+  String get noAccessTitle => 'مالكش وصول للتطبيق';
+
+  @override
+  String get noAccessBody => 'حسابك مش مفعّل في شركة دلوقتي. كلّم الـ HR في شركتك.';
+
+  @override
+  String get authSignOut => 'تسجيل الخروج';
+
+  @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get tabNav => 'التنقل الرئيسي';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get approvalsTitle => 'الموافقات';
+
+  @override
+  String get teamTodayTitle => 'فريقي النهارده';
+
+  @override
+  String get consentTitle => 'الموقع وقت الحضور بس';
 }

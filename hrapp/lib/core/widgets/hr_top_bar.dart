@@ -17,16 +17,18 @@ class HrTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.hr;
+    final pop = onBack ?? () => Navigator.maybePop(context);
     final back = Semantics(
       button: true,
       label: context.l10n.commonBack,
+      onTap: pop,
       excludeSemantics: true,
       child: Material(
         color: c.bgSurface,
         shape: CircleBorder(side: BorderSide(color: c.border)),
         child: InkWell(
           customBorder: const CircleBorder(),
-          onTap: onBack ?? () => Navigator.maybePop(context),
+          onTap: pop,
           child: SizedBox.square(
             dimension: HrSize.touchTargetMin,
             child: Icon(Icons.arrow_back, size: 22, color: c.textPrimary),

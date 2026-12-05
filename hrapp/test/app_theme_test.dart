@@ -6,10 +6,14 @@ import 'package:hrapp/app/preferences.dart';
 import 'package:hrapp/core/theme/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fakes.dart';
+
 Future<ProviderContainer> _pump(WidgetTester tester, Map<String, Object> saved) async {
   SharedPreferences.setMockInitialValues(saved);
   final prefs = await SharedPreferences.getInstance();
-  final container = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)]);
+  final container = ProviderContainer(
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs), sessionOverride(null)],
+  );
   addTearDown(container.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const HrApp()));
   return container;

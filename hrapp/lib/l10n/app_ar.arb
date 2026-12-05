@@ -55,5 +55,15 @@
     }
   },
   "toastRetry": "إعادة المحاولة",
-  "commonErrorRetryHint": "اتأكد من النت وجرّب تاني."
+  "commonErrorRetryHint": "اتأكد من النت وجرّب تاني.",
+  "commonComingSoon": "الشاشة دي جاية قريب",
+  "noAccessTitle": "مالكش وصول للتطبيق",
+  "noAccessBody": "حسابك مش مفعّل في شركة دلوقتي. كلّم الـ HR في شركتك.",
+  "authSignOut": "تسجيل الخروج",
+  "loginTitle": "تسجيل الدخول",
+  "tabNav": "التنقل الرئيسي",
+  "notificationsTitle": "الإشعارات",
+  "approvalsTitle": "الموافقات",
+  "teamTodayTitle": "فريقي النهارده",
+  "consentTitle": "الموقع وقت الحضور بس"
 }

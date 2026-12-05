@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/theme/theme.dart';
+import '../../features/auth/presentation/device_approval.dart';
 import '../../features/auth/presentation/session_provider.dart';
 import '../routes.dart';
 import 'hr_tab_bar.dart';
@@ -33,8 +35,24 @@ class AppShell extends ConsumerWidget {
     final manager = ref.watch(sessionProvider.select((s) => s?.isManager ?? false));
     final tabs = tabsFor(context, manager: manager);
     final index = tabs.indexWhere((t) => t.path == location);
+    final devicePending = ref.watch(deviceApprovalPendingProvider);
     return Scaffold(
-      body: child,
+      body: devicePending
+          ? Column(
+              children: [
+                const SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.fromSTEB(HrSpace.screen, HrSpace.s8, HrSpace.screen, 0),
+                    child: DeviceApprovalBanner(),
+                  ),
+                ),
+                Expanded(
+                  child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
+                ),
+              ],
+            )
+          : child,
       bottomNavigationBar: HrTabBar(
         tabs: tabs,
         currentIndex: index < 0 ? 0 : index,

@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Type scale (design/tokens.json). Font: Readex Pro (Arabic + Latin).
+/// Type scale (design/tokens.json). Titles & numbers: Readex Pro · Body: IBM Plex Sans Arabic.
 abstract final class HrType {
   static TextStyle _s(double size, double lh, FontWeight w) =>
+      GoogleFonts.ibmPlexSansArabic(fontSize: size, height: lh / size, fontWeight: w);
+  static TextStyle _d(double size, double lh, FontWeight w) =>
       GoogleFonts.readexPro(fontSize: size, height: lh / size, fontWeight: w);
 
-  static TextStyle get displayTime => _s(44, 52, FontWeight.w600);
-  static TextStyle get titleXl => _s(32, 44, FontWeight.w600);
-  static TextStyle get displayStat => _s(30, 38, FontWeight.w600);
-  static TextStyle get titleLarge => _s(26, 38, FontWeight.w600);
-  static TextStyle get titleMedium => _s(20, 30, FontWeight.w600);
+  static TextStyle get displayTime => _d(44, 52, FontWeight.w600);
+  static TextStyle get titleXl => _d(32, 44, FontWeight.w600);
+  static TextStyle get displayStat => _d(30, 38, FontWeight.w700);
+  static TextStyle get titleLarge => _d(26, 38, FontWeight.w600);
+  static TextStyle get titleMedium => _d(20, 30, FontWeight.w600);
   static TextStyle get titleSmall => _s(17, 26, FontWeight.w500);
   static TextStyle get body => _s(15, 24, FontWeight.w400);
   static TextStyle get bodyStrong => _s(15, 24, FontWeight.w500);

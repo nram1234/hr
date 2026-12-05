@@ -361,6 +361,156 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الموقع وقت الحضور بس'**
   String get consentTitle;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا بيك'**
+  String get loginWelcome;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك بالحساب اللي بعتته لك إدارة الموارد البشرية في شركتك.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginCompanyCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الشركة'**
+  String get loginCompanyCode;
+
+  /// No description provided for @loginIdentifier.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد أو رقم الموبايل'**
+  String get loginIdentifier;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get loginPassword;
+
+  /// No description provided for @loginShowPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار كلمة المرور'**
+  String get loginShowPassword;
+
+  /// No description provided for @loginHidePassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء كلمة المرور'**
+  String get loginHidePassword;
+
+  /// No description provided for @loginForgot.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get loginForgot;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get loginSubmit;
+
+  /// No description provided for @loginDeviceNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول دخول بيربط حسابك بالموبايل ده. لو غيّرت جهازك هتحتاج موافقة الـ HR.'**
+  String get loginDeviceNote;
+
+  /// No description provided for @loginSwitchLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get loginSwitchLanguage;
+
+  /// No description provided for @loginSwitchLanguageLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'Switch to English'**
+  String get loginSwitchLanguageLabel;
+
+  /// No description provided for @loginErrUnknownCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود الشركة ده مش موجود. اتأكد منه مع الـ HR.'**
+  String get loginErrUnknownCompany;
+
+  /// No description provided for @loginErrInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد أو الموبايل أو كلمة المرور مش صح.'**
+  String get loginErrInvalid;
+
+  /// No description provided for @loginErrWrongCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب ده مش تبع الشركة دي. اتأكد من كود الشركة.'**
+  String get loginErrWrongCompany;
+
+  /// No description provided for @loginErrNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش إنترنت. اتأكد من الاتصال وجرّب تاني.'**
+  String get loginErrNetwork;
+
+  /// No description provided for @loginErrTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتير ورا بعض. استنى دقيقة وجرّب تاني.'**
+  String get loginErrTooMany;
+
+  /// No description provided for @loginForgotTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور'**
+  String get loginForgotTitle;
+
+  /// No description provided for @loginForgotBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريدك وهنبعتلك لينك تغيّر بيه كلمة المرور.'**
+  String get loginForgotBody;
+
+  /// No description provided for @loginForgotEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get loginForgotEmail;
+
+  /// No description provided for @loginForgotSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت اللينك'**
+  String get loginForgotSend;
+
+  /// No description provided for @loginForgotSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو البريد ده مسجّل، هيوصلك لينك في دقايق.'**
+  String get loginForgotSent;
+
+  /// No description provided for @commonInvalidEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريد صحيح'**
+  String get commonInvalidEmail;
+
+  /// No description provided for @deviceApprovalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جهازك محتاج موافقة الـ HR'**
+  String get deviceApprovalTitle;
+
+  /// No description provided for @deviceApprovalBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلنا طلب ربط الموبايل ده. لحد ما الـ HR يوافق مش هتقدر تسجّل حضور منه.'**
+  String get deviceApprovalBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

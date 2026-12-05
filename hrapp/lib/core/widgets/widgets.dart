@@ -3,6 +3,7 @@ library;
 
 export 'hr_button.dart';
 export 'hr_card.dart';
+export 'hr_field.dart';
 export 'hr_list_row.dart';
 export 'hr_segmented.dart';
 export 'hr_states.dart';

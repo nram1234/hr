@@ -156,4 +156,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get consentTitle => 'الموقع وقت الحضور بس';
+
+  @override
+  String get loginWelcome => 'أهلًا بيك';
+
+  @override
+  String get loginSubtitle => 'سجّل دخولك بالحساب اللي بعتته لك إدارة الموارد البشرية في شركتك.';
+
+  @override
+  String get loginCompanyCode => 'كود الشركة';
+
+  @override
+  String get loginIdentifier => 'البريد أو رقم الموبايل';
+
+  @override
+  String get loginPassword => 'كلمة المرور';
+
+  @override
+  String get loginShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get loginHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get loginForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get loginSubmit => 'دخول';
+
+  @override
+  String get loginDeviceNote => 'أول دخول بيربط حسابك بالموبايل ده. لو غيّرت جهازك هتحتاج موافقة الـ HR.';
+
+  @override
+  String get loginSwitchLanguage => 'English';
+
+  @override
+  String get loginSwitchLanguageLabel => 'Switch to English';
+
+  @override
+  String get loginErrUnknownCompany => 'كود الشركة ده مش موجود. اتأكد منه مع الـ HR.';
+
+  @override
+  String get loginErrInvalid => 'البريد أو الموبايل أو كلمة المرور مش صح.';
+
+  @override
+  String get loginErrWrongCompany => 'الحساب ده مش تبع الشركة دي. اتأكد من كود الشركة.';
+
+  @override
+  String get loginErrNetwork => 'مفيش إنترنت. اتأكد من الاتصال وجرّب تاني.';
+
+  @override
+  String get loginErrTooMany => 'محاولات كتير ورا بعض. استنى دقيقة وجرّب تاني.';
+
+  @override
+  String get loginForgotTitle => 'نسيت كلمة المرور';
+
+  @override
+  String get loginForgotBody => 'اكتب بريدك وهنبعتلك لينك تغيّر بيه كلمة المرور.';
+
+  @override
+  String get loginForgotEmail => 'البريد الإلكتروني';
+
+  @override
+  String get loginForgotSend => 'ابعت اللينك';
+
+  @override
+  String get loginForgotSent => 'لو البريد ده مسجّل، هيوصلك لينك في دقايق.';
+
+  @override
+  String get commonInvalidEmail => 'اكتب بريد صحيح';
+
+  @override
+  String get deviceApprovalTitle => 'جهازك محتاج موافقة الـ HR';
+
+  @override
+  String get deviceApprovalBody => 'سجّلنا طلب ربط الموبايل ده. لحد ما الـ HR يوافق مش هتقدر تسجّل حضور منه.';
 }

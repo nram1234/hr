@@ -4,7 +4,7 @@ import 'hr_colors.dart';
 import 'hr_spacing.dart';
 import 'hr_typography.dart';
 
-/// App themes built from the tokens. Use `HrTheme.light()` / `HrTheme.dark()`
+/// App themes built from the tokens (v2.1 navy + coral). Use `HrTheme.light()` / `HrTheme.dark()`
 /// in MaterialApp, and `context.hr` for token colors inside widgets.
 abstract final class HrTheme {
   static ThemeData light() => _build(HrColors.light, Brightness.light);
@@ -18,7 +18,7 @@ abstract final class HrTheme {
       primaryContainer: c.tint,
       onPrimaryContainer: c.primary,
       secondary: c.accent,
-      onSecondary: c.textPrimary,
+      onSecondary: c.onCta,
       error: c.absent,
       onError: c.textInverse,
       errorContainer: c.absentBg,
@@ -52,9 +52,10 @@ abstract final class HrTheme {
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
+        // Primary CTA = coral with navy label (design v2.1).
         style: FilledButton.styleFrom(
-          backgroundColor: c.primary,
-          foregroundColor: c.onPrimary,
+          backgroundColor: c.cta,
+          foregroundColor: c.onCta,
           minimumSize: const Size.fromHeight(HrSize.button),
           shape: RoundedRectangleBorder(borderRadius: radiusMd),
           textStyle: HrType.bodyStrong,

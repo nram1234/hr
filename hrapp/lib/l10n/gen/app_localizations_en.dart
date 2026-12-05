@@ -149,4 +149,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentTitle => 'Location at check-in only';
+
+  @override
+  String get loginWelcome => 'Welcome';
+
+  @override
+  String get loginSubtitle => 'Sign in with the account your company\'s HR sent you.';
+
+  @override
+  String get loginCompanyCode => 'Company code';
+
+  @override
+  String get loginIdentifier => 'Email or mobile number';
+
+  @override
+  String get loginPassword => 'Password';
+
+  @override
+  String get loginShowPassword => 'Show password';
+
+  @override
+  String get loginHidePassword => 'Hide password';
+
+  @override
+  String get loginForgot => 'Forgot password?';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginDeviceNote =>
+      'Your first sign-in links your account to this phone. Changing phones needs HR approval.';
+
+  @override
+  String get loginSwitchLanguage => 'العربية';
+
+  @override
+  String get loginSwitchLanguageLabel => 'التحويل للعربية';
+
+  @override
+  String get loginErrUnknownCompany => 'This company code doesn\'t exist. Check it with your HR.';
+
+  @override
+  String get loginErrInvalid => 'The email, mobile number or password is wrong.';
+
+  @override
+  String get loginErrWrongCompany => 'This account doesn\'t belong to this company. Check the company code.';
+
+  @override
+  String get loginErrNetwork => 'No internet. Check your connection and try again.';
+
+  @override
+  String get loginErrTooMany => 'Too many attempts. Wait a minute and try again.';
+
+  @override
+  String get loginForgotTitle => 'Forgot password';
+
+  @override
+  String get loginForgotBody => 'Enter your email and we\'ll send you a link to set a new password.';
+
+  @override
+  String get loginForgotEmail => 'Email';
+
+  @override
+  String get loginForgotSend => 'Send link';
+
+  @override
+  String get loginForgotSent => 'If this email is registered, a link will arrive in a few minutes.';
+
+  @override
+  String get commonInvalidEmail => 'Enter a valid email';
+
+  @override
+  String get deviceApprovalTitle => 'Your phone needs HR approval';
+
+  @override
+  String get deviceApprovalBody =>
+      'We filed a request to link this phone. Until HR approves it you can\'t check in from it.';
 }

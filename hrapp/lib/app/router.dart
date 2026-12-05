@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/l10n/l10n.dart';
 import '../features/auth/domain/session.dart';
+import '../features/auth/presentation/login_page.dart';
 import '../features/auth/presentation/session_provider.dart';
 import '../features/common/simple_pages.dart';
 import '../features/onboarding/consent_provider.dart';
@@ -38,7 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) => redirectFor(ref.read(sessionProvider), ref.read(consentProvider), state.uri.path),
     routes: [
-      GoRoute(path: Routes.login, builder: (c, _) => soon(c.l10n.loginTitle)), // M-11
+      GoRoute(path: Routes.login, builder: (_, _) => const LoginPage()),
       GoRoute(path: Routes.consent, builder: (c, _) => soon(c.l10n.consentTitle)), // M-12
       GoRoute(
         path: Routes.noAccess,

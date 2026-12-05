@@ -64,7 +64,7 @@ void main() {
   testWidgets('unauthenticated → /login', (tester) async {
     final c = await pumpApp(tester);
     expect(location(c), Routes.login);
-    expect(find.text('تسجيل الدخول'), findsOneWidget);
+    expect(find.text('أهلًا بيك'), findsOneWidget);
   });
 
   testWidgets('employee sees 4 tabs, no team tab; manager sees "فريقي"', (tester) async {

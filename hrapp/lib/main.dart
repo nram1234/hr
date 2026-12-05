@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -16,6 +19,13 @@ import 'core/storage/secure_store.dart';
 Future<void> main() async {
   await runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    // Fonts are bundled in assets/google_fonts (works offline, no fallback-font flash).
+    GoogleFonts.config.allowRuntimeFetching = false;
+    LicenseRegistry.addLicense(() async* {
+      for (final f in ['ReadexPro', 'IBMPlexSansArabic']) {
+        yield LicenseEntryWithLineBreaks([f], await rootBundle.loadString('assets/google_fonts/OFL-$f.txt'));
+      }
+    });
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
       Log.error(details.exception, details.stack);

@@ -651,3 +651,10 @@ Never edit old entries; add a new one.
 - **Fix:** `permission_handler_android` 14.x needs AGP 9 → Android build failed; pinned 13.0.1 in `dependency_overrides` (app stays on AGP 8.11).
 - **Commands:** `flutter analyze` ✓; `flutter test` ✓ 14 (result 2, device/session 3). **Device run:** owner's Android phone (Samsung SM-A225F, Android 13) `flutter run --dart-define-from-file=env/dev.json` → `[hr] Started (dev).` ✓ (also on the iPhone 17 Pro simulator earlier).
 - **Next:** M-06.
+
+## 2026-12-05 · M-06 · Core widgets 1 + bundled fonts
+
+- **Done:** `lib/core/widgets/` per `foundations.dc.html` + screen boards: `HrStatusChip` (pill 28, dot + word, 13/600, one semantics node; `HrTone` families; `HrStatusChip.attendance(status, lang)`), `HrCard` (surface + border, radius 16) / `HrCard.hero` (navy, `onSidebar` text), `HrButton` (primary = coral + navy label 52 high; navy / secondary (border-strong 1.5) / danger 48; loading + disabled), `HrTopBar` (44 round back button — arrow mirrors with direction, centred 17/500 title, optional action), `HrListRow` (40 icon tile, 14/500 + 13 secondary, unread tint, ≥ 44 high), `HrSegmented` (sunken pill track, 36 segments, selected = surface; selected/button semantics). Radii use the existing 12 / 16 tokens (`HrRadius.webControl` / `webTile`) that match the v2.1 boards — no token files touched.
+- **Fonts:** Readex Pro + IBM Plex Sans Arabic 400/500/600/700 static TTFs (OFL, full Arabic coverage — checked with fontTools; the Google CSS endpoint only served Latin subsets) bundled in `assets/google_fonts/` + OFL texts registered in `LicenseRegistry`; `GoogleFonts.config.allowRuntimeFetching = false` (works offline, no fallback-font flash). Test helper `pumpHr()` loads them, so goldens show real glyphs.
+- **Commands:** `flutter analyze` ✓; `flutter test` ✓ (golden status chips ar/en × light/dark — checked visually; chip semantics; button colours/height/tap/loading/disabled; segmented selection + semantics; top bar RTL/LTR + back; list row/cards tokens); `tool/check_theme_sync.sh` ✓.
+- **Next:** M-07.

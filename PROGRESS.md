@@ -626,3 +626,9 @@ Never edit old entries; add a new one.
 - **Done:** `hrapp/pubspec.yaml` — flutter_riverpod 3.3 + riverpod_annotation/generator 4, freezed 3 + freezed_annotation, json_serializable/json_annotation, go_router 17, supabase_flutter 2.18, geolocator 14, device_info_plus 13, flutter_secure_storage 11, connectivity_plus 7, permission_handler 13, drift 2.31 + drift_flutter + drift_dev, path_provider, flutter_map 8 + latlong2, intl 0.20, shared_preferences, flutter_localizations, build_runner (newest versions that resolve on Flutter 3.41 / Dart 3.11; exact versions in `pubspec.lock`). `analysis_options.yaml` = the Dashboard's strict set (strict-casts, strict-raw-types, generated files excluded, 15 extra lints).
 - **Commands:** `flutter pub get` ✓; `flutter analyze` ✓ no issues; `flutter test` ✓.
 - **Next:** M-02.
+
+## 2026-12-05 · M-02 · Env + bootstrap
+
+- **Done:** `hrapp/env/{dev,prod}.example.json` (real `env/*.json` git-ignored; local `env/dev.json` written from `web/.env.local`); `core/env/Env` (`--dart-define-from-file`, `validate()` reports missing/invalid URL and **refuses `sb_secret_` and service-role JWT keys**); `core/log/Log` (debug-only, never logs personal data/locations); `main.dart` — error zone + `FlutterError.onError`, invalid env → `MissingEnvApp` with the problems and the run command, else `Supabase.initialize(publishableKey)` + SharedPreferences override + `ProviderScope` → `HrApp`. `analysis_options.yaml`: formatter page width 120.
+- **Commands:** `flutter analyze` ✓; `flutter test` ✓ (env 4: valid config, missing values, secret/service-role refused, missing-env screen); `flutter run` on iPhone 17 Pro simulator with `env/dev.json` → `[hr] Started (dev).` ✓.
+- **Next:** M-03.

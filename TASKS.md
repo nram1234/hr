@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 1 | 0 | 0 | 34 |
+| 2 | Mobile MVP (M) | 35 | 2 | 0 | 0 | 33 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **88** | **0** | **2** | **94** |
+| **All** | | **184** | **89** | **0** | **2** | **93** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -99,7 +99,7 @@ Seed & docs
 
 Foundation
 - [x] M-01 · Packages (pinned stable): riverpod 3 + generator, freezed, json_serializable, go_router, supabase_flutter, geolocator, device_info_plus, secure storage, connectivity_plus, permission_handler, drift, flutter_map, latlong2, intl, flutter_localizations; stricter `analysis_options.yaml` · depends: S-01 · done when: `flutter pub get` + `flutter analyze` clean · files: `hrapp/pubspec.yaml`, `hrapp/analysis_options.yaml`
-- [ ] M-02 · Env + bootstrap: `env/dev.example.json`, `env/prod.example.json`, `Env` class, `main.dart` (Supabase.initialize, ProviderScope, error zone, logging) · depends: M-01 · done when: app boots with `--dart-define-from-file=env/dev.json`; missing env → clear error · files: `hrapp/env/`, `lib/main.dart`, `lib/core/env/`
+- [x] M-02 · Env + bootstrap: `env/dev.example.json`, `env/prod.example.json`, `Env` class, `main.dart` (Supabase.initialize, ProviderScope, error zone, logging) · depends: M-01 · done when: app boots with `--dart-define-from-file=env/dev.json`; missing env → clear error · files: `hrapp/env/`, `lib/main.dart`, `lib/core/env/`
 - [ ] M-03 · l10n: `l10n.yaml`, `app_ar.arb` (default) + `app_en.arb`, locale provider (persisted), Arabic-Indic digits helper · depends: M-01 · done when: `flutter gen-l10n` OK; test switching locale flips direction · files: `lib/l10n/`, `lib/core/l10n/`
 - [ ] M-04 · Theme wiring (theme mode provider system/light/dark) + `tool/check_theme_sync.sh` in hrapp · depends: M-03 · done when: app uses `HrTheme.light()/dark()`; script exits 0 on identical theme, 1 on diff · files: `lib/app/`, `hrapp/tool/check_theme_sync.sh`
 - [ ] M-05 · Core: Failure/Result, connectivity provider, device hash (device_info + secure storage), secure session storage · depends: M-02 · done when: unit tests for Result + device hash stability · files: `lib/core/{failures,connectivity,device}/`

@@ -28,3 +28,6 @@ linter:
     - unawaited_futures
     - unnecessary_lambdas
     - use_super_parameters
+
+formatter:
+  page_width: 120

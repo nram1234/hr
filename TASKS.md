@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 9 | 0 | 0 | 26 |
+| 2 | Mobile MVP (M) | 35 | 10 | 0 | 0 | 25 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **96** | **0** | **2** | **86** |
+| **All** | | **184** | **97** | **0** | **2** | **85** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -109,7 +109,7 @@ Foundation
 - [x] M-09 · Router (go_router) + guards (auth, consent, role) + shell with employee/manager TabBar (`TabBar.dc.html`), routes from design README · depends: M-04, M-06 · done when: widget test: unauth → /login, manager sees manager tabs · files: `lib/app/router.dart`, `lib/app/shell/`
 
 Auth & onboarding
-- [ ] M-10 · Auth data/domain: company code → `tenant_by_code`, sign in by email or phone, session persistence, JWT claims, device binding on first login · depends: M-05, M-08, A-26 · done when: unit tests (mocked repo) for success / wrong code / device needs approval · files: `lib/features/auth/`
+- [x] M-10 · Auth data/domain: company code → `tenant_by_code`, sign in by email or phone, session persistence, JWT claims, device binding on first login · depends: M-05, M-08, A-26 · done when: unit tests (mocked repo) for success / wrong code / device needs approval · files: `lib/features/auth/`
 - [ ] M-11 · Login screen (`Login.dc.html`): language switch, show/hide password, device-binding note, "needs HR approval" state, forgot password · depends: M-09, M-10 · done when: widget tests ar/en pass; matches design · files: `lib/features/auth/presentation/`
 - [ ] M-12 · LocationConsent screen + `location_consents` repo + consent-version guard; OS permission only after accept; "مش دلوقتي" path · depends: M-11 · done when: widget test: OS prompt not requested before accept · files: `lib/features/onboarding/`
 - [ ] M-13 · Platform setup: iOS Info.plist + InfoPlist.strings (ar/en), CFBundleLocalizations, no background location; Android perms, no background location, minSdk ≥ 23; app label (Q9 placeholder); placeholder icon/splash · depends: M-01 · done when: `flutter build apk --debug` and `flutter build ios --no-codesign` succeed · files: `hrapp/ios/Runner/`, `hrapp/android/app/`

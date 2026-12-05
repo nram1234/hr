@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// What went wrong, in terms the UI can turn into a message.
@@ -39,7 +40,12 @@ final class UnknownFailure extends Failure {
 /// Maps any thrown object to a [Failure].
 Failure toFailure(Object error) => switch (error) {
   Failure() => error,
-  SocketException() || TimeoutException() || HttpException() => NetworkFailure(error.toString()),
+  SocketException() ||
+  TimeoutException() ||
+  HttpException() ||
+  http.ClientException() => NetworkFailure(error.toString()),
+  // gotrue wraps "can't reach the server" in a retryable auth error
+  AuthRetryableFetchException() => NetworkFailure(error.message),
   AuthException(:final code, :final message) => AuthFailure(code ?? 'auth', message),
   PostgrestException(:final code, :final message) => ServerFailure(_postgrestCode(code, message), message),
   FunctionException(:final details, :final status) => ServerFailure(

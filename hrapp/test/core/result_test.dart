@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hrapp/core/failures/failure.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
@@ -20,6 +21,8 @@ void main() {
 
   test('server error codes are mapped', () {
     expect(toFailure(TimeoutException('t')), isA<NetworkFailure>());
+    expect(toFailure(http.ClientException('Failed host lookup')), isA<NetworkFailure>());
+    expect(toFailure(AuthRetryableFetchException(message: 'offline')), isA<NetworkFailure>());
     expect(toFailure(const PostgrestException(message: 'device_not_bound', code: 'P0001')).code, 'device_not_bound');
     expect(toFailure(const PostgrestException(message: 'denied', code: '42501')).code, 'forbidden');
     expect(toFailure(const PostgrestException(message: 'Some sentence.', code: 'P0001')).code, 'P0001');

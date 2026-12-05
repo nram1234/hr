@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 36 | 14 | 0 | 0 | 22 |
-| **All** | | **184** | **74** | **0** | **2** | **108** |
+| 6 | React web (A-36…39 + W) | 36 | 15 | 0 | 0 | 21 |
+| **All** | | **184** | **75** | **0** | **2** | **107** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -270,7 +270,7 @@ Employee portal (first)
 - [x] W-08 · `/me` check-in — every state: permission not asked / denied (per-browser help) / unavailable / timeout (retry), outside zone (distance; exception reason sheet → `pending_exception`, or reject message by policy), accuracy too weak (desktop Wi-Fi advice), remote day (no circle), already checked in / no check-in, disabled by company (`web_disabled`), offline ("مفيش اتصال، حاول تاني" — no queue), too many attempts; every `reject_reason` in ar/en · depends: W-07 · done when: each state renders as on the board; tests per state (unit + Playwright with mocked geolocation/network) · files: `web/src/features/me/checkin/`
 - [x] W-09 · `/me/attendance`: month calendar (dot + label per day, tenant weekend), summary tiles, recent days with channel, regularization request (`submit_regularization`) · depends: W-05 · done when: follows the mobile `Attendance` content with web tokens; tests ar/en · files: `web/src/features/me/attendance/`
 - [x] W-10 · `/me/leaves`: balances, my requests (status chips, cancel pending), new request with live `leave_request_preview` (working days, balance after, conflicts, approval path), attachment upload (Storage `attachments`) · depends: W-05 · done when: tests for preview mapping + submit/cancel; Playwright submit + cancel on seed data · files: `web/src/features/me/leaves/`
-- [ ] W-11 · `/me/notifications`: list (unread dot, mark read), Realtime unread badge in the top bar, deep links into `/me/*` · depends: W-05 · done when: tests; Realtime subscription disposed on leave · files: `web/src/features/me/notifications/`
+- [x] W-11 · `/me/notifications`: list (unread dot, mark read), Realtime unread badge in the top bar, deep links into `/me/*` · depends: W-05 · done when: tests; Realtime subscription disposed on leave · files: `web/src/features/me/notifications/`
 
 HR dashboard (order of `Dashboard/PROMPT.md` phase 1)
 - [ ] W-12 · Overview: navy hero "شغالين دلوقتي" (status bar + legend), KPI by status, "الحضور حسب الفرع" rows, alerts (incl. `web_unusual`), "مستني موافقتك", 14-day on-time vs late chart (Recharts + text summary), branch/department filters in the URL, Excel export (exceljs) · depends: W-05, A-38 · done when: matches `Overview.dc.html`; tests with the real `tenant_today` fixture; Playwright smoke · files: `web/src/features/overview/`

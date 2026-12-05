@@ -638,3 +638,9 @@ Never edit old entries; add a new one.
 - **Done:** `hrapp/l10n.yaml` (template `app_ar.arb`, output `lib/l10n/gen`, non-nullable getter) + `pubspec` `generate: true`; starter ARB keys ar/en (common actions/states incl. the States board offline line, minutes/hours, `commonDays` ICU plural, tab labels from `TabBar.dc.html` + manager tabs, language + theme names). `core/l10n`: `context.l10n / lang / isArabic`; `Fmt` — **Western digits in the UI per D6** (the PROMPT's Arabic-Indic line predates D6), `westernDigits()` normalises Arabic-Indic / Persian digits typed by users (company code, phone), `arabicIndicDigits()` kept for any board that asks for it, number/time/date helpers. `localeProvider` (Arabic default, persisted in SharedPreferences, `toggle()`); `HrApp` wires locale + delegates; `main` initialises ar/en date symbols.
 - **Commands:** `flutter gen-l10n` ✓; `flutter analyze` ✓; `flutter test` ✓ 7 (l10n 3: Arabic default RTL → toggle → English LTR + persisted, saved language restored, digit/format helpers).
 - **Next:** M-04.
+
+## 2026-12-05 · M-04 · Theme wiring + theme sync check
+
+- **Done:** `themeModeProvider` (system default / light / dark, persisted); `HrApp` uses `HrTheme.light()` / `HrTheme.dark()` + `themeMode`. `hrapp/tool/check_theme_sync.sh` rewritten — the owner removed `Dashboard/` from the working tree, so it now checks (1) `design/tokens.json` byte-identical to `web/design/tokens.json` (plus `Dashboard/lib/core/theme` only while that folder exists) and (2) every light/dark colour in tokens.json is present in the matching `HrColors.light` / `HrColors.dark` block.
+- **Commands:** `tool/check_theme_sync.sh` → exit 0 on the real files; on a temp copy, one changed colour → exit 1 ("light bg/app #F7F4F0 missing"), a changed web tokens.json → exit 1. `flutter analyze` ✓; `flutter test` ✓ 9 (theme 2: light/dark extensions + system default; switch → persisted).
+- **Next:** M-05.

@@ -28,6 +28,7 @@ class HrApp extends ConsumerWidget {
       onGenerateTitle: (context) => context.l10n.appName,
       theme: HrTheme.light(),
       darkTheme: HrTheme.dark(),
+      themeMode: ref.watch(themeModeProvider),
       home: const Scaffold(body: SizedBox.shrink()),
     );
   }

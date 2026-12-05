@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,4 +24,23 @@ class LocaleController extends Notifier<Locale> {
   }
 
   Future<void> toggle() => set(state.languageCode == 'ar' ? const Locale('en') : const Locale('ar'));
+}
+
+/// Theme: system / light / dark, persisted on the device.
+final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(ThemeModeController.new);
+
+class ThemeModeController extends Notifier<ThemeMode> {
+  static const key = 'theme_mode';
+
+  @override
+  ThemeMode build() => switch (ref.read(sharedPreferencesProvider).getString(key)) {
+    'light' => ThemeMode.light,
+    'dark' => ThemeMode.dark,
+    _ => ThemeMode.system,
+  };
+
+  Future<void> set(ThemeMode mode) async {
+    state = mode;
+    await ref.read(sharedPreferencesProvider).setString(key, mode.name);
+  }
 }

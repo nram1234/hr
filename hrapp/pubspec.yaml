@@ -55,6 +55,7 @@ dependencies:
   shared_preferences: ^2.5.6
   flutter_localizations:
     sdk: flutter
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:
@@ -114,3 +115,7 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+dependency_overrides:
+  # 14.x needs AGP 9 (build.gradle.kts uses `directories` + kotlin { compilerOptions }); the app is on AGP 8.11.
+  permission_handler_android: 13.0.1

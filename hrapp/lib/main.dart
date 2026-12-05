@@ -10,6 +10,8 @@ import 'app/app.dart';
 import 'app/preferences.dart';
 import 'core/env/env.dart';
 import 'core/log/log.dart';
+import 'core/storage/secure_session_storage.dart';
+import 'core/storage/secure_store.dart';
 
 Future<void> main() async {
   await runZonedGuarded<Future<void>>(() async {
@@ -26,7 +28,12 @@ Future<void> main() async {
       return;
     }
 
-    await Supabase.initialize(url: Env.supabaseUrl, publishableKey: Env.supabaseAnonKey);
+    await Supabase.initialize(
+      url: Env.supabaseUrl,
+      publishableKey: Env.supabaseAnonKey,
+      // Tokens live in the Keychain / Android Keystore, not SharedPreferences.
+      authOptions: FlutterAuthClientOptions(localStorage: SecureSessionStorage(const PlatformSecureStore())),
+    );
     await (initializeDateFormatting('ar'), initializeDateFormatting('en')).wait;
     final prefs = await SharedPreferences.getInstance();
     Log.info('Started (${Env.appEnv}).');

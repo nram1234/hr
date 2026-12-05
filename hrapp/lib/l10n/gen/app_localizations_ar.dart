@@ -280,4 +280,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get consentOpenSettings => 'افتح الإعدادات';
+
+  @override
+  String get checkErrAlreadyCheckedIn => 'إنت مسجّل حضور خلاص.';
+
+  @override
+  String get checkErrDeviceNotBound => 'الموبايل ده مش متسجّل باسمك. اتبعت طلب ربط للـ HR.';
+
+  @override
+  String get checkErrGpsTooWeak => 'الموقع مش دقيق كفاية. اطلع مكان مفتوح أو جنب شباك وجرّب تاني.';
+
+  @override
+  String get checkErrInvalidOfflineTime => 'وقت التسجيل اللي من غير نت مش مظبوط.';
+
+  @override
+  String get checkErrLocationRequired => 'لازم نعرف موقعك عشان نسجّل.';
+
+  @override
+  String get checkErrMockLocation => 'الموقع شكله متغيّر ببرنامج. اقفل أي تطبيق بيغيّر الموقع وجرّب تاني.';
+
+  @override
+  String get checkErrNoCheckIn => 'مفيش حضور متسجّل النهارده عشان تسجّل انصراف.';
+
+  @override
+  String get checkErrNoSiteAssigned => 'مفيش موقع شغل متحدد ليك. كلّم الـ HR.';
+
+  @override
+  String get checkErrOfflineTooOld => 'التسجيل اللي اتعمل من غير نت قديم ومينفعش يترفع.';
+
+  @override
+  String get checkErrOutsideZone => 'إنت بره نطاق الشغل.';
+
+  @override
+  String get checkErrExceptionRejected => 'طلب الاستثناء اترفض.';
+
+  @override
+  String get checkErrNotAnEmployee => 'حسابك مالوش ملف موظف نشط. كلّم الـ HR.';
+
+  @override
+  String get checkErrTooMany => 'محاولات كتير ورا بعض. استنى كام دقيقة وجرّب تاني.';
+
+  @override
+  String get checkErrLocationServiceOff => 'الموقع مقفول في الموبايل. افتحه وجرّب تاني.';
+
+  @override
+  String get checkErrPermissionDenied => 'محتاجين إذن الموقع عشان نسجّلك.';
+
+  @override
+  String get checkErrPermissionDeniedForever => 'إذن الموقع مقفول للتطبيق. افتحه من الإعدادات عشان تسجّل.';
+
+  @override
+  String get checkErrGpsTimeout => 'معرفناش نحدد موقعك. اطلع مكان مفتوح وجرّب تاني.';
+
+  @override
+  String get checkErrNetwork => 'مفيش إنترنت. اتأكد من الاتصال وجرّب تاني.';
+
+  @override
+  String get checkErrSessionExpired => 'الجلسة خلصت. سجّل دخول تاني.';
+
+  @override
+  String get checkErrUnknown => 'التسجيل ما تمّش. جرّب تاني.';
 }

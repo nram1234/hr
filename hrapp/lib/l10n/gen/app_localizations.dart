@@ -607,6 +607,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'افتح الإعدادات'**
   String get consentOpenSettings;
+
+  /// No description provided for @checkErrAlreadyCheckedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت مسجّل حضور خلاص.'**
+  String get checkErrAlreadyCheckedIn;
+
+  /// No description provided for @checkErrDeviceNotBound.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموبايل ده مش متسجّل باسمك. اتبعت طلب ربط للـ HR.'**
+  String get checkErrDeviceNotBound;
+
+  /// No description provided for @checkErrGpsTooWeak.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع مش دقيق كفاية. اطلع مكان مفتوح أو جنب شباك وجرّب تاني.'**
+  String get checkErrGpsTooWeak;
+
+  /// No description provided for @checkErrInvalidOfflineTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التسجيل اللي من غير نت مش مظبوط.'**
+  String get checkErrInvalidOfflineTime;
+
+  /// No description provided for @checkErrLocationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'لازم نعرف موقعك عشان نسجّل.'**
+  String get checkErrLocationRequired;
+
+  /// No description provided for @checkErrMockLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع شكله متغيّر ببرنامج. اقفل أي تطبيق بيغيّر الموقع وجرّب تاني.'**
+  String get checkErrMockLocation;
+
+  /// No description provided for @checkErrNoCheckIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حضور متسجّل النهارده عشان تسجّل انصراف.'**
+  String get checkErrNoCheckIn;
+
+  /// No description provided for @checkErrNoSiteAssigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش موقع شغل متحدد ليك. كلّم الـ HR.'**
+  String get checkErrNoSiteAssigned;
+
+  /// No description provided for @checkErrOfflineTooOld.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل اللي اتعمل من غير نت قديم ومينفعش يترفع.'**
+  String get checkErrOfflineTooOld;
+
+  /// No description provided for @checkErrOutsideZone.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت بره نطاق الشغل.'**
+  String get checkErrOutsideZone;
+
+  /// No description provided for @checkErrExceptionRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب الاستثناء اترفض.'**
+  String get checkErrExceptionRejected;
+
+  /// No description provided for @checkErrNotAnEmployee.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابك مالوش ملف موظف نشط. كلّم الـ HR.'**
+  String get checkErrNotAnEmployee;
+
+  /// No description provided for @checkErrTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتير ورا بعض. استنى كام دقيقة وجرّب تاني.'**
+  String get checkErrTooMany;
+
+  /// No description provided for @checkErrLocationServiceOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع مقفول في الموبايل. افتحه وجرّب تاني.'**
+  String get checkErrLocationServiceOff;
+
+  /// No description provided for @checkErrPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاجين إذن الموقع عشان نسجّلك.'**
+  String get checkErrPermissionDenied;
+
+  /// No description provided for @checkErrPermissionDeniedForever.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذن الموقع مقفول للتطبيق. افتحه من الإعدادات عشان تسجّل.'**
+  String get checkErrPermissionDeniedForever;
+
+  /// No description provided for @checkErrGpsTimeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرفناش نحدد موقعك. اطلع مكان مفتوح وجرّب تاني.'**
+  String get checkErrGpsTimeout;
+
+  /// No description provided for @checkErrNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش إنترنت. اتأكد من الاتصال وجرّب تاني.'**
+  String get checkErrNetwork;
+
+  /// No description provided for @checkErrSessionExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسة خلصت. سجّل دخول تاني.'**
+  String get checkErrSessionExpired;
+
+  /// No description provided for @checkErrUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل ما تمّش. جرّب تاني.'**
+  String get checkErrUnknown;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

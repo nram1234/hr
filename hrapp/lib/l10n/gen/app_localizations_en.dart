@@ -277,4 +277,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentOpenSettings => 'Open Settings';
+
+  @override
+  String get checkErrAlreadyCheckedIn => 'You\'re already checked in.';
+
+  @override
+  String get checkErrDeviceNotBound => 'This phone isn\'t registered to you. A device request was sent to HR.';
+
+  @override
+  String get checkErrGpsTooWeak =>
+      'Your location isn\'t accurate enough. Move to an open spot or near a window and try again.';
+
+  @override
+  String get checkErrInvalidOfflineTime => 'The offline check-in time isn\'t valid.';
+
+  @override
+  String get checkErrLocationRequired => 'We need your location to check you in.';
+
+  @override
+  String get checkErrMockLocation => 'Your location looks spoofed. Close any location-changing app and try again.';
+
+  @override
+  String get checkErrNoCheckIn => 'There\'s no check-in today to check out from.';
+
+  @override
+  String get checkErrNoSiteAssigned => 'You have no work site assigned. Contact HR.';
+
+  @override
+  String get checkErrOfflineTooOld => 'This offline check-in is too old to upload.';
+
+  @override
+  String get checkErrOutsideZone => 'You\'re outside the work zone.';
+
+  @override
+  String get checkErrExceptionRejected => 'The exception request was rejected.';
+
+  @override
+  String get checkErrNotAnEmployee => 'Your account has no active employee record. Contact HR.';
+
+  @override
+  String get checkErrTooMany => 'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get checkErrLocationServiceOff => 'Location is off on your phone. Turn it on and try again.';
+
+  @override
+  String get checkErrPermissionDenied => 'We need location permission to check you in.';
+
+  @override
+  String get checkErrPermissionDeniedForever =>
+      'Location permission is off for this app. Turn it on in Settings to check in.';
+
+  @override
+  String get checkErrGpsTimeout => 'We couldn\'t get your location. Move to an open spot and try again.';
+
+  @override
+  String get checkErrNetwork => 'No internet. Check your connection and try again.';
+
+  @override
+  String get checkErrSessionExpired => 'Your session expired. Sign in again.';
+
+  @override
+  String get checkErrUnknown => 'Check-in didn\'t go through. Try again.';
 }

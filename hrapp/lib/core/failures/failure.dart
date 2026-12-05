@@ -60,9 +60,10 @@ Failure toFailure(Object error) => switch (error) {
   _ => UnknownFailure(error.toString()),
 };
 
-/// Our SQL raises `raise exception 'device_not_bound'` etc. (P0001) — the message is the code.
+/// Our SQL raises `raise exception 'device_not_bound'` (P0001) or with `errcode = '22023'`
+/// (`too_many_attempts`, leave validation) — the message is the code.
 String _postgrestCode(String? code, String message) {
-  if (code == 'P0001' && RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(message)) return message;
+  if ((code == 'P0001' || code == '22023') && RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(message)) return message;
   if (code == '42501') return 'forbidden';
   return code ?? 'server';
 }

@@ -130,7 +130,7 @@ class SupabaseAttendanceRepository implements AttendanceRepository {
     final Future<Map<String, dynamic>> empF = _client
         .from('employees')
         .select(
-          'work_type, hybrid_schedule, branch_id, '
+          'full_name_ar, full_name_en, work_type, hybrid_schedule, branch_id, '
           'shift:shifts(name_ar, name_en, start_time, end_time, required_minutes, flexible)',
         )
         .eq('id', empId)
@@ -159,6 +159,9 @@ class SupabaseAttendanceRepository implements AttendanceRepository {
       defaults: GeofenceDefaults.fromSettings(tenant['settings'] as Map<String, dynamic>?),
       shift: shift == null ? null : ShiftInfo.fromRow(shift),
       timeZone: tzName,
+      nameAr: emp['full_name_ar'] as String?,
+      nameEn: emp['full_name_en'] as String?,
+      serverOffset: offset,
     );
   });
 

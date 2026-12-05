@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/l10n/l10n.dart';
+import '../features/attendance/presentation/home/home_page.dart';
 import '../features/auth/domain/session.dart';
 import '../features/auth/presentation/login_page.dart';
 import '../features/auth/presentation/session_provider.dart';
@@ -49,13 +50,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (_, s, child) => AppShell(location: s.uri.path, child: child),
         routes: [
-          GoRoute(path: Routes.home, builder: (c, _) => soon(c.l10n.tabHome)), // M-16
+          GoRoute(path: Routes.home, builder: (_, _) => const HomePage()),
           GoRoute(path: Routes.attendance, builder: (c, _) => soon(c.l10n.tabAttendance)), // M-22
           GoRoute(path: Routes.leaves, builder: (c, _) => soon(c.l10n.tabLeaves)), // M-25
           GoRoute(path: Routes.team, builder: (c, _) => soon(c.l10n.teamTodayTitle)), // M-32
           GoRoute(path: Routes.profile, builder: (c, _) => soon(c.l10n.tabProfile)), // M-29
         ],
       ),
+      GoRoute(path: Routes.verify, builder: (c, _) => soon(c.l10n.homeCheckInNow, back: true)), // M-19
       GoRoute(path: Routes.notifications, builder: (c, _) => soon(c.l10n.notificationsTitle, back: true)), // M-27
       GoRoute(path: Routes.approvals, builder: (c, _) => soon(c.l10n.approvalsTitle, back: true)), // M-31
     ],

@@ -36,37 +36,41 @@ class HrSkeletonPage extends StatelessWidget {
     label: context.l10n.commonLoading,
     liveRegion: true,
     excludeSemantics: true,
-    child: const Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            HrSkeleton(width: 140, height: 22, radius: HrRadius.sm),
-            HrSkeleton(width: 150, height: 36, radius: HrRadius.full),
-          ],
-        ),
-        SizedBox(height: 14),
-        Row(
-          children: [
-            Expanded(child: HrSkeleton(height: 62)),
-            SizedBox(width: HrSpace.s8),
-            Expanded(child: HrSkeleton(height: 62)),
-            SizedBox(width: HrSpace.s8),
-            Expanded(child: HrSkeleton(height: 62)),
-            SizedBox(width: HrSpace.s8),
-            Expanded(child: HrSkeleton(height: 62)),
-          ],
-        ),
-        SizedBox(height: 14),
-        HrSkeleton(height: 270),
-        SizedBox(height: 14),
-        HrSkeleton(height: 60),
-        SizedBox(height: 14),
-        HrSkeleton(height: 60, opacity: .7),
-        SizedBox(height: 14),
-        HrSkeleton(height: 60, opacity: .45),
-      ],
+    // Fixed placeholder height: clip it on short screens instead of overflowing.
+    child: const SingleChildScrollView(
+      physics: NeverScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              HrSkeleton(width: 140, height: 22, radius: HrRadius.sm),
+              HrSkeleton(width: 150, height: 36, radius: HrRadius.full),
+            ],
+          ),
+          SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(child: HrSkeleton(height: 62)),
+              SizedBox(width: HrSpace.s8),
+              Expanded(child: HrSkeleton(height: 62)),
+              SizedBox(width: HrSpace.s8),
+              Expanded(child: HrSkeleton(height: 62)),
+              SizedBox(width: HrSpace.s8),
+              Expanded(child: HrSkeleton(height: 62)),
+            ],
+          ),
+          SizedBox(height: 14),
+          HrSkeleton(height: 270),
+          SizedBox(height: 14),
+          HrSkeleton(height: 60),
+          SizedBox(height: 14),
+          HrSkeleton(height: 60, opacity: .7),
+          SizedBox(height: 14),
+          HrSkeleton(height: 60, opacity: .45),
+        ],
+      ),
     ),
   );
 }

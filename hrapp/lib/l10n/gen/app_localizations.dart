@@ -727,6 +727,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التسجيل ما تمّش. جرّب تاني.'**
   String get checkErrUnknown;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح الخير يا {name}'**
+  String homeGreetingMorning(String name);
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساء الخير يا {name}'**
+  String homeGreetingEvening(String name);
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get homeNotifications;
+
+  /// No description provided for @homeZoneSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعك بالنسبة لمقر الشركة'**
+  String get homeZoneSection;
+
+  /// No description provided for @homeYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعك'**
+  String get homeYou;
+
+  /// No description provided for @homeLocateOnPress.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنحدد موقعك بس لما تضغط تسجيل الحضور'**
+  String get homeLocateOnPress;
+
+  /// No description provided for @homeDistanceAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'على بعد {meters} متر · دقة GPS ±{accuracy} م'**
+  String homeDistanceAccuracy(int meters, int accuracy);
+
+  /// No description provided for @homeInside.
+  ///
+  /// In ar, this message translates to:
+  /// **'داخل النطاق'**
+  String get homeInside;
+
+  /// No description provided for @homeOutside.
+  ///
+  /// In ar, this message translates to:
+  /// **'خارج النطاق'**
+  String get homeOutside;
+
+  /// No description provided for @homeRemoteDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم شغل من البيت'**
+  String get homeRemoteDay;
+
+  /// No description provided for @homeRemoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل من أي مكان — الموقع بيتسجّل من غير نطاق'**
+  String get homeRemoteHint;
+
+  /// No description provided for @homeFieldDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم ميداني'**
+  String get homeFieldDay;
+
+  /// No description provided for @homeFieldHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتختار موقع الزيارة وإنت بتسجّل'**
+  String get homeFieldHint;
+
+  /// No description provided for @homeNoSite.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش موقع شغل متحدد'**
+  String get homeNoSite;
+
+  /// No description provided for @homeNoSiteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلّم الـ HR يحددلك موقع الشغل'**
+  String get homeNoSiteHint;
+
+  /// No description provided for @homeTapToCheckIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لتسجيل الحضور'**
+  String get homeTapToCheckIn;
+
+  /// No description provided for @homeCheckInNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل حضورك الآن'**
+  String get homeCheckInNow;
+
+  /// No description provided for @homeMinutesToStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}} على بداية الوردية'**
+  String homeMinutesToStart(int n);
+
+  /// No description provided for @homeShiftStartedAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوردية بدأت من {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}'**
+  String homeShiftStartedAgo(int n);
+
+  /// No description provided for @homeFlexibleShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'وردية مرنة · {hours} ساعات مطلوبة'**
+  String homeFlexibleShift(String hours);
+
+  /// No description provided for @homeCheckedInAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلت حضور الساعة {time}'**
+  String homeCheckedInAt(String time);
+
+  /// No description provided for @homeDayDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومك خلص. نشوفك بكرة!'**
+  String get homeDayDone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

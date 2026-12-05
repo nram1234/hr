@@ -339,4 +339,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkErrUnknown => 'Check-in didn\'t go through. Try again.';
+
+  @override
+  String homeGreetingMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeZoneSection => 'Your location relative to the work site';
+
+  @override
+  String get homeYou => 'You';
+
+  @override
+  String get homeLocateOnPress => 'We check your location only when you tap Check in';
+
+  @override
+  String homeDistanceAccuracy(int meters, int accuracy) {
+    return '$meters m away · GPS accuracy ±$accuracy m';
+  }
+
+  @override
+  String get homeInside => 'Inside zone';
+
+  @override
+  String get homeOutside => 'Outside zone';
+
+  @override
+  String get homeRemoteDay => 'Remote work day';
+
+  @override
+  String get homeRemoteHint => 'Check in from anywhere — your location is recorded without a zone';
+
+  @override
+  String get homeFieldDay => 'Field day';
+
+  @override
+  String get homeFieldHint => 'You\'ll pick the visit site when you check in';
+
+  @override
+  String get homeNoSite => 'No work site assigned';
+
+  @override
+  String get homeNoSiteHint => 'Contact HR to assign your work site';
+
+  @override
+  String get homeTapToCheckIn => 'Tap to check in';
+
+  @override
+  String get homeCheckInNow => 'Check in now';
+
+  @override
+  String homeMinutesToStart(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
+    return '$_temp0 until your shift starts';
+  }
+
+  @override
+  String homeShiftStartedAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
+    return 'Your shift started $_temp0 ago';
+  }
+
+  @override
+  String homeFlexibleShift(String hours) {
+    return 'Flexible shift · $hours h required';
+  }
+
+  @override
+  String homeCheckedInAt(String time) {
+    return 'Checked in at $time';
+  }
+
+  @override
+  String get homeDayDone => 'Your day is done. See you tomorrow!';
 }

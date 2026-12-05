@@ -126,5 +126,79 @@
   "checkErrGpsTimeout": "معرفناش نحدد موقعك. اطلع مكان مفتوح وجرّب تاني.",
   "checkErrNetwork": "مفيش إنترنت. اتأكد من الاتصال وجرّب تاني.",
   "checkErrSessionExpired": "الجلسة خلصت. سجّل دخول تاني.",
-  "checkErrUnknown": "التسجيل ما تمّش. جرّب تاني."
+  "checkErrUnknown": "التسجيل ما تمّش. جرّب تاني.",
+  "homeGreetingMorning": "صباح الخير يا {name}",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEvening": "مساء الخير يا {name}",
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "الإشعارات",
+  "homeZoneSection": "موقعك بالنسبة لمقر الشركة",
+  "homeYou": "موقعك",
+  "homeLocateOnPress": "بنحدد موقعك بس لما تضغط تسجيل الحضور",
+  "homeDistanceAccuracy": "على بعد {meters} متر · دقة GPS ±{accuracy} م",
+  "@homeDistanceAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "accuracy": {
+        "type": "int"
+      }
+    }
+  },
+  "homeInside": "داخل النطاق",
+  "homeOutside": "خارج النطاق",
+  "homeRemoteDay": "يوم شغل من البيت",
+  "homeRemoteHint": "سجّل من أي مكان — الموقع بيتسجّل من غير نطاق",
+  "homeFieldDay": "يوم ميداني",
+  "homeFieldHint": "هتختار موقع الزيارة وإنت بتسجّل",
+  "homeNoSite": "مفيش موقع شغل متحدد",
+  "homeNoSiteHint": "كلّم الـ HR يحددلك موقع الشغل",
+  "homeTapToCheckIn": "اضغط لتسجيل الحضور",
+  "homeCheckInNow": "سجّل حضورك الآن",
+  "homeMinutesToStart": "فاضل {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}} على بداية الوردية",
+  "@homeMinutesToStart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShiftStartedAgo": "الوردية بدأت من {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}",
+  "@homeShiftStartedAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFlexibleShift": "وردية مرنة · {hours} ساعات مطلوبة",
+  "@homeFlexibleShift": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCheckedInAt": "سجّلت حضور الساعة {time}",
+  "@homeCheckedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDayDone": "يومك خلص. نشوفك بكرة!"
 }

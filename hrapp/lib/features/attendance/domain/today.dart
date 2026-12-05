@@ -221,19 +221,27 @@ enum DayPhase { notCheckedIn, checkedIn, checkedOut }
 
 var _tzReady = false;
 
-/// Tenant-local calendar date (no time) for an instant; unknown zone → Africa/Cairo.
-DateTime tenantDate(DateTime instant, String? timeZone) {
+tz.Location _location(String? timeZone) {
   if (!_tzReady) {
     tzdata.initializeTimeZones();
     _tzReady = true;
   }
-  tz.Location loc;
   try {
-    loc = tz.getLocation(timeZone ?? 'Africa/Cairo');
+    return tz.getLocation(timeZone ?? 'Africa/Cairo');
   } on tz.LocationNotFoundException {
-    loc = tz.getLocation('Africa/Cairo');
+    return tz.getLocation('Africa/Cairo');
   }
-  final l = tz.TZDateTime.from(instant, loc);
+}
+
+/// Tenant wall-clock time for an instant (fields read as local; don't call `.toLocal()` on it).
+DateTime tenantLocal(DateTime instant, String? timeZone) {
+  final l = tz.TZDateTime.from(instant, _location(timeZone));
+  return DateTime(l.year, l.month, l.day, l.hour, l.minute, l.second);
+}
+
+/// Tenant-local calendar date (no time) for an instant; unknown zone → Africa/Cairo.
+DateTime tenantDate(DateTime instant, String? timeZone) {
+  final l = tenantLocal(instant, timeZone);
   return DateTime.utc(l.year, l.month, l.day);
 }
 
@@ -247,6 +255,9 @@ class TodayContext {
     required this.defaults,
     this.shift,
     this.timeZone,
+    this.nameAr,
+    this.nameEn,
+    this.serverOffset = Duration.zero,
   });
 
   final DateTime workDate;
@@ -256,6 +267,11 @@ class TodayContext {
   final GeofenceDefaults defaults;
   final ShiftInfo? shift;
   final String? timeZone;
+  final String? nameAr;
+  final String? nameEn;
+
+  /// Server clock minus phone clock — add to `DateTime.now()` for display times.
+  final Duration serverOffset;
 
   DayPhase get phase => dayPhase(events).phase;
   DateTime? get lastIn => dayPhase(events).lastIn;

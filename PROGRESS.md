@@ -719,3 +719,11 @@ Never edit old entries; add a new one.
 - **Checked live (read-only, seed employee):** tenant settings, employee + shift embed, `employee_sites`, `attendance_events`, `server_time` shapes match the parsers; RLS allows each read.
 - **Commands:** `flutter analyze` ✓; `flutter test` ✓ 134 (attendance 50: every code → `CheckError`, Postgrest 22023/42501/P0001, every message non-empty in both languages, receipt error, day mode incl. live hybrid schedule, assess, shift, day phase, Cairo/Riyadh dates, RPC params, idempotency key).
 - **Next:** M-16.
+
+## 2026-12-05 · M-16 · Home — inside-zone state
+
+- **Done:** `features/attendance/presentation/home/` — `HomePage` (Home tab route) per `Home.dc.html` state 1: greeting by tenant-local time + first name, date · shift line (name · 09:00 – 17:00, or flexible hours), notifications bell (→ `/notifications`), zone card (schematic map: street grid, site circle + marker; site name; chip), big navy check-in button with the server-corrected tenant time (ticks at the minute boundary) → `/check/verify?type=in`, and "فاضل N دقيقة على بداية الوردية" / "الوردية بدأت من N دقيقة" (Arabic plurals). Remote day (no circle, remote chip), field day, no-site, already checked in/out (placeholder until M-18), skeleton, error + retry, pull-to-refresh, offline banner. `todayProvider` (no auto-retry), `clockProvider`, `lastCheckProvider` (filled by Verify, M-19). `TodayContext` gains employee name + server offset; `tenantLocal()`. `/check/verify` route added (ComingSoon until M-19).
+- **Privacy (Q29):** Home never reads location — distance/accuracy/"موقعك" dot/inside chip come only from the check-in press's single reading (D7). The design shows them on open; logged as Q29 for the owner.
+- **Also:** `HrSkeletonPage` clips instead of overflowing on short screens; test helper loads Material Icons so goldens show icons; router tests use `homeOverrides()`.
+- **Commands:** `flutter analyze` ✓; `flutter test` ✓ 148 (Home 14: texts ar/en with the design's numbers 08:42 / 18 min, after-press distance + chip, button semantics + navigation to Verify, minute tick, shift started, remote, no site, checked in, error → retry, location providers never built; 4 goldens ar/en × light/dark). Not checked on the phone: it was disconnected.
+- **Next:** M-17.

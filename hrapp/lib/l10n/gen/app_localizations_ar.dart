@@ -340,4 +340,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkErrUnknown => 'التسجيل ما تمّش. جرّب تاني.';
+
+  @override
+  String homeGreetingMorning(String name) {
+    return 'صباح الخير يا $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'مساء الخير يا $name';
+  }
+
+  @override
+  String get homeNotifications => 'الإشعارات';
+
+  @override
+  String get homeZoneSection => 'موقعك بالنسبة لمقر الشركة';
+
+  @override
+  String get homeYou => 'موقعك';
+
+  @override
+  String get homeLocateOnPress => 'بنحدد موقعك بس لما تضغط تسجيل الحضور';
+
+  @override
+  String homeDistanceAccuracy(int meters, int accuracy) {
+    return 'على بعد $meters متر · دقة GPS ±$accuracy م';
+  }
+
+  @override
+  String get homeInside => 'داخل النطاق';
+
+  @override
+  String get homeOutside => 'خارج النطاق';
+
+  @override
+  String get homeRemoteDay => 'يوم شغل من البيت';
+
+  @override
+  String get homeRemoteHint => 'سجّل من أي مكان — الموقع بيتسجّل من غير نطاق';
+
+  @override
+  String get homeFieldDay => 'يوم ميداني';
+
+  @override
+  String get homeFieldHint => 'هتختار موقع الزيارة وإنت بتسجّل';
+
+  @override
+  String get homeNoSite => 'مفيش موقع شغل متحدد';
+
+  @override
+  String get homeNoSiteHint => 'كلّم الـ HR يحددلك موقع الشغل';
+
+  @override
+  String get homeTapToCheckIn => 'اضغط لتسجيل الحضور';
+
+  @override
+  String get homeCheckInNow => 'سجّل حضورك الآن';
+
+  @override
+  String homeMinutesToStart(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دقيقة',
+      few: '$n دقايق',
+      two: 'دقيقتين',
+      one: 'دقيقة',
+    );
+    return 'فاضل $_temp0 على بداية الوردية';
+  }
+
+  @override
+  String homeShiftStartedAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دقيقة',
+      few: '$n دقايق',
+      two: 'دقيقتين',
+      one: 'دقيقة',
+    );
+    return 'الوردية بدأت من $_temp0';
+  }
+
+  @override
+  String homeFlexibleShift(String hours) {
+    return 'وردية مرنة · $hours ساعات مطلوبة';
+  }
+
+  @override
+  String homeCheckedInAt(String time) {
+    return 'سجّلت حضور الساعة $time';
+  }
+
+  @override
+  String get homeDayDone => 'يومك خلص. نشوفك بكرة!';
 }

@@ -12,6 +12,7 @@ import 'package:hrapp/features/onboarding/consent_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
+import 'features/attendance/fake_attendance_repository.dart';
 
 const accepted = ConsentState.accepted;
 
@@ -57,6 +58,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         sessionOverride(session),
         consentRepoOverride(FakeConsentRepository()),
+        ...homeOverrides(),
       ],
     );
     addTearDown(container.dispose);
@@ -124,6 +126,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           sessionOverride(employeeSession),
           consentRepoOverride(FakeConsentRepository()),
+          ...homeOverrides(),
         ],
         child: const HrApp(),
       ),

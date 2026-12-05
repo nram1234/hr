@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -21,6 +24,7 @@ Future<void> pumpHr(
   ProviderContainer? container,
 }) async {
   GoogleFonts.config.allowRuntimeFetching = false;
+  await tester.runAsync(_loadIconFont);
   if (size != null) {
     tester.view.physicalSize = size * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
@@ -44,4 +48,18 @@ Future<void> pumpHr(
   await tester.pumpWidget(container == null ? app : UncontrolledProviderScope(container: container, child: app));
   await tester.runAsync(GoogleFonts.pendingFonts);
   await tester.pump();
+}
+
+var _iconFontLoaded = false;
+
+/// Material Icons from the Flutter SDK cache, so goldens show real icons instead of boxes.
+Future<void> _loadIconFont() async {
+  if (_iconFontLoaded) return;
+  _iconFontLoaded = true;
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root == null) return;
+  final f = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (!f.existsSync()) return;
+  final bytes = f.readAsBytesSync();
+  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(bytes)))).load();
 }

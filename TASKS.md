@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 12 | 0 | 0 | 23 |
+| 2 | Mobile MVP (M) | 35 | 13 | 0 | 0 | 22 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **99** | **0** | **2** | **83** |
+| **All** | | **184** | **100** | **0** | **2** | **82** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -112,7 +112,7 @@ Auth & onboarding
 - [x] M-10 · Auth data/domain: company code → `tenant_by_code`, sign in by email or phone, session persistence, JWT claims, device binding on first login · depends: M-05, M-08, A-26 · done when: unit tests (mocked repo) for success / wrong code / device needs approval · files: `lib/features/auth/`
 - [x] M-11 · Login screen (`Login.dc.html`): language switch, show/hide password, device-binding note, "needs HR approval" state, forgot password · depends: M-09, M-10 · done when: widget tests ar/en pass; matches design · files: `lib/features/auth/presentation/`
 - [x] M-12 · LocationConsent screen + `location_consents` repo + consent-version guard; OS permission only after accept; "مش دلوقتي" path · depends: M-11 · done when: widget test: OS prompt not requested before accept · files: `lib/features/onboarding/`
-- [ ] M-13 · Platform setup: iOS Info.plist + InfoPlist.strings (ar/en), CFBundleLocalizations, no background location; Android perms, no background location, minSdk ≥ 23; app label (Q9 placeholder); placeholder icon/splash · depends: M-01 · done when: `flutter build apk --debug` and `flutter build ios --no-codesign` succeed · files: `hrapp/ios/Runner/`, `hrapp/android/app/`
+- [x] M-13 · Platform setup: iOS Info.plist + InfoPlist.strings (ar/en), CFBundleLocalizations, no background location; Android perms, no background location, minSdk ≥ 23; app label (Q9 placeholder); placeholder icon/splash · depends: M-01 · done when: `flutter build apk --debug` and `flutter build ios --no-codesign` succeed · files: `hrapp/ios/Runner/`, `hrapp/android/app/`
 
 Attendance
 - [ ] M-14 · Location service: on-demand geolocator read (no stream), accuracy, `isMocked`; root/jailbreak signal (package needs owner OK) · depends: M-12 · done when: unit tests with fake geolocator · files: `lib/core/location/`

@@ -1,0 +1,11 @@
+{
+ "tenant_id": "17c23a4d-733a-e2d9-7e5a-214bb2f1d9c4",
+ "employee_id": "809ab492-7268-7039-f230-a3e3197bcff4",
+ "roles": [
+  "employee",
+  "project_manager",
+  "team_lead"
+ ],
+ "platform_admin": false,
+ "role": "authenticated"
+}

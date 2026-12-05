@@ -619,3 +619,10 @@ Never edit old entries; add a new one.
 - **Done:** Added the shifts tab (night/flexible schedules, weekday selection and validation) and leave policies tab (accrual tiers, carry-over, expiry and approval path), with Arabic/English copy and settings navigation. Added focused policy tests and Playwright coverage.
 - **Commands:** `npm run typecheck` ✓; `npm run lint -- --ignore-pattern .live.mjs` ✓ (the untracked `.live.mjs` is a temporary minified probe, excluded); `npm test` ✓ (24 files, 142 tests); `npm run build` ✓ (Vite reports an existing large-chunk warning).
 - **Next:** W-24.
+
+## 2026-12-05 · M-01 · Mobile packages + strict lints
+
+- **Context:** `/Volumes/work` still fails `git fsck` (54 errors, index unwritable) — work moved to a fresh clone at `~/work/hr` (internal disk); the owner's uncommitted design/theme/DECISIONS edits were copied over after checking each against the 06:02 backup.
+- **Done:** `hrapp/pubspec.yaml` — flutter_riverpod 3.3 + riverpod_annotation/generator 4, freezed 3 + freezed_annotation, json_serializable/json_annotation, go_router 17, supabase_flutter 2.18, geolocator 14, device_info_plus 13, flutter_secure_storage 11, connectivity_plus 7, permission_handler 13, drift 2.31 + drift_flutter + drift_dev, path_provider, flutter_map 8 + latlong2, intl 0.20, shared_preferences, flutter_localizations, build_runner (newest versions that resolve on Flutter 3.41 / Dart 3.11; exact versions in `pubspec.lock`). `analysis_options.yaml` = the Dashboard's strict set (strict-casts, strict-raw-types, generated files excluded, 15 extra lints).
+- **Commands:** `flutter pub get` ✓; `flutter analyze` ✓ no issues; `flutter test` ✓.
+- **Next:** M-02.

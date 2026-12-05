@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 36 | 16 | 0 | 0 | 20 |
-| **All** | | **184** | **76** | **0** | **2** | **106** |
+| 6 | React web (A-36…39 + W) | 36 | 21 | 0 | 0 | 15 |
+| **All** | | **184** | **81** | **0** | **2** | **101** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -274,11 +274,11 @@ Employee portal (first)
 
 HR dashboard (order of `Dashboard/PROMPT.md` phase 1)
 - [x] W-12 · Overview: navy hero "شغالين دلوقتي" (status bar + legend), KPI by status, "الحضور حسب الفرع" rows, alerts (incl. `web_unusual`), "مستني موافقتك", 14-day on-time vs late chart (Recharts + text summary), branch/department filters in the URL, Excel export (exceljs) · depends: W-05, A-38 · done when: matches `Overview.dc.html`; tests with the real `tenant_today` fixture; Playwright smoke · files: `web/src/features/overview/`
-- [ ] W-13 · Employees table: server-side search/sort/type segmented/department/branch/pagination 25/50/100 (URL state), today status, device column · depends: W-05 · done when: matches `Employees.dc.html`; tests · files: `web/src/features/employees/`
-- [ ] W-14 · Employee add/edit form (RHF + Zod: email or phone, work type, hybrid schedule, shift, manager, sites) + invite (function; graceful message while S-04 is blocked) · depends: W-13 · done when: validation tests; live create/update/delete probe as in D-12 · files: `web/src/features/employees/`
-- [ ] W-15 · Import from Excel (exceljs): template download → upload → `import_employees` dry run (row errors) → commit → invites · depends: W-14 · done when: parser tests (Arabic/English headers, dates, numbers); live dry run · files: `web/src/features/employees/import/`
-- [ ] W-16 · EmployeeProfile: header with live status, tabs overview / attendance (log: place · distance · method · **channel badge** · status, privacy note) / leaves · depends: W-13, A-36 · done when: matches `EmployeeProfile.dc.html`; tests · files: `web/src/features/employees/profile/`
-- [ ] W-17 · EmployeeProfile: projects / evaluations / audit tabs + edit + reset device / approve pending device (confirm, audited) · depends: W-16 · done when: tests · files: same
+- [x] W-13 · Employees table: server-side search/sort/type segmented/department/branch/pagination 25/50/100 (URL state), today status, device column · depends: W-05 · done when: matches `Employees.dc.html`; tests · files: `web/src/features/employees/`
+- [x] W-14 · Employee add/edit form (RHF + Zod: email or phone, work type, hybrid schedule, shift, manager, sites) + invite (function; graceful message while S-04 is blocked) · depends: W-13 · done when: validation tests; live create/update/delete probe as in D-12 · files: `web/src/features/employees/`
+- [x] W-15 · Import from Excel (exceljs): template download → upload → `import_employees` dry run (row errors) → commit → invites · depends: W-14 · done when: parser tests (Arabic/English headers, dates, numbers); live dry run · files: `web/src/features/employees/import/`
+- [x] W-16 · EmployeeProfile: header with live status, tabs overview / attendance (log: place · distance · method · **channel badge** · status, privacy note) / leaves · depends: W-13, A-36 · done when: matches `EmployeeProfile.dc.html`; tests · files: `web/src/features/employees/profile/`
+- [x] W-17 · EmployeeProfile: projects / evaluations / audit tabs + edit + reset device / approve pending device (confirm, audited) · depends: W-16 · done when: tests · files: same
 - [ ] W-18 · LiveAttendance: map (coral circles, points by result), navy live feed with coral times and "ويب" badge, Realtime (tenant + today, unsubscribe on leave), site picker · depends: W-05, A-36 · done when: matches `LiveAttendance.dc.html`; Realtime refresh test; live check that a web check-in appears with the badge · files: `web/src/features/attendance/`
 - [ ] W-19 · LiveAttendance tabs: monthly log, regularizations, exceptions with approve/reject + note · depends: W-18 · done when: tests · files: same
 - [ ] W-20 · HRLeaves requests: table, conflicts, bulk approve/reject (HR stage only) · depends: W-05 · done when: matches `HRLeaves.dc.html`; bulk tests · files: `web/src/features/leaves/`

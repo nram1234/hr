@@ -819,6 +819,8 @@ export type Database = {
           published_at: string | null
           created_at: string
           updated_at: string
+          calibrated_from: number | null
+          calibrated_by: string | null
         }
         Insert: {
           id?: string
@@ -832,6 +834,8 @@ export type Database = {
           published_at?: string | null
           created_at?: string
           updated_at?: string
+          calibrated_from?: number | null
+          calibrated_by?: string | null
         }
         Update: {
           id?: string
@@ -845,8 +849,17 @@ export type Database = {
           published_at?: string | null
           created_at?: string
           updated_at?: string
+          calibrated_from?: number | null
+          calibrated_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "evaluation_results_calibrated_by_fkey"
+            columns: ["tenant_id","calibrated_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
           {
             foreignKeyName: "evaluation_results_tenant_id_cycle_id_fkey"
             columns: ["tenant_id","cycle_id"]
@@ -2471,6 +2484,8 @@ export type Database = {
       }
     }
     Functions: {
+      advance_evaluation_cycle:
+        { Args: { p_cycle: string | null }; Returns: Database["public"]["Enums"]["cycle_stage"] }
       approve_device_change:
         { Args: { p_device: string | null; p_approve: boolean | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["devices"]["Row"] }
       attendance_check:
@@ -2485,6 +2500,8 @@ export type Database = {
         { Args: never; Returns: string }
       bind_device:
         { Args: { p_device_hash: string | null; p_platform: string | null; p_model?: string | null; p_os_version?: string | null; p_app_version?: string | null }; Returns: Json }
+      calibrate_result:
+        { Args: { p_cycle: string | null; p_employee: string | null; p_final_total: number | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["evaluation_results"]["Row"] }
       cancel_leave_request:
         { Args: { p_request: string | null }; Returns: Database["public"]["Tables"]["leave_requests"]["Row"] }
       decide_attendance_exception:
@@ -2495,6 +2512,10 @@ export type Database = {
         { Args: { p_request: string | null; p_approve: boolean | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["regularization_requests"]["Row"] }
       decide_timesheets:
         { Args: { p_entries: string[] | null; p_approve: boolean | null; p_note?: string | null }; Returns: Json }
+      evaluation_cycle_people:
+        { Args: { p_cycle: string | null }; Returns: ({ employee_id: string | null; full_name_ar: string | null; full_name_en: string | null; department_ar: string | null; department_en: string | null; manager_name_ar: string | null; manager_name_en: string | null; self_total: number | null; manager_total: number | null; final_total: number | null; calibrated_from: number | null; band: string | null; published: boolean | null })[] }
+      evaluation_cycle_progress:
+        { Args: { p_cycle: string | null }; Returns: Json }
       has_any_role:
         { Args: { roles: string[] | null }; Returns: boolean }
       has_role:
@@ -2517,10 +2538,16 @@ export type Database = {
         { Args: never; Returns: boolean }
       leave_request_preview:
         { Args: { p_type: string | null; p_start: string | null; p_end: string | null; p_half_day?: boolean | null }; Returns: Json }
+      open_evaluation_cycle:
+        { Args: { p_type: Database["public"]["Enums"]["cycle_type"] | null; p_period_start: string | null; p_period_end: string | null; p_name?: string | null; p_deadlines?: Json | null; p_project?: string | null }; Returns: Json }
       pending_approvals:
         { Args: never; Returns: Json }
       project_summary:
         { Args: { p_month?: string | null }; Returns: ({ id: string | null; name: string | null; client_name: string | null; status: string | null; start_date: string | null; end_date: string | null; hours_budget: number | null; manager_id: string | null; manager_name_ar: string | null; manager_name_en: string | null; members: number | null; logged_hours: number | null; approved_hours: number | null; submitted_hours: number | null; month_hours: number | null; health: string | null })[] }
+      publish_evaluation_cycle:
+        { Args: { p_cycle: string | null }; Returns: number }
+      remind_evaluators:
+        { Args: { p_cycle: string | null; p_manager?: string | null }; Returns: number }
       reset_device_binding:
         { Args: { p_employee: string | null }; Returns: number }
       sa_change_plan:
@@ -2543,6 +2570,8 @@ export type Database = {
         { Args: { p_name: string | null }; Returns: string }
       storage_tenant:
         { Args: { p_name: string | null }; Returns: string }
+      submit_evaluation:
+        { Args: { p_evaluation: string | null; p_scores: Json | null; p_notes?: string | null; p_development_plan?: string | null }; Returns: Json }
       submit_leave_request:
         { Args: { p_type: string | null; p_start: string | null; p_end: string | null; p_half_day?: boolean | null; p_half_day_part?: string | null; p_reason?: string | null; p_attachment_path?: string | null }; Returns: Database["public"]["Tables"]["leave_requests"]["Row"] }
       submit_regularization:

@@ -751,3 +751,9 @@ Never edit old entries; add a new one.
 - **Also:** `15_super_admin.test.sql` fixture inserted notifications for every employee in the DB — the seed has an employee without an account (`user_id` null) → scoped to the test tenant.
 - **Commands:** `db.mjs migrate` ✓; `db.mjs test` → 32/32 files ✓ (32_projects_timesheets 17, allowlist updated).
 - **Next:** B-02.
+
+## 2026-12-06 · B-02 · Evaluations backend
+
+- **Done:** migration `20261206000033_evaluation_flow.sql` (hosted DB) — `open_evaluation_cycle` (weights snapshot, self + manager forms; project cycles use members + PM), `advance_evaluation_cycle` (self → manager → calibration computes draft results; published → closed), `submit_evaluation` (1..5 per manual criterion; automatic discipline from attendance and projects from approved timesheets vs attended hours; groups without data drop out and weights rescale; weighted total + breakdown), `calibrate_result` (keeps `calibrated_from`, new columns `calibrated_from/calibrated_by` on `evaluation_results`), `publish_evaluation_cycle` (+ `evaluation_published` notifications), `remind_evaluators`, `evaluation_cycle_progress` (stepper counts, distribution, managers' progress, overdue), `evaluation_cycle_people` (calibration table). BACKEND_API "Evaluations flow"; web types regenerated.
+- **Commands:** `db.mjs migrate` ✓; `db.mjs test` → 33/33 files, 593 assertions ✓ (33_evaluation_flow 25: HR-only open, forms per participant, one cycle per period, weights snapshot, incomplete/invalid scores, evaluator-only, totals 79.00 and 67.50 (rescaled), auto scores 3/5, final once submitted, employee can't see the manager's form, executive progress read-only, other tenant, stages, calibration, unpublished hidden, publish, own vs team results, notifications).
+- **Next:** B-03.

@@ -801,3 +801,8 @@ Never edit old entries; add a new one.
 - **Hardening (migration 036):** the evaluator's column grant on `evaluations` included `total`, `status`, `submitted_at`, so a draft could be marked submitted with any total through PostgREST. Now only `scores, notes, development_plan` are granted; submission goes through `submit_evaluation`. pgTAP `33` → 27 (draft save still works; status/total can't be set directly). Applied to the hosted DB.
 - **Commands:** `db.mjs test 33` ✓ 27/27; `typecheck` ✓; `eslint src e2e scripts` ✓; `vitest` ✓ 172 (portal 5: logic, timesheet insert args + locked cells, rejected note + invalid hours + submit RPC, self form auto/missing/submit RPC + result breakdown, payslips); `build` ✓.
 - **Next:** W-35 (sync, deploy).
+
+## 2026-12-06 · W-35 · Wrap: e2e smoke, docs, sync, redeploy
+
+- **Done:** `e2e/step7.spec.ts` against the hosted backend: HR projects / evaluations / reports / payroll load with data; employee timesheet / evaluation / payslips load and `/hr/payroll` redirects away. README: page list + salary visibility per role. Synced `hr-web`, new Vercel deploy, Supabase Auth allow-list updated.
+- **Commands:** `playwright` 38 ✓, 1 skipped, 2 ✘ — `checkin.spec` "inside the zone" / "outside the zone" fail only because today (Sunday) is Ahmed's remote day in the seed, so there's no geofence; this is unrelated to Step 7 (check-in code untouched) and should be made day-independent later. (A stale `vite preview` from `hr-web` on :4173 was serving an old build at first; it was stopped.)

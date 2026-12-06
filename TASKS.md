@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 42 | 29 | 0 | 0 | 13 |
-| **All** | | **190** | **107** | **0** | **2** | **81** |
+| 6 | React web (A-36…39 + W) | 42 | 30 | 0 | 0 | 12 |
+| **All** | | **190** | **108** | **0** | **2** | **80** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -286,7 +286,7 @@ HR dashboard (order of `Dashboard/PROMPT.md` phase 1)
 - [x] W-22 · Settings shell + sites & geofences editor (list + map, drag centre, radius 50–300, coordinates, methods, out-of-zone policy, accuracy limit) · depends: W-05 · done when: matches `Settings.dc.html`; live update probe (reverted) · files: `web/src/features/settings/`
 - [x] W-23 · Settings: shifts (night/flexible) + leave policies (accrual tiers, carry-over, expiry, approval path) · depends: W-22 · done when: tests · files: same
 - [ ] W-24 · Settings: roles & permissions, anti-cheat (**web check-in on/off + web accuracy limit**), company profile, audit log (read-only, filterable) · depends: W-22, A-36 · done when: tests; live settings probe (reverted) · files: same
-- [ ] W-25 · Reports (MVP): monthly attendance (+ web days column), lateness & absence, leave balances; filters in the URL; Excel export · depends: W-05, A-38 · done when: matches `Reports.dc.html`; builder unit tests; xlsx round-trip test · files: `web/src/features/reports/`
+- [x] W-25 · Reports (MVP): monthly attendance (+ web days column), lateness & absence, leave balances; filters in the URL; Excel export · depends: W-05, A-38 · done when: matches `Reports.dc.html`; builder unit tests; xlsx round-trip test · files: `web/src/features/reports/`
 - [ ] W-26 · Super Admin: tenants (KPIs, table, seats bar, status filter), tenant detail (usage, counts, support grants, suspend/activate, change plan), create tenant + admin invite · depends: W-05 · done when: matches `Tenants.dc.html`; no employee data shown; tests with the real fixture · files: `web/src/features/super_admin/`
 
 Wrap, integration, later phases

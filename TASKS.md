@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 42 | 31 | 0 | 0 | 11 |
-| **All** | | **190** | **109** | **0** | **2** | **79** |
+| 6 | React web (A-36…39 + W) | 42 | 32 | 0 | 0 | 10 |
+| **All** | | **190** | **110** | **0** | **2** | **78** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -309,5 +309,5 @@ Owner asked (6 Dec 2026) to finish these web modules now, add **salaries** with 
 - [ ] W-31 · HREvaluations (web): cycle stepper, open cycle, criteria & weights, distribution, managers' progress, calibration, publish · depends: B-02 · done when: matches `HREvaluations.dc.html`; tests · files: `web/src/features/evaluations/`
 - [ ] W-25 · (moved here) Reports: the seven reports of `Reports.dc.html`, filters in the URL, Excel export, insight line · depends: B-04 · done when: matches `Reports.dc.html`; builder + xlsx tests · files: `web/src/features/reports/`
 - [x] W-33 · Salaries (web, HR): compensation per employee (history), payroll run of the month (generate, adjust, approve, publish, Excel), executive view = department totals only · depends: B-03 · done when: tests incl. role gating · files: `web/src/features/payroll/`
-- [ ] W-34 · Employee & manager portal (`/me`): my projects + timesheet (timer-free weekly entry, submit), my evaluation (self-assessment + published result), my payslips; managers: team timesheets to review + rate my team · depends: B-01…B-03 · done when: tests; nav per role · files: `web/src/features/me/`
+- [x] W-34 · Employee & manager portal (`/me`): my projects + timesheet (timer-free weekly entry, submit), my evaluation (self-assessment + published result), my payslips; managers: team timesheets to review + rate my team · depends: B-01…B-03 · done when: tests; nav per role · files: `web/src/features/me/`
 - [ ] W-35 · Wrap: e2e smoke of the new pages, BACKEND_API/README, sync `hr-web`, redeploy · depends: W-25, W-30, W-31, W-33, W-34 · done when: build + tests green; site updated

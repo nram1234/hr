@@ -1,7 +1,7 @@
 -- B-02 · Evaluation flow: open (forms per participant), submit with auto scores + weighted total, visibility of
 -- forms and results, stages, calibration, publish (+ notifications), progress for HR / executive.
 begin;
-select plan(25);
+select plan(27);
 
 create temp table ids (k text primary key, v uuid);
 grant select on ids to authenticated;
@@ -82,6 +82,13 @@ select is((public.submit_evaluation(pg_temp.id('f_dev2_mgr'), jsonb_build_object
 select tests.clear_authentication(); select tests.authenticate_as(pg_temp.id('dev'));
 select is((select count(*)::int from public.evaluations where employee_id = pg_temp.id('dev') and kind = 'manager'), 0,
   'the employee does not see the manager''s form');                                                                   -- 13
+
+-- drafts via PostgREST, submission only via the RPC
+select tests.clear_authentication(); select tests.authenticate_as(pg_temp.id('dev'));
+select lives_ok(format($$ update public.evaluations set scores = jsonb_build_object(%L, 4), notes = 'مسودة' where id = %L $$,
+  pg_temp.id('c_kpi'), pg_temp.id('f_dev_self')), 'the evaluator saves a draft');                                    -- 26
+select throws_ok(format($$ update public.evaluations set status = 'submitted', total = 100 where id = %L $$, pg_temp.id('f_dev_self')),
+  '42501', null, 'status / total can''t be set directly');                                                           -- 27
 
 -- progress
 select tests.clear_authentication(); select tests.authenticate_as(pg_temp.id('exec'));

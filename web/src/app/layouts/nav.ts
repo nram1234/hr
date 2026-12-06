@@ -44,5 +44,8 @@ export const ME_NAV: NavItem[] = [
   { to: '/me', key: 'webNavCheckIn', icon: Clock, end: true },
   { to: '/me/attendance', key: 'webNavMyLog', icon: ListChecks },
   { to: '/me/leaves', key: 'navLeaves', icon: CalendarDays },
+  { to: '/me/timesheet', key: 'meNavTimesheet', icon: Briefcase },
+  { to: '/me/evaluation', key: 'meNavEvaluation', icon: Star },
+  { to: '/me/payslips', key: 'meNavPayslips', icon: Wallet },
   { to: '/me/notifications', key: 'webNavNotifications', icon: Bell, badge: 'notifications' },
 ]

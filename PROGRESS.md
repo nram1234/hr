@@ -770,3 +770,9 @@ Never edit old entries; add a new one.
 - **Also:** `17_tenant_isolation` fixture gains rows for the B-03 salary tables (its generic "every tenant table has a tenant-B row" check failed after B-03 — the B-03 entry only ran 34 + 28).
 - **Commands:** `db.mjs migrate` ✓; `db.mjs test` → 35/35 files ✓ (35_reports 14).
 - **Next:** W-30.
+
+## 2026-12-06 · W-30 · HRProjects + timesheets (web)
+
+- **Done:** `/hr/projects` per `HRProjects.dc.html` — month switcher (URL `?month=`), KPIs (active projects + at risk, utilization vs 80 % target, project hours of the month vs attendance hours, pending timesheet weeks + older than a week), projects table (client, team size, hours vs budget bar coloured by health, due date / "اتأخر N أيام" / ongoing, health chip — dot + word), utilization by department (meters), timesheet review card (submitted entries grouped per employee × week; dialog with per-entry selection, approve / reject with a required reason → `decide_timesheets`, skipped count reported). Project dialog: create/edit (HR, or the PM for own projects), members (add with role + allocation, edit allocation, end membership keeping history), tasks (add, assignee from members, status). Executive: read-only (no create, review view-only). Shared `useDirectory()`; new strings in `locales/work.{ar,en}.json` (+ parity test).
+- **Commands:** `typecheck` ✓; `eslint src e2e scripts` ✓ (`npm run lint` still trips on the owner's corrupted untracked `.live.mjs`, not touched); `vitest` ✓ 152 (projects 6: logic, HR view with numbers, review approve/reject-needs-reason, create project → insert with tenant → members tab, executive read-only, English); `build` ✓.
+- **Next:** W-31.

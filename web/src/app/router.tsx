@@ -69,7 +69,7 @@ export const routes: RouteObject[] = [
           { path: 'employees/:id', ...page(() => import('@/features/employees/profile/EmployeeProfilePage')) },
           { path: 'attendance', ...page(() => import('@/features/attendance/LiveAttendancePage')) },
           { path: 'leaves', ...page(() => import('@/features/leaves/HrLeavesPage')) },
-          { path: 'projects', ...soon('navProjects') },
+          { path: 'projects', ...page(() => import('@/features/projects/HrProjectsPage')) },
           { path: 'evaluations', ...soon('navEvaluations') },
           { path: 'reports', ...soon('navReports') },
           { path: 'settings', ...page(() => import('@/features/settings/SettingsPage')) },

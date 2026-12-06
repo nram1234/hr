@@ -806,3 +806,8 @@ Never edit old entries; add a new one.
 
 - **Done:** `e2e/step7.spec.ts` against the hosted backend: HR projects / evaluations / reports / payroll load with data; employee timesheet / evaluation / payslips load and `/hr/payroll` redirects away. README: page list + salary visibility per role. Synced `hr-web`, new Vercel deploy, Supabase Auth allow-list updated.
 - **Commands:** `playwright` 38 ✓, 1 skipped, 2 ✘ — `checkin.spec` "inside the zone" / "outside the zone" fail only because today (Sunday) is Ahmed's remote day in the seed, so there's no geofence; this is unrelated to Step 7 (check-in code untouched) and should be made day-independent later. (A stale `vite preview` from `hr-web` on :4173 was serving an old build at first; it was stopped.)
+
+## 2026-12-06 · Settings: remove placeholder tabs (owner request)
+
+- **Done:** removed the criteria, roles, anti_cheat, audit and company tabs (all "قريبًا" placeholders) from `/hr/settings`. Settings now has sites, shifts, leave policies; an old `?tab=` value falls back to sites. W-24 is marked as dropped in TASKS. The evaluation criteria are still edited from the formula card on `/hr/evaluations`.
+- **Commands:** `typecheck` ✓; `eslint src e2e scripts` ✓; `vitest` ✓ 172; `build` ✓. Synced `hr-web` and redeployed.

@@ -127,5 +127,20 @@
   "homeShiftStartedAgo": "Your shift started {n, plural, =1{1 minute} other{{n} minutes}} ago",
   "homeFlexibleShift": "Flexible shift · {hours} h required",
   "homeCheckedInAt": "Checked in at {time}",
-  "homeDayDone": "Your day is done. See you tomorrow!"
+  "homeDayDone": "Your day is done. See you tomorrow!",
+  "homeUnavailable": "Not available now",
+  "homeDistanceFromCentre": "{meters} m from the centre of the zone",
+  "homeOutsideAlert": "You're {meters} m from the site. Get within {radius} m to check in, or request an exception.",
+  "homeOutsideAlertReject": "You're {meters} m from the site. Get within {radius} m to check in — your company doesn't allow check-in from outside the zone.",
+  "homeRequestException": "Request an exception",
+  "homeRecheck": "Update my location",
+  "exceptionTitle": "Exception request",
+  "exceptionBody": "Write why you're checking in from outside the zone. We'll record your current location and send the request to your direct manager to approve or reject.",
+  "exceptionReasonLabel": "Reason",
+  "exceptionReasonRequired": "Write a reason (at least 5 characters).",
+  "exceptionQuickClient": "Client visit",
+  "exceptionQuickOtherSite": "Working at another site",
+  "exceptionQuickGps": "GPS is inaccurate",
+  "exceptionSend": "Send request",
+  "exceptionSent": "Your request was sent to your manager. You'll get a notification with the decision."
 }

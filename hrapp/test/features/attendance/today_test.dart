@@ -1,10 +1,12 @@
 import 'dart:math';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hrapp/core/device/device_identity.dart';
 import 'package:hrapp/core/location/location_service.dart';
 import 'package:hrapp/features/attendance/data/attendance_repository.dart';
 import 'package:hrapp/features/attendance/domain/today.dart';
+import 'package:hrapp/features/attendance/presentation/home/home_page.dart';
 
 void main() {
   group('dayMode (mirrors employee_day_mode)', () {
@@ -179,6 +181,29 @@ void main() {
       final k = newIdempotencyKey(Random(1));
       expect(k, matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')));
       expect(newIdempotencyKey(), isNot(newIdempotencyKey()));
+    });
+  });
+
+  group('ZoneMapGeometry', () {
+    const size = Size(350, 186);
+    test('no reading → full circle', () {
+      final g = ZoneMapGeometry.fit(size, null);
+      expect(g.radius, 74);
+      expect(g.you, isNull);
+    });
+    test('inside reading keeps the 74 px scale', () {
+      final g = ZoneMapGeometry.fit(size, const Offset(0, -.42));
+      expect(g.radius, 74);
+      expect(g.you!.dy, closeTo(93 - .42 * 74, .01));
+    });
+    test('far reading north: circle shrinks, dot stays in the map and outside the circle', () {
+      final g = ZoneMapGeometry.fit(size, const Offset(0, -3.8));
+      expect(g.you!.dy, greaterThanOrEqualTo(22));
+      expect((g.you! - g.centre).distance, greaterThan(g.radius));
+      expect(g.radius, lessThan(74));
+    });
+    test('very far reading: circle floor 12 px', () {
+      expect(ZoneMapGeometry.fit(size, const Offset(50, 0)).radius, 12);
     });
   });
 }

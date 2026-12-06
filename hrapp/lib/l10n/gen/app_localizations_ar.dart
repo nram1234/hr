@@ -436,4 +436,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeDayDone => 'يومك خلص. نشوفك بكرة!';
+
+  @override
+  String get homeUnavailable => 'غير متاح الآن';
+
+  @override
+  String homeDistanceFromCentre(int meters) {
+    return 'على بعد $meters متر من مركز الدائرة';
+  }
+
+  @override
+  String homeOutsideAlert(int meters, int radius) {
+    return 'إنت على بعد $meters متر من المقر. قرّب لحد $radius متر عشان الحضور يتفعّل، أو اطلب تسجيل استثنائي.';
+  }
+
+  @override
+  String homeOutsideAlertReject(int meters, int radius) {
+    return 'إنت على بعد $meters متر من المقر. قرّب لحد $radius متر عشان الحضور يتفعّل — الشركة مش بتسمح بالتسجيل من بره النطاق.';
+  }
+
+  @override
+  String get homeRequestException => 'اطلب تسجيلًا استثنائيًا';
+
+  @override
+  String get homeRecheck => 'حدّث موقعي';
+
+  @override
+  String get exceptionTitle => 'طلب تسجيل استثنائي';
+
+  @override
+  String get exceptionBody =>
+      'اكتب سبب التسجيل من بره النطاق. هنسجّل موقعك الحالي، والطلب هيروح لمديرك المباشر يوافق أو يرفض.';
+
+  @override
+  String get exceptionReasonLabel => 'السبب';
+
+  @override
+  String get exceptionReasonRequired => 'اكتب السبب (5 حروف على الأقل).';
+
+  @override
+  String get exceptionQuickClient => 'زيارة عميل';
+
+  @override
+  String get exceptionQuickOtherSite => 'شغل في موقع تاني';
+
+  @override
+  String get exceptionQuickGps => 'الـ GPS مش مظبوط';
+
+  @override
+  String get exceptionSend => 'ابعت الطلب';
+
+  @override
+  String get exceptionSent => 'اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.';
 }

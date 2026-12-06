@@ -3,6 +3,10 @@ import 'dart:math' as math;
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/models/enums.dart';
+
+export '../../../core/models/enums.dart' show OutOfZonePolicy;
+
 /// Pure helpers for the Home check-in card. Display only — `attendance_check` decides on the server.
 
 enum DayMode { office, remote, field }
@@ -34,12 +38,8 @@ double distanceM(double lat1, double lng1, double lat2, double lng2) {
   return 2 * r * math.asin(math.sqrt(h));
 }
 
-enum OutOfZonePolicy {
-  exception,
-  reject;
-
-  static OutOfZonePolicy parse(Object? v) => v == 'reject' ? reject : exception;
-}
+/// `out_of_zone_policy` text → enum; anything but `reject` is `exception` (the default).
+OutOfZonePolicy parsePolicy(Object? v) => v == 'reject' ? OutOfZonePolicy.reject : OutOfZonePolicy.exception;
 
 /// A geofence circle from `site_list`.
 class WorkSite {
@@ -62,7 +62,7 @@ class WorkSite {
     lng: (r['lng'] as num).toDouble(),
     radiusM: (r['radius_m'] as num).toDouble(),
     accuracyLimitM: (r['accuracy_limit_m'] as num?)?.toDouble(),
-    policy: r['out_of_zone_policy'] == null ? null : OutOfZonePolicy.parse(r['out_of_zone_policy']),
+    policy: r['out_of_zone_policy'] == null ? null : parsePolicy(r['out_of_zone_policy']),
   );
 
   final String id;
@@ -87,7 +87,7 @@ class GeofenceDefaults {
     final g = s?['geofence'] as Map<String, dynamic>?;
     return GeofenceDefaults(
       accuracyLimitM: (g?['accuracy_limit_m'] as num?)?.toDouble() ?? 50,
-      policy: OutOfZonePolicy.parse(g?['out_of_zone_policy']),
+      policy: parsePolicy(g?['out_of_zone_policy']),
       offlineWindowHours: (s?['offline_window_hours'] as num?)?.toInt() ?? 12,
     );
   }

@@ -421,4 +421,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDayDone => 'Your day is done. See you tomorrow!';
+
+  @override
+  String get homeUnavailable => 'Not available now';
+
+  @override
+  String homeDistanceFromCentre(int meters) {
+    return '$meters m from the centre of the zone';
+  }
+
+  @override
+  String homeOutsideAlert(int meters, int radius) {
+    return 'You\'re $meters m from the site. Get within $radius m to check in, or request an exception.';
+  }
+
+  @override
+  String homeOutsideAlertReject(int meters, int radius) {
+    return 'You\'re $meters m from the site. Get within $radius m to check in — your company doesn\'t allow check-in from outside the zone.';
+  }
+
+  @override
+  String get homeRequestException => 'Request an exception';
+
+  @override
+  String get homeRecheck => 'Update my location';
+
+  @override
+  String get exceptionTitle => 'Exception request';
+
+  @override
+  String get exceptionBody =>
+      'Write why you\'re checking in from outside the zone. We\'ll record your current location and send the request to your direct manager to approve or reject.';
+
+  @override
+  String get exceptionReasonLabel => 'Reason';
+
+  @override
+  String get exceptionReasonRequired => 'Write a reason (at least 5 characters).';
+
+  @override
+  String get exceptionQuickClient => 'Client visit';
+
+  @override
+  String get exceptionQuickOtherSite => 'Working at another site';
+
+  @override
+  String get exceptionQuickGps => 'GPS is inaccurate';
+
+  @override
+  String get exceptionSend => 'Send request';
+
+  @override
+  String get exceptionSent => 'Your request was sent to your manager. You\'ll get a notification with the decision.';
 }

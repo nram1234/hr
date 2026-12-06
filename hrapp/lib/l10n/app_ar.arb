@@ -200,5 +200,47 @@
       }
     }
   },
-  "homeDayDone": "يومك خلص. نشوفك بكرة!"
+  "homeDayDone": "يومك خلص. نشوفك بكرة!",
+  "homeUnavailable": "غير متاح الآن",
+  "homeDistanceFromCentre": "على بعد {meters} متر من مركز الدائرة",
+  "@homeDistanceFromCentre": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOutsideAlert": "إنت على بعد {meters} متر من المقر. قرّب لحد {radius} متر عشان الحضور يتفعّل، أو اطلب تسجيل استثنائي.",
+  "@homeOutsideAlert": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "radius": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOutsideAlertReject": "إنت على بعد {meters} متر من المقر. قرّب لحد {radius} متر عشان الحضور يتفعّل — الشركة مش بتسمح بالتسجيل من بره النطاق.",
+  "@homeOutsideAlertReject": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "radius": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRequestException": "اطلب تسجيلًا استثنائيًا",
+  "homeRecheck": "حدّث موقعي",
+  "exceptionTitle": "طلب تسجيل استثنائي",
+  "exceptionBody": "اكتب سبب التسجيل من بره النطاق. هنسجّل موقعك الحالي، والطلب هيروح لمديرك المباشر يوافق أو يرفض.",
+  "exceptionReasonLabel": "السبب",
+  "exceptionReasonRequired": "اكتب السبب (5 حروف على الأقل).",
+  "exceptionQuickClient": "زيارة عميل",
+  "exceptionQuickOtherSite": "شغل في موقع تاني",
+  "exceptionQuickGps": "الـ GPS مش مظبوط",
+  "exceptionSend": "ابعت الطلب",
+  "exceptionSent": "اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار."
 }

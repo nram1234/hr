@@ -62,7 +62,7 @@ void main() {
     testWidgets('greeting, date + shift, live time, minutes to start', (t) async {
       await _pump(t, FakeAttendanceRepository());
       expect(find.text('صباح الخير يا أحمد'), findsOneWidget);
-      expect(find.text('الخميس 3 ديسمبر · وردية الصباح · 09:00\u00A0–\u00A017:00'), findsOneWidget);
+      expect(find.text('الخميس 3 ديسمبر · وردية الصباح · 09:00\u00A0\u2060–\u2060\u00A017:00'), findsOneWidget);
       expect(find.text('08:42'), findsOneWidget);
       expect(find.text('اضغط لتسجيل الحضور'), findsOneWidget);
       expect(find.text('فاضل 18 دقيقة على بداية الوردية'), findsOneWidget);

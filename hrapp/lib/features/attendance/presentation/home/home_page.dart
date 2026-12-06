@@ -11,6 +11,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/today.dart';
 import 'home_providers.dart';
+import 'outside_zone.dart';
 
 /// Home tab (`Home.dc.html`). Never reads location: the big button opens Verify, which reads it once (D7).
 class HomePage extends ConsumerWidget {
@@ -105,7 +106,13 @@ class _HomeBody extends StatelessWidget {
                 const SizedBox(height: HrSpace.s20),
                 Expanded(
                   child: switch (today.phase) {
-                    DayPhase.notCheckedIn => _CheckInAction(today: today, now: now),
+                    DayPhase.notCheckedIn => Consumer(
+                      builder: (context, ref, _) => switch (ref.watch(lastCheckProvider)) {
+                        LastCheck(assessment: Assessment(inside: false) && final a) when today.mode != DayMode.remote =>
+                          OutsideZoneAction(today: today, now: now, assessment: a),
+                        _ => _CheckInAction(today: today, now: now),
+                      },
+                    ),
                     // Working state (timer, check-out) — M-18.
                     DayPhase.checkedIn => _Note(text: context.l10n.homeCheckedInAt(Fmt.time(today.lastIn))),
                     DayPhase.checkedOut => _Note(text: context.l10n.homeDayDone),
@@ -139,7 +146,7 @@ class _Header extends StatelessWidget {
       null => null,
       ShiftInfo(flexible: true) => l.homeFlexibleShift(Fmt.number((shift.requiredMinutes ?? 480) / 60, decimals: 1)),
       ShiftInfo(start: final s?, end: final e?) =>
-        '${Fmt.westernDigits(lang == 'en' ? shift.nameEn ?? shift.nameAr : shift.nameAr)} · ${_hhmm(s)}\u00A0–\u00A0${_hhmm(e)}',
+        '${Fmt.westernDigits(lang == 'en' ? shift.nameEn ?? shift.nameAr : shift.nameAr)} · ${hhmm(s)}\u00A0\u2060–\u2060\u00A0${hhmm(e)}',
       _ => Fmt.westernDigits(lang == 'en' ? shift.nameEn ?? shift.nameAr : shift.nameAr),
     };
     return Row(
@@ -184,7 +191,8 @@ class _Header extends StatelessWidget {
   }
 }
 
-String _hhmm(int minutes) =>
+/// `HH:mm` for minutes after midnight.
+String hhmm(int minutes) =>
     '${(minutes ~/ 60 % 24).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
 
 class _ZoneCard extends ConsumerWidget {
@@ -208,6 +216,8 @@ class _ZoneCard extends ConsumerWidget {
         context.isArabic ? site.nameAr : site.nameEn ?? site.nameAr,
         last == null
             ? l.homeLocateOnPress
+            : last.assessment.inside == false
+            ? l.homeDistanceFromCentre(last.assessment.distanceM ?? 0)
             : l.homeDistanceAccuracy(last.assessment.distanceM ?? 0, last.fix.accuracyM.round()),
         switch (last?.assessment.inside) {
           true => HrStatusChip(label: l.homeInside, tone: HrTone.ok),
@@ -233,19 +243,33 @@ class _ZoneCard extends ConsumerWidget {
             ExcludeSemantics(
               child: SizedBox(
                 height: 186,
-                child: CustomPaint(
-                  painter: _ZoneMapPainter(
-                    colors: c,
-                    showCircle: !remote && site != null,
-                    you: remote || site == null || last == null ? null : _youOffset(last, site),
-                    youColor: last?.assessment.inside == false ? c.absent : c.present,
-                  ),
-                  child: last == null || remote || site == null
-                      ? null
-                      : Align(
-                          alignment: const Alignment(0.42, -0.62),
-                          child: _MapTag(label: l.homeYou),
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final you = remote || site == null || last == null ? null : _youOffset(last, site);
+                    final geo = ZoneMapGeometry.fit(box.biggest, you);
+                    return Stack(
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _ZoneMapPainter(
+                              colors: c,
+                              geometry: geo,
+                              showCircle: !remote && site != null,
+                              youColor: last?.assessment.inside == false ? c.absent : c.present,
+                            ),
+                          ),
                         ),
+                        // Tag beside the dot, on the side with room (map space is physical, not mirrored).
+                        if (geo.you case final p?)
+                          Positioned(
+                            top: (p.dy - 13).clamp(4, box.maxHeight - 30),
+                            left: p.dx <= box.maxWidth * .6 ? p.dx + 22 : null,
+                            right: p.dx > box.maxWidth * .6 ? box.maxWidth - p.dx + 22 : null,
+                            child: _MapTag(label: l.homeYou),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -314,16 +338,43 @@ class _MapTag extends StatelessWidget {
   }
 }
 
+/// Where the circle and the reading go on the schematic map. Scale: the circle is 74 px; when the reading is
+/// further than fits, the circle shrinks (min 12 px) so the dot keeps its true direction and stays outside.
+class ZoneMapGeometry {
+  const ZoneMapGeometry({required this.centre, required this.radius, this.you});
+
+  /// [you] = reading offset from the site centre in site radii (east +x, north −y).
+  factory ZoneMapGeometry.fit(Size size, Offset? you) {
+    final centre = size.center(Offset.zero);
+    const full = 74.0;
+    if (you == null) return ZoneMapGeometry(centre: centre, radius: full);
+    const margin = 22.0;
+    final d = you.distance;
+    var scale = full;
+    if (d > 0) {
+      // Largest px-per-radius that keeps the dot inside the map along its direction.
+      final ux = you.dx / d;
+      final uy = you.dy / d;
+      final tx = ux == 0 ? double.infinity : (size.width / 2 - margin) / ux.abs();
+      final ty = uy == 0 ? double.infinity : (size.height / 2 - margin) / uy.abs();
+      scale = math.max(12, math.min(full, math.min(tx, ty) / d));
+    }
+    return ZoneMapGeometry(centre: centre, radius: scale, you: centre + you * scale);
+  }
+
+  final Offset centre;
+  final double radius;
+  final Offset? you;
+}
+
 /// Schematic map (no tiles): street grid, the site circle and, after a press, where the reading was.
 class _ZoneMapPainter extends CustomPainter {
-  _ZoneMapPainter({required this.colors, required this.showCircle, required this.you, required this.youColor});
+  _ZoneMapPainter({required this.colors, required this.geometry, required this.showCircle, required this.youColor});
 
   final HrColors colors;
+  final ZoneMapGeometry geometry;
   final bool showCircle;
-  final Offset? you;
   final Color youColor;
-
-  static const _radius = 74.0;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -335,13 +386,13 @@ class _ZoneMapPainter extends CustomPainter {
     for (var y = 0.0; y < size.height; y += 62) {
       canvas.drawRect(Rect.fromLTWH(0, y, size.width, 6), street);
     }
-    final centre = size.center(Offset.zero);
+    final centre = geometry.centre;
     if (showCircle) {
       canvas
-        ..drawCircle(centre, _radius, Paint()..color = colors.primary.withValues(alpha: .16))
+        ..drawCircle(centre, geometry.radius, Paint()..color = colors.primary.withValues(alpha: .16))
         ..drawCircle(
           centre,
-          _radius,
+          geometry.radius,
           Paint()
             ..color = colors.primary
             ..style = PaintingStyle.stroke
@@ -361,10 +412,7 @@ class _ZoneMapPainter extends CustomPainter {
             ..strokeWidth = 2,
         );
     }
-    if (you case final o?) {
-      final maxX = size.width / 2 - 24;
-      final maxY = size.height / 2 - 24;
-      final p = centre + Offset((o.dx * _radius).clamp(-maxX, maxX), (o.dy * _radius).clamp(-maxY, maxY));
+    if (geometry.you case final p?) {
       canvas
         ..drawCircle(p, 20, Paint()..color = youColor.withValues(alpha: .22))
         ..drawCircle(p, 8, Paint()..color = youColor)
@@ -381,7 +429,11 @@ class _ZoneMapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ZoneMapPainter old) =>
-      old.colors != colors || old.showCircle != showCircle || old.you != you || old.youColor != youColor;
+      old.colors != colors ||
+      old.geometry.radius != geometry.radius ||
+      old.geometry.you != geometry.you ||
+      old.showCircle != showCircle ||
+      old.youColor != youColor;
 }
 
 /// State 1: big check-in button with the live server time and minutes to the shift start.
@@ -435,7 +487,7 @@ class _CheckInAction extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      _hhmm(now.hour * 60 + now.minute),
+                      hhmm(now.hour * 60 + now.minute),
                       textDirection: TextDirection.ltr,
                       style: HrType.displayTime.copyWith(color: c.onPrimary, height: 1.1),
                     ),

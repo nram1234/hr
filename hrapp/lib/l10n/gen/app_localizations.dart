@@ -859,6 +859,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'يومك خلص. نشوفك بكرة!'**
   String get homeDayDone;
+
+  /// No description provided for @homeUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متاح الآن'**
+  String get homeUnavailable;
+
+  /// No description provided for @homeDistanceFromCentre.
+  ///
+  /// In ar, this message translates to:
+  /// **'على بعد {meters} متر من مركز الدائرة'**
+  String homeDistanceFromCentre(int meters);
+
+  /// No description provided for @homeOutsideAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت على بعد {meters} متر من المقر. قرّب لحد {radius} متر عشان الحضور يتفعّل، أو اطلب تسجيل استثنائي.'**
+  String homeOutsideAlert(int meters, int radius);
+
+  /// No description provided for @homeOutsideAlertReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت على بعد {meters} متر من المقر. قرّب لحد {radius} متر عشان الحضور يتفعّل — الشركة مش بتسمح بالتسجيل من بره النطاق.'**
+  String homeOutsideAlertReject(int meters, int radius);
+
+  /// No description provided for @homeRequestException.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب تسجيلًا استثنائيًا'**
+  String get homeRequestException;
+
+  /// No description provided for @homeRecheck.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث موقعي'**
+  String get homeRecheck;
+
+  /// No description provided for @exceptionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تسجيل استثنائي'**
+  String get exceptionTitle;
+
+  /// No description provided for @exceptionBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سبب التسجيل من بره النطاق. هنسجّل موقعك الحالي، والطلب هيروح لمديرك المباشر يوافق أو يرفض.'**
+  String get exceptionBody;
+
+  /// No description provided for @exceptionReasonLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب'**
+  String get exceptionReasonLabel;
+
+  /// No description provided for @exceptionReasonRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب السبب (5 حروف على الأقل).'**
+  String get exceptionReasonRequired;
+
+  /// No description provided for @exceptionQuickClient.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة عميل'**
+  String get exceptionQuickClient;
+
+  /// No description provided for @exceptionQuickOtherSite.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغل في موقع تاني'**
+  String get exceptionQuickOtherSite;
+
+  /// No description provided for @exceptionQuickGps.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـ GPS مش مظبوط'**
+  String get exceptionQuickGps;
+
+  /// No description provided for @exceptionSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت الطلب'**
+  String get exceptionSend;
+
+  /// No description provided for @exceptionSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.'**
+  String get exceptionSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

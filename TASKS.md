@@ -17,8 +17,8 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
-| 6 | React web (A-36…39 + W) | 42 | 28 | 0 | 0 | 14 |
-| **All** | | **190** | **106** | **0** | **2** | **82** |
+| 6 | React web (A-36…39 + W) | 42 | 29 | 0 | 0 | 13 |
+| **All** | | **190** | **107** | **0** | **2** | **81** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -294,7 +294,7 @@ Wrap, integration, later phases
 - [ ] W-28 · Integration with the web app in place of the Flutter dashboard: every "Live links between apps" flow + employee web check-in → LiveAttendance "ويب" badge within seconds + out-of-zone web check-in → manager approves on mobile; `web/docs/E2E_CHECKLIST.md` · depends: W-27, M-34, I-01 · done when: checklist walked and logged · files: `web/docs/E2E_CHECKLIST.md`, `web/e2e/`
 - [ ] W-29 · Step 6 wrap + parity report (React vs `Dashboard/`) → owner decides whether to retire `Dashboard/` (D18) · depends: W-28 · done when: owner review requested; deviations + open questions recorded in all three projects · files: `TASKS.md`, `web/docs/`
 - [x] W-30 · HRProjects (Phase 2) as in `Dashboard/PROMPT.md` · depends: W-29, P2-A01 · done when: matches `HRProjects.dc.html` · files: `web/src/features/projects/`
-- [ ] W-31 · HREvaluations (Phase 2/3) · depends: W-29, P2-A04 · done when: matches `HREvaluations.dc.html` · files: `web/src/features/evaluations/`
+- [x] W-31 · HREvaluations (Phase 2/3) · depends: W-29, P2-A04 · done when: matches `HREvaluations.dc.html` · files: `web/src/features/evaluations/`
 - [ ] W-32 · Plans & subscriptions (Phase 3) · depends: W-29, P3-A02 · done when: matches `Plans.dc.html` · files: `web/src/features/super_admin/plans/`
 
 ## Step 7 — Web: projects, timesheets, evaluations, reports, salaries (owner request 6 Dec 2026)

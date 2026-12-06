@@ -123,8 +123,6 @@
   "homeNoSiteHint": "Contact HR to assign your work site",
   "homeTapToCheckIn": "Tap to check in",
   "homeCheckInNow": "Check in now",
-  "homeMinutesToStart": "{n, plural, =1{1 minute} other{{n} minutes}} until your shift starts",
-  "homeShiftStartedAgo": "Your shift started {n, plural, =1{1 minute} other{{n} minutes}} ago",
   "homeFlexibleShift": "Flexible shift · {hours} h required",
   "homeCheckedInAt": "Checked in at {time}",
   "homeDayDone": "Your day is done. See you tomorrow!",
@@ -153,5 +151,10 @@
   "homeStartBreak": "Start break",
   "homePresent": "Present",
   "homePendingException": "Awaiting manager approval",
-  "homeWorkedSemantics": "Worked today {hours} h {minutes} min"
+  "homeWorkedSemantics": "Worked today {hours} h {minutes} min",
+  "durationHours": "{n, plural, =1{1 hour} other{{n} hours}}",
+  "durationMinutes": "{n, plural, =1{1 minute} other{{n} minutes}}",
+  "durationJoin": "{hours} {minutes}",
+  "homeTimeToStart": "{duration} until your shift starts",
+  "homeStartedAgo": "Your shift started {duration} ago"
 }

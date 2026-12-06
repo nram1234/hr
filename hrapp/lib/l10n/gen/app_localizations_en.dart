@@ -398,18 +398,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCheckInNow => 'Check in now';
 
   @override
-  String homeMinutesToStart(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
-    return '$_temp0 until your shift starts';
-  }
-
-  @override
-  String homeShiftStartedAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
-    return 'Your shift started $_temp0 ago';
-  }
-
-  @override
   String homeFlexibleShift(String hours) {
     return 'Flexible shift · $hours h required';
   }
@@ -513,5 +501,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String homeWorkedSemantics(int hours, int minutes) {
     return 'Worked today $hours h $minutes min';
+  }
+
+  @override
+  String durationHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n hours', one: '1 hour');
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
+    return '$_temp0';
+  }
+
+  @override
+  String durationJoin(String hours, String minutes) {
+    return '$hours $minutes';
+  }
+
+  @override
+  String homeTimeToStart(String duration) {
+    return '$duration until your shift starts';
+  }
+
+  @override
+  String homeStartedAgo(String duration) {
+    return 'Your shift started $duration ago';
   }
 }

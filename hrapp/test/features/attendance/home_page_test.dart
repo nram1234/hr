@@ -150,6 +150,18 @@ void main() {
     });
   });
 
+  test('durations: minutes under an hour, hours + minutes after (Arabic plurals)', () {
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(ar.homeTimeToStart(duration(ar, 18)), 'فاضل 18 دقيقة على بداية الوردية');
+    expect(ar.homeTimeToStart(duration(ar, 273)), 'فاضل 4 ساعات و33 دقيقة على بداية الوردية');
+    expect(duration(ar, 60), 'ساعة');
+    expect(duration(ar, 120), 'ساعتين');
+    expect(duration(ar, 62), 'ساعة ودقيقتين');
+    expect(duration(ar, 11 * 60 + 5), '11 ساعة و5 دقايق');
+    expect(en.homeTimeToStart(duration(en, 273)), '4 hours 33 minutes until your shift starts');
+  });
+
   testWidgets('shift already started', (t) async {
     final repo = FakeAttendanceRepository(
       today: sampleToday(shift: const ShiftInfo(nameAr: 'مبكرة', start: 480, end: 960)),

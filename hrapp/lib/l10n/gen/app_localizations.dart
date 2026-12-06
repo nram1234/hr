@@ -830,18 +830,6 @@ abstract class AppLocalizations {
   /// **'سجّل حضورك الآن'**
   String get homeCheckInNow;
 
-  /// No description provided for @homeMinutesToStart.
-  ///
-  /// In ar, this message translates to:
-  /// **'فاضل {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}} على بداية الوردية'**
-  String homeMinutesToStart(int n);
-
-  /// No description provided for @homeShiftStartedAgo.
-  ///
-  /// In ar, this message translates to:
-  /// **'الوردية بدأت من {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}'**
-  String homeShiftStartedAgo(int n);
-
   /// No description provided for @homeFlexibleShift.
   ///
   /// In ar, this message translates to:
@@ -1015,6 +1003,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مدة العمل النهارده {hours} ساعة و{minutes} دقيقة'**
   String homeWorkedSemantics(int hours, int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{ساعة} =2{ساعتين} few{{n} ساعات} other{{n} ساعة}}'**
+  String durationHours(int n);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}'**
+  String durationMinutes(int n);
+
+  /// No description provided for @durationJoin.
+  ///
+  /// In ar, this message translates to:
+  /// **'{hours} و{minutes}'**
+  String durationJoin(String hours, String minutes);
+
+  /// No description provided for @homeTimeToStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {duration} على بداية الوردية'**
+  String homeTimeToStart(String duration);
+
+  /// No description provided for @homeStartedAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوردية بدأت من {duration}'**
+  String homeStartedAgo(String duration);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

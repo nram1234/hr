@@ -399,32 +399,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeCheckInNow => 'سجّل حضورك الآن';
 
   @override
-  String homeMinutesToStart(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n دقيقة',
-      few: '$n دقايق',
-      two: 'دقيقتين',
-      one: 'دقيقة',
-    );
-    return 'فاضل $_temp0 على بداية الوردية';
-  }
-
-  @override
-  String homeShiftStartedAgo(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n دقيقة',
-      few: '$n دقايق',
-      two: 'دقيقتين',
-      one: 'دقيقة',
-    );
-    return 'الوردية بدأت من $_temp0';
-  }
-
-  @override
   String homeFlexibleShift(String hours) {
     return 'وردية مرنة · $hours ساعات مطلوبة';
   }
@@ -528,5 +502,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String homeWorkedSemantics(int hours, int minutes) {
     return 'مدة العمل النهارده $hours ساعة و$minutes دقيقة';
+  }
+
+  @override
+  String durationHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ساعة',
+      few: '$n ساعات',
+      two: 'ساعتين',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دقيقة',
+      few: '$n دقايق',
+      two: 'دقيقتين',
+      one: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationJoin(String hours, String minutes) {
+    return '$hours و$minutes';
+  }
+
+  @override
+  String homeTimeToStart(String duration) {
+    return 'فاضل $duration على بداية الوردية';
+  }
+
+  @override
+  String homeStartedAgo(String duration) {
+    return 'الوردية بدأت من $duration';
   }
 }

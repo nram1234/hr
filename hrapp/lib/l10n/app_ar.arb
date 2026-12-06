@@ -168,22 +168,6 @@
   "homeNoSiteHint": "كلّم الـ HR يحددلك موقع الشغل",
   "homeTapToCheckIn": "اضغط لتسجيل الحضور",
   "homeCheckInNow": "سجّل حضورك الآن",
-  "homeMinutesToStart": "فاضل {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}} على بداية الوردية",
-  "@homeMinutesToStart": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "homeShiftStartedAgo": "الوردية بدأت من {n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}",
-  "@homeShiftStartedAgo": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "homeFlexibleShift": "وردية مرنة · {hours} ساعات مطلوبة",
   "@homeFlexibleShift": {
     "placeholders": {
@@ -282,6 +266,49 @@
       },
       "minutes": {
         "type": "int"
+      }
+    }
+  },
+  "durationHours": "{n, plural, =1{ساعة} =2{ساعتين} few{{n} ساعات} other{{n} ساعة}}",
+  "@durationHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{n, plural, =1{دقيقة} =2{دقيقتين} few{{n} دقايق} other{{n} دقيقة}}",
+  "@durationMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationJoin": "{hours} و{minutes}",
+  "@durationJoin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTimeToStart": "فاضل {duration} على بداية الوردية",
+  "@homeTimeToStart": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStartedAgo": "الوردية بدأت من {duration}",
+  "@homeStartedAgo": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
       }
     }
   }

@@ -197,6 +197,15 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// "18 دقيقة" under an hour; "4 ساعات و33 دقيقة" (or "ساعتين") from an hour on.
+String duration(AppLocalizations l, int minutes) {
+  final h = minutes ~/ 60;
+  final m = minutes % 60;
+  if (h == 0) return l.durationMinutes(m);
+  if (m == 0) return l.durationHours(h);
+  return l.durationJoin(l.durationHours(h), l.durationMinutes(m));
+}
+
 /// `HH:mm` for minutes after midnight.
 String hhmm(int minutes) =>
     '${(minutes ~/ 60 % 24).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
@@ -476,9 +485,9 @@ class _CheckInAction extends StatelessWidget {
     if (start != null) {
       final diff = start - (now.hour * 60 + now.minute);
       if (diff > 0) {
-        hint = l.homeMinutesToStart(diff);
+        hint = l.homeTimeToStart(duration(l, diff));
       } else if (diff < 0 && -diff < today.shift!.lengthMinutes) {
-        hint = l.homeShiftStartedAgo(-diff);
+        hint = l.homeStartedAgo(duration(l, -diff));
       }
     }
     void open() => context.push('${Routes.verify}?type=in');

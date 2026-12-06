@@ -11,6 +11,7 @@ import {
   Users,
   Bell,
   ListChecks,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -30,6 +31,7 @@ export const HR_NAV: NavItem[] = [
   { to: '/hr/projects', key: 'navProjects', icon: Briefcase },
   { to: '/hr/evaluations', key: 'navEvaluations', icon: Star },
   { to: '/hr/reports', key: 'navReports', icon: BarChart3 },
+  { to: '/hr/payroll', key: 'navSalaries', icon: Wallet },
   { to: '/hr/settings', key: 'navSettings', icon: SlidersHorizontal },
 ]
 

@@ -18,7 +18,7 @@ do $$
 declare
   tb uuid := (select v from ids where k = 'tb');
   plan_id uuid; br uuid; dep uuid; sh uuid; e1 uuid; e2 uuid; site uuid; dev uuid; ev uuid; lt uuid;
-  pr uuid; task uuid; cy uuid; sub uuid; sa uuid; u1 uuid;
+  pr uuid; task uuid; cy uuid; sub uuid; sa uuid; u1 uuid; run uuid;
 begin
   insert into public.plans (code, name_ar, name_en) values ('iso_plan', 'باقة', 'Plan') returning id into plan_id;
   insert into public.branches (tenant_id, name_ar) values (tb, 'فرع ب') returning id into br;
@@ -52,6 +52,9 @@ begin
   insert into public.evaluation_cycles (tenant_id, type, period_start, period_end, weights) values (tb, 'monthly', '2026-11-01', '2026-11-30', '{}') returning id into cy;
   insert into public.evaluations (tenant_id, cycle_id, employee_id, evaluator_id, kind) values (tb, cy, e2, e2, 'self');
   insert into public.evaluation_results (tenant_id, cycle_id, employee_id, final_total, published_at) values (tb, cy, e2, 80, now());
+  insert into public.employee_compensation (tenant_id, employee_id, effective_from, base_salary) values (tb, e2, '2026-01-01', 10000);
+  insert into public.payroll_runs (tenant_id, period_month, status) values (tb, '2026-11-01', 'published') returning id into run;
+  insert into public.payslips (tenant_id, run_id, employee_id, gross, net) values (tb, run, e2, 10000, 10000);
   insert into public.subscriptions (tenant_id, plan_id, seats) values (tb, plan_id, 10) returning id into sub;
   insert into public.invoices (tenant_id, subscription_id, number, amount, currency) values (tb, sub, 'ISO-INV-1', 100, 'EGP');
   insert into public.usage_snapshots (tenant_id, snapshot_date, employee_count, active_employee_count) values (tb, current_date, 2, 2);

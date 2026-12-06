@@ -261,6 +261,17 @@ Rules (`tenants.settings.payroll` may override): daily = gross / 30, hourly = da
 **`set_payroll_run_status(p_run, p_status)`** — HR: draft → `approved` (`empty_run` if no payslips), approved → `draft` (reopen) or `published` (notifies `payslip_published`). `invalid_status` otherwise.
 **`payroll_department_totals(p_month)`** — HR (any status) / executive (approved or published only; draft → no rows) → `[ { department_id, name_ar, name_en, employees, gross, overtime_pay, deductions, adjustments, net, run_status, currency } ]`.
 
+### Reports (Step 7 · HR / company admin / executive; others 42501)
+Common filters: `p_month` (any day in the month), `p_department?`, `p_work_type?`. Terminated people stay in history reports.
+**`report_monthly_attendance`** → per employee `{ employee_id, employee_no, full_name_ar/en, department_ar/en, work_type, scheduled_days, present_days, late_days, absent_days, leave_days, remote_days, field_days, worked_hours, overtime_hours }`.
+**`report_lateness_absence`** → per employee `{ …, department_id, late_days, late_minutes, absent_days, early_leave_minutes, late_by_dow: int[7] (Sunday first) }`, most late first.
+**`report_overtime`** → people with overtime `{ …, overtime_days, overtime_hours, worked_hours }`.
+**`report_leave_balances`** (year of `p_month`) → per employee × type `{ …, leave_type_ar/en, entitled, carried, adjusted, used, pending, available }`.
+**`report_project_hours`** → per project × employee `{ project_id, project_name, client_name, project_status, hours_budget, employee_id, …, approved_hours, pending_hours, month_hours, total_logged_hours }` (rejected excluded).
+**`report_evaluation_distribution(p_cycle?, p_department?, p_work_type?)`** (default: latest cycle with results) → `{ cycle_id, cycle_name, cycle_type, period_start, employee_id, …, final_total, band, breakdown, published }`.
+**`report_turnover`** → 12 months ending with `p_month`: `{ period_month, headcount_start, joined, left_count, headcount_end, turnover_pct }` (joiners by `hired_at`, leavers by the audited change to `terminated`).
+Salary report: `payroll_department_totals` (above).
+
 ### Employees import (HR)
 **`import_employees(p_rows jsonb, p_dry_run = true)`** — rows as parsed from the Excel template (strings):
 `employee_no, full_name_ar*, full_name_en, email, phone (email or phone required), job_title, department, branch, shift (Arabic or English name), manager (email or employee_no, may be another row), work_type (office|remote|field|hybrid or مكتبي|عن بعد|ميداني|هجين), hired_at (YYYY-MM-DD)`. Max 2000 rows. Roles are not imported.

@@ -16,11 +16,13 @@ select is(
         'has_support_grant','hr_bulk_decide_leaves','import_employees','invitable_employees','is_hr','is_manager_of',
         'is_project_manager_of','is_super_admin','leave_request_preview','open_evaluation_cycle',
         'payroll_department_totals','pending_approvals','project_summary','publish_evaluation_cycle',
-        'remind_evaluators','reset_device_binding','sa_change_plan','sa_create_tenant','sa_invitable_admins',
-        'sa_list_tenants','sa_set_tenant_status','sa_tenant_detail','server_time','set_payroll_run_status',
-        'storage_employee','storage_tenant','submit_evaluation','submit_leave_request','submit_regularization',
-        'submit_timesheet_week','support_read','team_today','tenant_by_code','tenant_today','tenant_trend',
-        'utilization_by_department','web_days_by_employee'],
+        'remind_evaluators','report_evaluation_distribution','report_lateness_absence','report_leave_balances',
+        'report_monthly_attendance','report_overtime','report_project_hours','report_turnover','reset_device_binding',
+        'sa_change_plan','sa_create_tenant','sa_invitable_admins','sa_list_tenants','sa_set_tenant_status',
+        'sa_tenant_detail','server_time','set_payroll_run_status','storage_employee','storage_tenant',
+        'submit_evaluation','submit_leave_request','submit_regularization','submit_timesheet_week','support_read',
+        'team_today','tenant_by_code','tenant_today','tenant_trend','utilization_by_department',
+        'web_days_by_employee'],
   'authenticated can execute exactly the documented RPCs');
 
 select is(

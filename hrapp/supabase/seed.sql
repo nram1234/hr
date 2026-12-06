@@ -408,6 +408,46 @@ begin
           'شغل ممتاز على «رُكن»، محتاج تركيز أكتر على مواعيد الحضور.', '2026-12-02')
   on conflict (cycle_id, employee_id) do nothing;
 
+  -- ── salaries (B-03): compensation by role/title, Nov 2026 payroll published ─────────────────
+  insert into public.employee_compensation (tenant_id, employee_id, effective_from, base_salary, housing_allowance,
+                                            transport_allowance, other_allowance, note)
+  select t, pg_temp.uid('emp:' || x.k), x.eff::date, x.base, x.housing, x.transport, x.other, x.note
+    from (values
+      ('hala',     '2015-02-01', 38000, 6000, 1500, 0,    null),
+      ('amr',      '2014-06-01', 65000, 10000, 3000, 5000, 'بدل تمثيل'),
+      ('mohamed',  '2016-09-01', 42000, 5000, 1500, 2000, 'بدل إدارة مشاريع'),
+      ('tarek',    '2017-01-15', 30000, 4000, 2500, 0,    null),
+      ('reem',     '2018-04-01', 32000, 4000, 1500, 0,    null),
+      ('hoda',     '2019-03-10', 22000, 3000, 1500, 0,    null),
+      ('ahmed',    '2022-03-01', 18000, 2500, 1000, 0,    null),
+      ('ahmed',    '2026-01-01', 21000, 2500, 1000, 0,    'زيادة سنوية'),
+      ('karim',    '2023-01-08', 17000, 2500, 1000, 0,    null),
+      ('sara',     '2021-07-01', 15000, 2000, 1000, 0,    null),
+      ('youssefh', '2022-10-01', 20000, 2500, 1000, 0,    null),
+      ('laila',    '2024-02-01', 16000, 2000, 1000, 0,    null),
+      ('mona',     '2021-05-01', 9000,  1500, 2500, 1500, 'عمولة ثابتة'),
+      ('omar',     '2023-08-01', 8500,  1500, 2500, 1500, 'عمولة ثابتة'),
+      ('mahmoud',  '2020-11-01', 11000, 1500, 1000, 0,    null),
+      ('rana',     '2022-06-01', 10000, 1500, 2000, 0,    null),
+      ('nour',     '2023-03-01', 14000, 1500, 0,    0,    null),
+      ('youssefa', '2024-05-01', 8000,  1000, 1000, 500,  'بدل وردية مسائية'),
+      ('islam',    '2024-09-01', 8000,  1000, 1000, 500,  'بدل وردية مسائية'),
+      ('sherif',   '2025-01-15', 7500,  1000, 1000, 0,    null)
+    ) x(k, eff, base, housing, transport, other, note)
+   where exists (select 1 from public.employees e where e.id = pg_temp.uid('emp:' || x.k))
+  on conflict (employee_id, effective_from) do nothing;
+  if not exists (select 1 from public.payroll_runs where tenant_id = t and period_month = '2026-11-01') then
+    -- generate + publish as Hala (HR): the RPCs read the caller from the JWT claims
+    perform set_config('request.jwt.claims', (public.custom_access_token_hook(jsonb_build_object(
+      'user_id', pg_temp.uid('user:hala'),
+      'claims', jsonb_build_object('sub', pg_temp.uid('user:hala'), 'role', 'authenticated'))) -> 'claims')::text, true);
+    perform set_config('request.jwt.claim.sub', pg_temp.uid('user:hala')::text, true);
+    perform public.set_payroll_run_status((public.generate_payroll_run('2026-11-01') ->> 'run_id')::uuid, 'approved');
+    perform public.set_payroll_run_status((select id from public.payroll_runs where tenant_id = t and period_month = '2026-11-01'), 'published');
+    perform set_config('request.jwt.claims', '', true);
+    perform set_config('request.jwt.claim.sub', '', true);
+  end if;
+
   -- ── usage snapshots (Super Admin) ──────────────────────────────────────────
   insert into public.usage_snapshots (tenant_id, snapshot_date, employee_count, active_employee_count)
   select t, g::date, 19, 19 from generate_series(v_today - 30, v_today, interval '1 day') g

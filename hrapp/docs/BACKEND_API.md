@@ -253,6 +253,14 @@ Scoring: criteria scored 1..5; group score = weighted mean inside the group; poi
 `{ cycle:{…, stage, weights, deadlines}, participants, self:{done,total}, manager:{done,total}, results, source:"results"|"manager", average, distribution:[{range:"<60"|"60-69"|"70-79"|"80-89"|"90+", count}], managers:[{manager_id, name_ar, name_en, department_ar, department_en, team, done, average, overdue}] }`.
 **`evaluation_cycle_people(p_cycle)`** — HR / executive → `[ { employee_id, full_name_ar, full_name_en, department_ar, department_en, manager_name_ar, manager_name_en, self_total, manager_total, final_total, calibrated_from, band, published } ]` (calibration table).
 
+### Salaries (Step 7 · S7-1)
+Tables: `employee_compensation` (history: `effective_from`, `base_salary`, `housing/transport/other_allowance`, `currency`, `note`; HR writes via PostgREST, audited), `payroll_runs` (`period_month` = 1st of month, `status` draft → approved → published; no amounts), `payslips` (gross, overtime pay, absence / late / unpaid-leave deductions, `adjustments` + note, `net`, `department_id` snapshot). **Who reads:** HR / company admin everything; the employee their own compensation and their own payslips of *published* runs; executive department totals only; managers, PMs and super admin no pay.
+Rules (`tenants.settings.payroll` may override): daily = gross / 30, hourly = daily / 8; overtime = hours × hourly × 1.5; absence = days × daily; lateness = late hours × hourly; unpaid leave = approved unpaid working days in the month × daily; hired mid-month → pro-rated by calendar days. Compensation = latest `effective_from` ≤ month end.
+**`generate_payroll_run(p_month)`** — HR; creates or regenerates the month's **draft** (adjustments kept) → `{ run_id, payslips, missing_compensation: [employee_id] }`. `run_locked` once approved.
+**`adjust_payslip(p_payslip, p_amount ±, p_note)`** — HR, draft only → payslip (`note_required` unless 0, `run_locked`).
+**`set_payroll_run_status(p_run, p_status)`** — HR: draft → `approved` (`empty_run` if no payslips), approved → `draft` (reopen) or `published` (notifies `payslip_published`). `invalid_status` otherwise.
+**`payroll_department_totals(p_month)`** — HR (any status) / executive (approved or published only; draft → no rows) → `[ { department_id, name_ar, name_en, employees, gross, overtime_pay, deductions, adjustments, net, run_status, currency } ]`.
+
 ### Employees import (HR)
 **`import_employees(p_rows jsonb, p_dry_run = true)`** — rows as parsed from the Excel template (strings):
 `employee_no, full_name_ar*, full_name_en, email, phone (email or phone required), job_title, department, branch, shift (Arabic or English name), manager (email or employee_no, may be another row), work_type (office|remote|field|hybrid or مكتبي|عن بعد|ميداني|هجين), hired_at (YYYY-MM-DD)`. Max 2000 rows. Roles are not imported.

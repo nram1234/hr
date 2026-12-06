@@ -477,6 +477,76 @@ export type Database = {
           },
         ]
       }
+      employee_compensation: {
+        Row: {
+          id: string
+          tenant_id: string
+          employee_id: string
+          effective_from: string
+          base_salary: number
+          housing_allowance: number
+          transport_allowance: number
+          other_allowance: number
+          currency: string
+          note: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          tenant_id: string
+          employee_id: string
+          effective_from: string
+          base_salary: number
+          housing_allowance?: number
+          transport_allowance?: number
+          other_allowance?: number
+          currency?: string
+          note?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          tenant_id?: string
+          employee_id?: string
+          effective_from?: string
+          base_salary?: number
+          housing_allowance?: number
+          transport_allowance?: number
+          other_allowance?: number
+          currency?: string
+          note?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_compensation_tenant_id_created_by_fkey"
+            columns: ["tenant_id","created_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+          {
+            foreignKeyName: "employee_compensation_tenant_id_employee_id_fkey"
+            columns: ["tenant_id","employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+          {
+            foreignKeyName: "employee_compensation_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       employee_shifts: {
         Row: {
           id: string
@@ -1427,6 +1497,180 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      payroll_runs: {
+        Row: {
+          id: string
+          tenant_id: string
+          period_month: string
+          status: string
+          currency: string
+          generated_by: string | null
+          generated_at: string
+          approved_by: string | null
+          approved_at: string | null
+          published_by: string | null
+          published_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          tenant_id: string
+          period_month: string
+          status?: string
+          currency?: string
+          generated_by?: string | null
+          generated_at?: string
+          approved_by?: string | null
+          approved_at?: string | null
+          published_by?: string | null
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          tenant_id?: string
+          period_month?: string
+          status?: string
+          currency?: string
+          generated_by?: string | null
+          generated_at?: string
+          approved_by?: string | null
+          approved_at?: string | null
+          published_by?: string | null
+          published_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_runs_tenant_id_approved_by_fkey"
+            columns: ["tenant_id","approved_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_tenant_id_generated_by_fkey"
+            columns: ["tenant_id","generated_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_tenant_id_published_by_fkey"
+            columns: ["tenant_id","published_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+        ]
+      }
+      payslips: {
+        Row: {
+          id: string
+          tenant_id: string
+          run_id: string
+          employee_id: string
+          department_id: string | null
+          currency: string
+          base_salary: number
+          allowances: number
+          gross: number
+          overtime_minutes: number
+          overtime_pay: number
+          absent_days: number
+          absence_deduction: number
+          late_minutes: number
+          late_deduction: number
+          unpaid_leave_days: number
+          unpaid_leave_deduction: number
+          adjustments: number
+          adjustment_note: string | null
+          net: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          tenant_id: string
+          run_id: string
+          employee_id: string
+          department_id?: string | null
+          currency?: string
+          base_salary?: number
+          allowances?: number
+          gross?: number
+          overtime_minutes?: number
+          overtime_pay?: number
+          absent_days?: number
+          absence_deduction?: number
+          late_minutes?: number
+          late_deduction?: number
+          unpaid_leave_days?: number
+          unpaid_leave_deduction?: number
+          adjustments?: number
+          adjustment_note?: string | null
+          net?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          tenant_id?: string
+          run_id?: string
+          employee_id?: string
+          department_id?: string | null
+          currency?: string
+          base_salary?: number
+          allowances?: number
+          gross?: number
+          overtime_minutes?: number
+          overtime_pay?: number
+          absent_days?: number
+          absence_deduction?: number
+          late_minutes?: number
+          late_deduction?: number
+          unpaid_leave_days?: number
+          unpaid_leave_deduction?: number
+          adjustments?: number
+          adjustment_note?: string | null
+          net?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payslips_tenant_id_employee_id_fkey"
+            columns: ["tenant_id","employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["tenant_id","id"]
+          },
+          {
+            foreignKeyName: "payslips_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_tenant_id_run_id_fkey"
+            columns: ["tenant_id","run_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_runs"
+            referencedColumns: ["tenant_id","id"]
           },
         ]
       }
@@ -2484,6 +2728,8 @@ export type Database = {
       }
     }
     Functions: {
+      adjust_payslip:
+        { Args: { p_payslip: string | null; p_amount: number | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["payslips"]["Row"] }
       advance_evaluation_cycle:
         { Args: { p_cycle: string | null }; Returns: Database["public"]["Enums"]["cycle_stage"] }
       approve_device_change:
@@ -2516,6 +2762,8 @@ export type Database = {
         { Args: { p_cycle: string | null }; Returns: ({ employee_id: string | null; full_name_ar: string | null; full_name_en: string | null; department_ar: string | null; department_en: string | null; manager_name_ar: string | null; manager_name_en: string | null; self_total: number | null; manager_total: number | null; final_total: number | null; calibrated_from: number | null; band: string | null; published: boolean | null })[] }
       evaluation_cycle_progress:
         { Args: { p_cycle: string | null }; Returns: Json }
+      generate_payroll_run:
+        { Args: { p_month: string | null }; Returns: Json }
       has_any_role:
         { Args: { roles: string[] | null }; Returns: boolean }
       has_role:
@@ -2540,6 +2788,8 @@ export type Database = {
         { Args: { p_type: string | null; p_start: string | null; p_end: string | null; p_half_day?: boolean | null }; Returns: Json }
       open_evaluation_cycle:
         { Args: { p_type: Database["public"]["Enums"]["cycle_type"] | null; p_period_start: string | null; p_period_end: string | null; p_name?: string | null; p_deadlines?: Json | null; p_project?: string | null }; Returns: Json }
+      payroll_department_totals:
+        { Args: { p_month: string | null }; Returns: ({ department_id: string | null; name_ar: string | null; name_en: string | null; employees: number | null; gross: number | null; overtime_pay: number | null; deductions: number | null; adjustments: number | null; net: number | null; run_status: string | null; currency: string | null })[] }
       pending_approvals:
         { Args: never; Returns: Json }
       project_summary:
@@ -2564,6 +2814,8 @@ export type Database = {
         { Args: { p_tenant: string | null }; Returns: Json }
       server_time:
         { Args: never; Returns: string }
+      set_payroll_run_status:
+        { Args: { p_run: string | null; p_status: string | null }; Returns: Database["public"]["Tables"]["payroll_runs"]["Row"] }
       set_updated_at:
         { Args: never; Returns: unknown }
       storage_employee:

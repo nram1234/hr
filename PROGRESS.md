@@ -744,3 +744,10 @@ Never edit old entries; add a new one.
 
 - **Checked on the Samsung (Android 13), signed in as the seed employee:** Home loads live data — greeting, Sunday = office day from the hybrid schedule, HQ site, 09:00–17:00 shift, live Cairo time on the button, blurred shadow; button → Verify placeholder; no app errors in the log.
 - **Fixed:** "فاضل 273 دقيقة" → hours + minutes from an hour on ("فاضل 4 ساعات و30 دقيقة", "ساعتين", Arabic plurals) via `duration()` + `durationHours/Minutes/Join`; replaces `homeMinutesToStart` / `homeShiftStartedAgo`. Tests 179 ✓, analyze ✓.
+
+## 2026-12-06 · B-01 · Projects & timesheets backend
+
+- **Done:** migration `20261206000032_projects_timesheets.sql` (applied to the hosted DB) — `project_summary(p_month?)` (hours logged/approved/submitted/month vs budget, members, health ok/risk/over; visibility per S7-1: HR/admin/executive all, PM own, member own), `decide_timesheets(ids, approve, note?)` (HR, project PM or direct manager; submitted only, never own; reject needs a note → `{decided, skipped}`), `submit_timesheet_week(week_start)`, `utilization_by_department(month)` (HR/executive). `BACKEND_API.md` section "Projects & timesheets"; web types regenerated.
+- **Also:** `15_super_admin.test.sql` fixture inserted notifications for every employee in the DB — the seed has an employee without an account (`user_id` null) → scoped to the test tenant.
+- **Commands:** `db.mjs migrate` ✓; `db.mjs test` → 32/32 files ✓ (32_projects_timesheets 17, allowlist updated).
+- **Next:** B-02.

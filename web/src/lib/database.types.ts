@@ -2493,6 +2493,8 @@ export type Database = {
         { Args: { p_request: string | null; p_approve: boolean | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["leave_requests"]["Row"] }
       decide_regularization:
         { Args: { p_request: string | null; p_approve: boolean | null; p_note?: string | null }; Returns: Database["public"]["Tables"]["regularization_requests"]["Row"] }
+      decide_timesheets:
+        { Args: { p_entries: string[] | null; p_approve: boolean | null; p_note?: string | null }; Returns: Json }
       has_any_role:
         { Args: { roles: string[] | null }; Returns: boolean }
       has_role:
@@ -2517,6 +2519,8 @@ export type Database = {
         { Args: { p_type: string | null; p_start: string | null; p_end: string | null; p_half_day?: boolean | null }; Returns: Json }
       pending_approvals:
         { Args: never; Returns: Json }
+      project_summary:
+        { Args: { p_month?: string | null }; Returns: ({ id: string | null; name: string | null; client_name: string | null; status: string | null; start_date: string | null; end_date: string | null; hours_budget: number | null; manager_id: string | null; manager_name_ar: string | null; manager_name_en: string | null; members: number | null; logged_hours: number | null; approved_hours: number | null; submitted_hours: number | null; month_hours: number | null; health: string | null })[] }
       reset_device_binding:
         { Args: { p_employee: string | null }; Returns: number }
       sa_change_plan:
@@ -2543,6 +2547,8 @@ export type Database = {
         { Args: { p_type: string | null; p_start: string | null; p_end: string | null; p_half_day?: boolean | null; p_half_day_part?: string | null; p_reason?: string | null; p_attachment_path?: string | null }; Returns: Database["public"]["Tables"]["leave_requests"]["Row"] }
       submit_regularization:
         { Args: { p_work_date: string | null; p_requested_in: string | null; p_requested_out: string | null; p_reason: string | null }; Returns: Database["public"]["Tables"]["regularization_requests"]["Row"] }
+      submit_timesheet_week:
+        { Args: { p_week_start: string | null }; Returns: number }
       support_read:
         { Args: { p_tenant: string | null; p_scope: string | null; p_limit?: number | null }; Returns: Json }
       team_today:
@@ -2553,6 +2559,8 @@ export type Database = {
         { Args: { p_branch?: string | null; p_department?: string | null }; Returns: Json }
       tenant_trend:
         { Args: { p_days?: number | null; p_branch?: string | null; p_department?: string | null }; Returns: Json }
+      utilization_by_department:
+        { Args: { p_month: string | null }; Returns: ({ department_id: string | null; name_ar: string | null; name_en: string | null; employees: number | null; attendance_hours: number | null; project_hours: number | null; utilization_pct: number | null })[] }
       web_days_by_employee:
         { Args: { p_from: string | null; p_to: string | null }; Returns: ({ employee_id: string | null; web_days: number | null })[] }
     }

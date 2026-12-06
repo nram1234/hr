@@ -233,6 +233,14 @@ Order: idempotency → rate limit → web switch → offline window (mobile) →
                 "distance_m": 70, "leave_until": null, "shift_start": "09:00:00" } ] }
 ```
 
+### Projects & timesheets (Step 7 · S7-1 visibility)
+**`project_summary(p_month?)`** — HR / company admin / executive see all projects; a project manager sees projects they manage; an employee sees projects they're an active member of →
+`[ { id, name, client_name, status, start_date, end_date, hours_budget, manager_id, manager_name_ar, manager_name_en, members, logged_hours, approved_hours, submitted_hours, month_hours, health } ]`. Hours exclude rejected entries; `month_hours` is the month containing `p_month` (0 when null). `health`: `over` (logged > budget, or past end date while active/planned), `risk` (≥ 85 % of budget, or end date within 7 days), else `ok`; completed/cancelled are always `ok`.
+**`decide_timesheets(p_entries uuid[], p_approve, p_note?)`** — per entry: HR, the project's manager, or the employee's direct manager; only `submitted`, never your own → `{ "decided": [uuid], "skipped": [uuid] }`. Rejecting without a note → `note_required` (22023).
+**`submit_timesheet_week(p_week_start)`** — the caller's `draft`/`rejected` entries with minutes > 0 in `[p_week_start, +7d)` become `submitted` → count.
+**`utilization_by_department(p_month)`** — HR / executive (else 42501 `not allowed`) → `[ { department_id, name_ar, name_en, employees, attendance_hours, project_hours, utilization_pct } ]` (active departments with active employees; project hours = non-rejected entries).
+Writes to `projects` (HR or `project_manager` role creates; HR or the PM edits), `project_members`, `tasks` (HR or the PM) go through PostgREST; `timesheet_entries` rows are inserted/updated by their owner while `draft`/`rejected` (delete while `draft`).
+
 ### Employees import (HR)
 **`import_employees(p_rows jsonb, p_dry_run = true)`** — rows as parsed from the Excel template (strings):
 `employee_no, full_name_ar*, full_name_en, email, phone (email or phone required), job_title, department, branch, shift (Arabic or English name), manager (email or employee_no, may be another row), work_type (office|remote|field|hybrid or مكتبي|عن بعد|ميداني|هجين), hired_at (YYYY-MM-DD)`. Max 2000 rows. Roles are not imported.

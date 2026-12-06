@@ -11,7 +11,8 @@ insert into ids values ('admin', tests.create_employee(pg_temp.id('ta'), 'admin@
 insert into ids values ('emp',   tests.create_employee(pg_temp.id('ta'), 'emp@a.com'));
 insert into ids values ('sa',    tests.create_super_admin('sa@saas.test'));
 insert into public.notifications (tenant_id, user_id, type, title_ar)
-select pg_temp.id('ta'), user_id, 'test', 'إشعار' from public.employees;
+select pg_temp.id('ta'), user_id, 'test', 'إشعار' from public.employees
+ where tenant_id = pg_temp.id('ta') and user_id is not null;
 
 -- Super Admin without grant
 select tests.authenticate_as_user(pg_temp.id('sa'));

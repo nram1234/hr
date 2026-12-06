@@ -142,5 +142,16 @@
   "exceptionQuickOtherSite": "Working at another site",
   "exceptionQuickGps": "GPS is inaccurate",
   "exceptionSend": "Send request",
-  "exceptionSent": "Your request was sent to your manager. You'll get a notification with the decision."
+  "exceptionSent": "Your request was sent to your manager. You'll get a notification with the decision.",
+  "homeWorkedToday": "Worked today",
+  "homeInAt": "In {time}",
+  "homeOutAt": "Out {time}",
+  "homeExpectedOut": "Expected out {time}",
+  "homeDayProgress": "Day progress",
+  "homeCheckOut": "Check out",
+  "homeDailyReport": "Daily report",
+  "homeStartBreak": "Start break",
+  "homePresent": "Present",
+  "homePendingException": "Awaiting manager approval",
+  "homeWorkedSemantics": "Worked today {hours} h {minutes} min"
 }

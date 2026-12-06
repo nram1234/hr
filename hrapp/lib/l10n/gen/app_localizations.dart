@@ -949,6 +949,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.'**
   String get exceptionSent;
+
+  /// No description provided for @homeWorkedToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة العمل النهارده'**
+  String get homeWorkedToday;
+
+  /// No description provided for @homeInAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضور {time}'**
+  String homeInAt(String time);
+
+  /// No description provided for @homeOutAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'انصراف {time}'**
+  String homeOutAt(String time);
+
+  /// No description provided for @homeExpectedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'انصراف متوقع {time}'**
+  String homeExpectedOut(String time);
+
+  /// No description provided for @homeDayProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة اليوم'**
+  String get homeDayProgress;
+
+  /// No description provided for @homeCheckOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الانصراف'**
+  String get homeCheckOut;
+
+  /// No description provided for @homeDailyReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقرير اليومي'**
+  String get homeDailyReport;
+
+  /// No description provided for @homeStartBreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء استراحة'**
+  String get homeStartBreak;
+
+  /// No description provided for @homePresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر'**
+  String get homePresent;
+
+  /// No description provided for @homePendingException.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني موافقة المدير'**
+  String get homePendingException;
+
+  /// No description provided for @homeWorkedSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة العمل النهارده {hours} ساعة و{minutes} دقيقة'**
+  String homeWorkedSemantics(int hours, int minutes);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -126,7 +126,10 @@ void main() {
       expect(find.text('اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.'), findsOneWidget);
       expect(c.read(lastReceiptProvider)?.result, EventResult.pendingException);
       expect(c.read(lastCheckProvider), isNull);
-      expect(find.textContaining('سجّلت حضور الساعة'), findsOneWidget);
+      // Home is now in the working state, awaiting the manager, with the receipt's distance.
+      expect(find.text('مستني موافقة المدير'), findsOneWidget);
+      expect(find.text('على بعد 380 متر · دقة GPS ±8 م'), findsOneWidget);
+      expect(find.text('تسجيل الانصراف'), findsOneWidget);
     });
 
     testWidgets('server reject stays in the sheet with the reason message', (t) async {

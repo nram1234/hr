@@ -12,13 +12,13 @@ Backend file names: `migrations/00NN_x.sql` below is shorthand — real files ar
 |---|---|---|---|---|---|---|
 | 0 | Planning, git | 4 | 3 | 0 | 1 | 0 |
 | 1 | Backend (A) | 35 | 30 | 0 | 0 | 5 |
-| 2 | Mobile MVP (M) | 35 | 17 | 0 | 0 | 18 |
+| 2 | Mobile MVP (M) | 35 | 18 | 0 | 0 | 17 |
 | 3 | Dashboard MVP (D) | 28 | 27 | 0 | 1 | 0 |
 | 4 | Integration (I) | 12 | 0 | 0 | 0 | 12 |
 | 5a | Phase 2 (P2) | 22 | 0 | 0 | 0 | 22 |
 | 5b | Phase 3 (P3) | 12 | 0 | 0 | 0 | 12 |
 | 6 | React web (A-36…39 + W) | 36 | 27 | 0 | 0 | 9 |
-| **All** | | **184** | **104** | **0** | **2** | **78** |
+| **All** | | **184** | **105** | **0** | **2** | **77** |
 
 **Execution order (owner priority, 2026-12-03: "finish everything for the web dashboard first"):**
 1. Backend tasks the dashboard needs: A-12 → A-18, A-20 → A-23, A-26, A-27, A-30, A-31, A-32 (+ A-24, A-29 when cheap). Deferred until the mobile step: A-19 (`attendance-check`), A-25 (notify/FCM), A-28 (check-in reminders cron).
@@ -119,7 +119,7 @@ Attendance
 - [x] M-15 · Attendance repository: `attendance-check` call, error → Arabic message mapping, today's day + sites + shift fetch · depends: M-08, M-14 (A-19 deferred: calls the `attendance_check` RPC directly — allowed by BACKEND_API — until the Edge Function can be tested/deployed, S-04) · done when: unit tests for every error code mapping · files: `lib/features/attendance/{data,domain}/`
 - [x] M-16 · Home — inside-zone state (big button, time, shift line, minutes to start) · depends: M-15, M-07 · done when: matches `Home.dc.html` state 1 · files: `lib/features/attendance/presentation/home/`
 - [x] M-17 · Home — outside-zone state (disabled, distance, alert, exception request sheet with reason) · depends: M-16 · done when: exception request sends `exception_reason` · files: same
-- [ ] M-18 · Home — working state (ticking timer, progress to shift end, check-out, shortcuts) + widget tests for 3 states ar/en light/dark · depends: M-17 · done when: 12 widget test variants pass · files: same, `test/features/attendance/`
+- [x] M-18 · Home — working state (ticking timer, progress to shift end, check-out, shortcuts) + widget tests for 3 states ar/en light/dark · depends: M-17 · done when: 12 widget test variants pass · files: same, `test/features/attendance/`
 - [ ] M-19 · Verify screen: checklist (device, server time, inside circle w/ distance+accuracy, real location), refresh, static map (flutter_map) · depends: M-15 · done when: widget test; matches `Verify.dc.html` · files: `lib/features/attendance/presentation/verify/`
 - [ ] M-20 · CheckInSuccess receipt from server response · depends: M-19 · done when: matches `CheckInSuccess.dc.html`; widget test · files: `lib/features/attendance/presentation/success/`
 - [ ] M-21 · Offline queue (drift): save with idempotency key + `captured_offline_at`, auto-sync on reconnect, "حضورك اتسجّل على الموبايل" card · depends: M-15 · done when: unit tests: enqueue, retry, no duplicates, late-upload flag · files: `lib/core/offline/`, `lib/features/attendance/`

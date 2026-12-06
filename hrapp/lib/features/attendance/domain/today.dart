@@ -239,6 +239,10 @@ DateTime tenantLocal(DateTime instant, String? timeZone) {
   return DateTime(l.year, l.month, l.day, l.hour, l.minute, l.second);
 }
 
+/// The instant of a tenant wall-clock time (handles DST); [day] may overflow into the next month.
+DateTime tenantInstant(int year, int month, int day, int hour, int minute, String? timeZone) =>
+    tz.TZDateTime(_location(timeZone), year, month, day, hour, minute).toUtc();
+
 /// Tenant-local calendar date (no time) for an instant; unknown zone → Africa/Cairo.
 DateTime tenantDate(DateTime instant, String? timeZone) {
   final l = tenantLocal(instant, timeZone);
@@ -258,6 +262,7 @@ class TodayContext {
     this.nameAr,
     this.nameEn,
     this.serverOffset = Duration.zero,
+    this.workedMinutes = 0,
   });
 
   final DateTime workDate;
@@ -272,6 +277,37 @@ class TodayContext {
 
   /// Server clock minus phone clock — add to `DateTime.now()` for display times.
   final Duration serverOffset;
+
+  /// `attendance_days.worked_minutes` as of the last event (closed in/out pairs).
+  final int workedMinutes;
+
+  /// The latest accepted or pending check-in, if any.
+  TodayEvent? get lastInEvent {
+    final ins = events.where((e) => e.kind == 'in' && (e.result == 'accepted' || e.result == 'pending_exception'));
+    if (ins.isEmpty) return null;
+    return ins.reduce((a, b) => a.serverTime.isAfter(b.serverTime) ? a : b);
+  }
+
+  /// The first accepted or pending check-in today.
+  DateTime? get firstIn {
+    final ins = events.where((e) => e.kind == 'in' && (e.result == 'accepted' || e.result == 'pending_exception'));
+    if (ins.isEmpty) return null;
+    return ins.map((e) => e.serverTime).reduce((a, b) => a.isBefore(b) ? a : b);
+  }
+
+  /// The last accepted/pending check-out today.
+  DateTime? get lastOut {
+    final outs = events.where((e) => e.kind == 'out' && (e.result == 'accepted' || e.result == 'pending_exception'));
+    if (outs.isEmpty) return null;
+    return outs.map((e) => e.serverTime).reduce((a, b) => a.isAfter(b) ? a : b);
+  }
+
+  /// Worked so far: closed pairs + the open stretch since the last check-in.
+  int workedAt(DateTime instant) {
+    final open = phase == DayPhase.checkedIn ? lastIn : null;
+    final running = open == null ? 0 : instant.difference(open).inMinutes;
+    return workedMinutes + (running < 0 ? 0 : running);
+  }
 
   DayPhase get phase => dayPhase(events).phase;
   DateTime? get lastIn => dayPhase(events).lastIn;

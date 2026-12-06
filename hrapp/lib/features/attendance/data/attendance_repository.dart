@@ -135,21 +135,33 @@ class SupabaseAttendanceRepository implements AttendanceRepository {
         )
         .eq('id', empId)
         .single();
-    final (tenant, emp, offsetR) = await (tenantF, empF, serverOffset()).wait;
+    // Future.wait (not a record .wait) so the first error surfaces unchanged → network vs server failure.
+    final first = await Future.wait<Object?>([tenantF, empF, serverOffset()]);
+    final tenant = first[0]! as Map<String, dynamic>;
+    final emp = first[1]! as Map<String, dynamic>;
+    final offsetR = first[2]! as Result<Duration>;
     final offset = offsetR.valueOrNull ?? Duration.zero;
     final tzName = tenant['timezone'] as String?;
     final date = tenantDate(DateTime.now().add(offset), tzName);
     final mode = dayMode(emp['work_type'] as String?, emp['hybrid_schedule'] as Map<String, dynamic>?, date);
 
     final sitesF = _sites(mode, empId, emp['branch_id'] as String?);
-    final eventsF = _client
+    final Future<Map<String, dynamic>?> dayF = _client
+        .from('attendance_days')
+        .select('worked_minutes')
+        .eq('employee_id', empId)
+        .eq('work_date', _iso(date))
+        .maybeSingle();
+    final Future<List<Map<String, dynamic>>> eventsF = _client
         .from('attendance_events')
         .select('kind, result, server_time')
         .eq('employee_id', empId)
         .eq('work_date', _iso(date))
         .order('server_time');
-    final sites = await sitesF;
-    final events = await eventsF;
+    final second = await Future.wait<Object?>([sitesF, eventsF, dayF]);
+    final sites = second[0]! as List<WorkSite>;
+    final events = second[1]! as List<Map<String, dynamic>>;
+    final day = second[2] as Map<String, dynamic>?;
     final shift = emp['shift'] as Map<String, dynamic>?;
     return TodayContext(
       workDate: date,
@@ -162,6 +174,7 @@ class SupabaseAttendanceRepository implements AttendanceRepository {
       nameAr: emp['full_name_ar'] as String?,
       nameEn: emp['full_name_en'] as String?,
       serverOffset: offset,
+      workedMinutes: (day?['worked_minutes'] as num?)?.toInt() ?? 0,
     );
   });
 

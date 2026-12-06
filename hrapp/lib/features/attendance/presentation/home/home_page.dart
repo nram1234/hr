@@ -10,8 +10,10 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/today.dart';
+import '../check_flow.dart';
 import 'home_providers.dart';
 import 'outside_zone.dart';
+import 'working.dart';
 
 /// Home tab (`Home.dc.html`). Never reads location: the big button opens Verify, which reads it once (D7).
 class HomePage extends ConsumerWidget {
@@ -45,7 +47,9 @@ class _MinuteClock extends ConsumerStatefulWidget {
   const _MinuteClock({required this.today, required this.builder});
 
   final TodayContext today;
-  final Widget Function(BuildContext context, DateTime now) builder;
+
+  /// [now] = tenant wall clock, [instant] = server-corrected instant.
+  final Widget Function(BuildContext context, DateTime now, DateTime instant) builder;
 
   @override
   ConsumerState<_MinuteClock> createState() => _MinuteClockState();
@@ -79,7 +83,10 @@ class _MinuteClockState extends ConsumerState<_MinuteClock> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(context, tenantLocal(_instant, widget.today.timeZone));
+  Widget build(BuildContext context) {
+    final instant = _instant;
+    return widget.builder(context, tenantLocal(instant, widget.today.timeZone), instant);
+  }
 }
 
 class _HomeBody extends StatelessWidget {
@@ -90,7 +97,7 @@ class _HomeBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MinuteClock(
     today: today,
-    builder: (context, now) => CustomScrollView(
+    builder: (context, now, instant) => CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         SliverPadding(
@@ -114,8 +121,7 @@ class _HomeBody extends StatelessWidget {
                       },
                     ),
                     // Working state (timer, check-out) — M-18.
-                    DayPhase.checkedIn => _Note(text: context.l10n.homeCheckedInAt(Fmt.time(today.lastIn))),
-                    DayPhase.checkedOut => _Note(text: context.l10n.homeDayDone),
+                    DayPhase.checkedIn || DayPhase.checkedOut => WorkingAction(today: today, instant: instant),
                   },
                 ),
               ],
@@ -208,7 +214,7 @@ class _ZoneCard extends ConsumerWidget {
     final remote = today.mode == DayMode.remote;
     final site = last?.assessment.site ?? (today.sites.isEmpty ? null : today.sites.first);
 
-    final (String title, String subtitle, HrStatusChip? chip) = switch (today.mode) {
+    var (String title, String subtitle, HrStatusChip? chip) = switch (today.mode) {
       DayMode.remote => (l.homeRemoteDay, l.homeRemoteHint, HrStatusChip(label: l.homeRemoteDay, tone: HrTone.remote)),
       _ when site == null =>
         today.mode == DayMode.field ? (l.homeFieldDay, l.homeFieldHint, null) : (l.homeNoSite, l.homeNoSiteHint, null),
@@ -226,6 +232,24 @@ class _ZoneCard extends ConsumerWidget {
         },
       ),
     };
+    // After check-in the card reports the day, not a reading: present / awaiting the manager, check-in details.
+    if (today.phase != DayPhase.notCheckedIn) {
+      final inEv = today.lastInEvent;
+      final receipt = ref.watch(lastReceiptProvider);
+      final pending = today.phase == DayPhase.checkedIn && inEv?.result == 'pending_exception';
+      chip = switch (today.phase) {
+        DayPhase.checkedIn when pending => HrStatusChip(label: l.homePendingException, tone: HrTone.late),
+        DayPhase.checkedIn => HrStatusChip(label: l.homePresent, tone: HrTone.ok),
+        _ => chip,
+      };
+      if (!remote && site != null) {
+        subtitle = today.phase == DayPhase.checkedOut
+            ? l.homeOutAt(tenantHm(today.lastOut, today.timeZone))
+            : receipt != null && receipt.kind == 'in' && receipt.distanceM != null && receipt.accuracyM != null
+            ? l.homeDistanceAccuracy(receipt.distanceM!.round(), receipt.accuracyM!.round())
+            : l.homeCheckedInAt(tenantHm(today.firstIn, today.timeZone));
+      }
+    }
 
     return Semantics(
       container: true,
@@ -506,19 +530,4 @@ class _CheckInAction extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Text(
-      text,
-      textAlign: TextAlign.center,
-      style: HrType.body.copyWith(color: context.hr.textSecondary),
-    ),
-  );
 }

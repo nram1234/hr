@@ -242,5 +242,47 @@
   "exceptionQuickOtherSite": "شغل في موقع تاني",
   "exceptionQuickGps": "الـ GPS مش مظبوط",
   "exceptionSend": "ابعت الطلب",
-  "exceptionSent": "اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار."
+  "exceptionSent": "اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.",
+  "homeWorkedToday": "مدة العمل النهارده",
+  "homeInAt": "حضور {time}",
+  "@homeInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOutAt": "انصراف {time}",
+  "@homeOutAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExpectedOut": "انصراف متوقع {time}",
+  "@homeExpectedOut": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDayProgress": "نسبة اليوم",
+  "homeCheckOut": "تسجيل الانصراف",
+  "homeDailyReport": "التقرير اليومي",
+  "homeStartBreak": "بدء استراحة",
+  "homePresent": "حاضر",
+  "homePendingException": "مستني موافقة المدير",
+  "homeWorkedSemantics": "مدة العمل النهارده {hours} ساعة و{minutes} دقيقة",
+  "@homeWorkedSemantics": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

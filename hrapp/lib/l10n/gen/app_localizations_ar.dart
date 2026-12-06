@@ -488,4 +488,45 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exceptionSent => 'اتبعت طلبك لمديرك. هيوصلك إشعار بالقرار.';
+
+  @override
+  String get homeWorkedToday => 'مدة العمل النهارده';
+
+  @override
+  String homeInAt(String time) {
+    return 'حضور $time';
+  }
+
+  @override
+  String homeOutAt(String time) {
+    return 'انصراف $time';
+  }
+
+  @override
+  String homeExpectedOut(String time) {
+    return 'انصراف متوقع $time';
+  }
+
+  @override
+  String get homeDayProgress => 'نسبة اليوم';
+
+  @override
+  String get homeCheckOut => 'تسجيل الانصراف';
+
+  @override
+  String get homeDailyReport => 'التقرير اليومي';
+
+  @override
+  String get homeStartBreak => 'بدء استراحة';
+
+  @override
+  String get homePresent => 'حاضر';
+
+  @override
+  String get homePendingException => 'مستني موافقة المدير';
+
+  @override
+  String homeWorkedSemantics(int hours, int minutes) {
+    return 'مدة العمل النهارده $hours ساعة و$minutes دقيقة';
+  }
 }

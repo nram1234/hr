@@ -473,4 +473,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exceptionSent => 'Your request was sent to your manager. You\'ll get a notification with the decision.';
+
+  @override
+  String get homeWorkedToday => 'Worked today';
+
+  @override
+  String homeInAt(String time) {
+    return 'In $time';
+  }
+
+  @override
+  String homeOutAt(String time) {
+    return 'Out $time';
+  }
+
+  @override
+  String homeExpectedOut(String time) {
+    return 'Expected out $time';
+  }
+
+  @override
+  String get homeDayProgress => 'Day progress';
+
+  @override
+  String get homeCheckOut => 'Check out';
+
+  @override
+  String get homeDailyReport => 'Daily report';
+
+  @override
+  String get homeStartBreak => 'Start break';
+
+  @override
+  String get homePresent => 'Present';
+
+  @override
+  String get homePendingException => 'Awaiting manager approval';
+
+  @override
+  String homeWorkedSemantics(int hours, int minutes) {
+    return 'Worked today $hours h $minutes min';
+  }
 }

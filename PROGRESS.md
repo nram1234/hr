@@ -827,3 +827,8 @@ Never edit old entries; add a new one.
 - **Web:** required "النوع" on the add/edit employee form, gender column in the Excel import template, "متاحة لـ" on leave policies (+ "للسيدات فقط" chip), request form lists only allowed types (`visibleTypes`), leave error codes raised by submit now map to their messages (gender + insufficient balance).
 - **Not done:** the Flutter app's leave type list isn't filtered (the server refuses the request with `gender_not_allowed`).
 - **Commands:** dry run (migration + all pgTAP, rolled back) ✓ 692; `db.mjs migrate` ✓; `db.mjs test` ✓ 37/37 files, 692 assertions (new `37_leave_gender` 16); types regenerated; `typecheck` ✓; `eslint src e2e scripts` ✓; `vitest` ✓ 176.
+
+## 2026-12-08 · L-01…L-04 · Deploy
+
+- **Done:** the owner's Vercel project builds from `nram1234/lasthr` (a snapshot of hr-web, separate history), not hr-web. Pushed the hr-web tree there (`be18e2e`). The first push (`d4fe6c4`) was blocked by Vercel because the commit email wasn't linked to the GitHub account → repo-local git identity is now `nram1234` (GitHub noreply) in hr-web and the monorepo (owner's choice). Vercel project `hr` (builds the monorepo) has no Supabase env vars and shows a blank page.
+- **Checked live** (`lasthr-henna.vercel.app`, HR + employee seed users, read-only): hire form shows النوع (أنثى / ذكر) and refuses to save without it; leave policies show maternity "للسيدات فقط"; Ahmed (gender not set) gets no maternity in the request form; annual balance 9.68 (daily accrual). New `e2e/gender.spec.ts` green locally against the hosted DB.

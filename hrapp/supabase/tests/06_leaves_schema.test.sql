@@ -17,7 +17,7 @@ select is((select available from public.leave_balances where tenant_id = '000000
 
 select throws_ok(
   $$update public.leave_balances set pending = pending + 11 where tenant_id = '00000000-0000-0000-0000-00000000000a'$$,
-  '23514', null, 'balance can never go negative');
+  '22023', 'insufficient_balance', 'no request can take the balance below zero');
 
 insert into public.leave_requests (tenant_id, employee_id, leave_type_id, start_date, end_date, working_days) values
   ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-0000000000e1', '00000000-0000-0000-0000-0000000000f1', '2026-12-10', '2026-12-14', 3);

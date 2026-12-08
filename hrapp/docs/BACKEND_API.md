@@ -117,8 +117,8 @@ Columns listed are the client-visible ones. `tenant_id` is on every tenant table
 ### Leaves
 | Table | Key columns | Notes |
 |---|---|---|
-| `leave_types` | id, code, name_ar, name_en, paid, tracks_balance, requires_attachment, requires_hr_approval, counts_weekends, allows_half_day, accrual jsonb `{per_year, by_service_years:[{years,days}], monthly}`, carry_over_max, expires_after_months, max_days_per_request, color_role, sort_order, active | HR writes |
-| `leave_balances` | id, employee_id, leave_type_id, year, entitled, carried, adjusted, used, pending, available (generated) | HR may set entitled/carried/adjusted (audited) |
+| `leave_types` | id, code, name_ar, name_en, paid, tracks_balance, requires_attachment, requires_hr_approval, counts_weekends, allows_half_day, accrual jsonb `{per_year, by_service_years:[{years,days}], daily}` (daily = earns per_year × days employed ÷ days in year, from Jan 1 or the hire date; otherwise the full year is granted on Jan 1), carry_over_max, expires_after_months, max_days_per_request, color_role, sort_order, active | HR writes |
+| `leave_balances` | id, employee_id, leave_type_id, year, entitled, carried, adjusted, used, pending, available (generated; may be below zero after a recalculation — then any new consumption is refused with `insufficient_balance`) | HR may set entitled/carried/adjusted (audited); for `daily` types `entitled` is recalculated every day, so HR corrections go in `adjusted` |
 | `leave_requests` | id, employee_id, leave_type_id, start_date, end_date, half_day, half_day_part am/pm, working_days, reason, attachment_path, status, manager_id, manager_decided_at, hr_id, hr_decided_at, decision_note, cancelled_at | via RPCs |
 | `holidays` | id, date, name_ar, name_en | HR writes |
 
@@ -331,4 +331,4 @@ Private buckets, signed URLs only. Path `<tenant_id>/<employee_id>/<file>`; tena
 | Job | Schedule | Does |
 |---|---|---|
 | `hr-attendance-jobs` | every 15 min | close check-ins without check-out after shift end + 4 h (`auto_closed`, `needs_regularization`, notification); mark `absent` after shift end + grace |
-| `hr-daily-jobs` | hourly :05 (once per tenant per local day) | null raw coordinates after retention; usage snapshot; open the leave year (Jan 1) with carry-over; monthly accrual; expire carried days |
+| `hr-daily-jobs` | hourly :05 (once per tenant per local day) | null raw coordinates after retention; usage snapshot; open the leave year (Jan 1) with carry-over; daily accrual of `daily` types (`accrue_daily`, recalculated, not audited); expire carried days |

@@ -25,11 +25,11 @@ select ok((select position is not null from public.attendance_events where idemp
 select public.snapshot_usage(pg_temp.id('t'), '2026-12-03');
 select is((select employee_count from public.usage_snapshots where tenant_id = pg_temp.id('t')), 2, 'usage snapshot counts employees'); -- 4
 
--- leave year: annual 21, 30 after 10 years, carry-over max 5 expiring after 3 months; casual monthly 6/yr
+-- leave year: annual 21, 30 after 10 years, carry-over max 5 expiring after 3 months; casual daily 6/yr
 insert into public.leave_types (id, tenant_id, code, name_ar, accrual, carry_over_max, expires_after_months) values
-  (pg_temp.id('annual'), pg_temp.id('t'), 'annual', 'سنوية', '{"per_year":21,"by_service_years":[{"years":10,"days":30}],"monthly":false}', 5, 3);
+  (pg_temp.id('annual'), pg_temp.id('t'), 'annual', 'سنوية', '{"per_year":21,"by_service_years":[{"years":10,"days":30}],"daily":false}', 5, 3);
 insert into public.leave_types (id, tenant_id, code, name_ar, accrual) values
-  (pg_temp.id('casual'), pg_temp.id('t'), 'casual', 'عارضة', '{"per_year":6,"monthly":true}');
+  (pg_temp.id('casual'), pg_temp.id('t'), 'casual', 'عارضة', '{"per_year":6,"daily":true}');
 insert into public.leave_balances (tenant_id, employee_id, leave_type_id, year, entitled, used)
 values (pg_temp.id('t'), pg_temp.id('old'), pg_temp.id('annual'), 2026, 30, 22);         -- 8 left → carry 5
 
@@ -39,10 +39,10 @@ select is((select (entitled, carried)::text from public.leave_balances where emp
 select is((select entitled from public.leave_balances where employee_id = pg_temp.id('new') and leave_type_id = pg_temp.id('annual') and year = 2027),
   21.00::numeric, 'under 10 years → 21 days');                                                                            -- 7
 select is((select entitled from public.leave_balances where employee_id = pg_temp.id('new') and leave_type_id = pg_temp.id('casual') and year = 2027),
-  0.00::numeric, 'monthly type starts at 0');                                                                             -- 8
-select public.accrue_month(pg_temp.id('t'), 2027);
+  0.00::numeric, 'daily type starts at 0');                                                                             -- 8
+select public.accrue_daily(pg_temp.id('t'), '2027-01-31');
 select is((select entitled from public.leave_balances where employee_id = pg_temp.id('new') and leave_type_id = pg_temp.id('casual') and year = 2027),
-  0.50::numeric, 'monthly accrual adds 6/12');                                                                            -- 9
+  0.51::numeric, 'daily accrual: 6 × 31/365 by Jan 31');                                                                            -- 9
 
 -- expiry on 1 April 2027: old used 2 of the carried days already
 update public.leave_balances set used = 32 where employee_id = pg_temp.id('old') and leave_type_id = pg_temp.id('annual') and year = 2027;

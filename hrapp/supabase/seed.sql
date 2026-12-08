@@ -200,16 +200,17 @@ begin
   -- ── leave policy (SEED ONLY — check against the labour law in force) ───────
   insert into public.leave_types (id, tenant_id, code, name_ar, name_en, paid, tracks_balance, requires_attachment,
       requires_hr_approval, accrual, carry_over_max, expires_after_months, max_days_per_request, color_role, sort_order) values
-    (pg_temp.uid('lt:annual'),  t, 'annual',      'سنوية',          'Annual',      true,  true,  false, true,  '{"per_year":21,"by_service_years":[{"years":10,"days":30}],"monthly":false}', 5, 3, null, 'leave', 1),
-    (pg_temp.uid('lt:casual'),  t, 'casual',      'عارضة',          'Casual',      true,  true,  false, false, '{"per_year":6,"monthly":false}', null, null, 2, 'leave', 2),
-    (pg_temp.uid('lt:sick'),    t, 'sick',        'مرضية',          'Sick',        true,  true,  true,  false, '{"per_year":15,"monthly":false}', null, null, null, 'absent', 3),
-    (pg_temp.uid('lt:comp'),    t, 'comp_off',    'بديلة',          'Comp-off',    true,  true,  false, true,  '{"per_year":0,"monthly":false}', null, 2, null, 'remote', 4),
+    (pg_temp.uid('lt:annual'),  t, 'annual',      'سنوية',          'Annual',      true,  true,  false, true,  '{"per_year":21,"by_service_years":[{"years":10,"days":30}],"daily":true}', 5, 3, null, 'leave', 1),
+    (pg_temp.uid('lt:casual'),  t, 'casual',      'عارضة',          'Casual',      true,  true,  false, false, '{"per_year":6,"daily":false}', null, null, 2, 'leave', 2),
+    (pg_temp.uid('lt:sick'),    t, 'sick',        'مرضية',          'Sick',        true,  true,  true,  false, '{"per_year":15,"daily":false}', null, null, null, 'absent', 3),
+    (pg_temp.uid('lt:comp'),    t, 'comp_off',    'بديلة',          'Comp-off',    true,  true,  false, true,  '{"per_year":0,"daily":false}', null, 2, null, 'remote', 4),
     (pg_temp.uid('lt:unpaid'),  t, 'unpaid',      'بدون مرتب',      'Unpaid',      false, false, false, true,  '{"per_year":0}', null, null, null, 'holiday', 5),
-    (pg_temp.uid('lt:mater'),   t, 'maternity',   'أمومة',          'Maternity',   true,  true,  true,  true,  '{"per_year":90,"monthly":false}', null, null, 90, 'leave', 6),
-    (pg_temp.uid('lt:bereave'), t, 'bereavement', 'وفاة',           'Bereavement', true,  true,  false, false, '{"per_year":3,"monthly":false}', null, null, 3, 'holiday', 7),
+    (pg_temp.uid('lt:mater'),   t, 'maternity',   'أمومة',          'Maternity',   true,  true,  true,  true,  '{"per_year":90,"daily":false}', null, null, 90, 'leave', 6),
+    (pg_temp.uid('lt:bereave'), t, 'bereavement', 'وفاة',           'Bereavement', true,  true,  false, false, '{"per_year":3,"daily":false}', null, null, 3, 'holiday', 7),
     (pg_temp.uid('lt:mission'), t, 'mission',     'مأمورية',        'Mission',     true,  false, false, false, '{"per_year":0}', null, null, null, 'field', 8)
   on conflict (tenant_id, code) do nothing;
   perform public.open_leave_year(t, 2026);
+  perform public._accrue_daily(t, least((now() at time zone 'Africa/Cairo')::date, '2026-12-31'));   -- annual accrues daily (L-01)
   update public.leave_balances set used = 7 where employee_id = pg_temp.uid('emp:ahmed') and leave_type_id = pg_temp.uid('lt:annual') and year = 2026 and used = 0;
   update public.leave_balances set used = 2 where employee_id = pg_temp.uid('emp:ahmed') and leave_type_id = pg_temp.uid('lt:casual') and year = 2026 and used = 0;
   update public.leave_balances set used = 2 where employee_id = pg_temp.uid('emp:ahmed') and leave_type_id = pg_temp.uid('lt:sick') and year = 2026 and used = 0;

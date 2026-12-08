@@ -811,3 +811,11 @@ Never edit old entries; add a new one.
 
 - **Done:** removed the criteria, roles, anti_cheat, audit and company tabs (all "قريبًا" placeholders) from `/hr/settings`. Settings now has sites, shifts, leave policies; an old `?tab=` value falls back to sites. W-24 is marked as dropped in TASKS. The evaluation criteria are still edited from the formula card on `/hr/evaluations`.
 - **Commands:** `typecheck` ✓; `eslint src e2e scripts` ✓; `vitest` ✓ 172; `build` ✓. Synced `hr-web` and redeployed.
+
+## 2026-12-08 · L-01, L-02 · Daily leave accrual (owner request)
+
+- **Owner decisions (L8-1, L8-2):** daily accrual = yearly days × days employed this year ÷ days in year, from Jan 1 or the hire date; days per year / tiers / carry-over cap / expiry stay per-type settings (country differences); a recalculated balance may go below zero, then nothing new can be taken from it.
+- **Backend (migration 037, applied to the hosted DB):** `accrual.monthly` → `accrual.daily` (annual → daily); `leave_accrued()`, `_accrue_daily()` / `accrue_daily()` recalculate (idempotent, catch up missed days) and replace `accrue_month` in `run_daily_jobs` (once per tenant per local day); routine daily updates skip `audit_log`, the one-off recalculation is audited; `open_leave_year` reads `daily`; the never-negative CHECK is now `leave_balances_guard` (refuses only new consumption / HR deductions below zero → `insufficient_balance`). Hosted impact: NILE-TECH 20 annual balances recalculated (avg entitled 21.90 → 19.55 on 8 Dec), **0 negative balances**. Seed accrues annual before setting used days. BACKEND_API updated.
+- **Web:** policy editor switch "استحقاق يومي"; employee balance card "من X يوم مستحقة حتى اليوم" on daily types; HR balance/queue figures with 2 decimals (1.75 no longer shows as 1.8).
+- **Commands:** dry run (migration + all pgTAP in a rolled-back transaction) found `open_leave_year` still reading `monthly` + test 06 expecting 23514 — fixed; then `db.mjs migrate` ✓, `db.mjs test` ✓ 36/36 files, 676 assertions (new `36_daily_accrual` 22: existing employee, mid-year hire, Dec 31 + leap year, tier, over-balance request refused, negative balance kept but frozen, no audit noise); `typecheck` ✓; `eslint src e2e scripts` ✓; `vitest` ✓ 173; types regenerated (no change).
+- **Next:** L-03 (gender backend).

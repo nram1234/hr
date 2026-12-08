@@ -832,3 +832,10 @@ Never edit old entries; add a new one.
 
 - **Done:** the owner's Vercel project builds from `nram1234/lasthr` (a snapshot of hr-web, separate history), not hr-web. Pushed the hr-web tree there (`be18e2e`). The first push (`d4fe6c4`) was blocked by Vercel because the commit email wasn't linked to the GitHub account → repo-local git identity is now `nram1234` (GitHub noreply) in hr-web and the monorepo (owner's choice). Vercel project `hr` (builds the monorepo) has no Supabase env vars and shows a blank page.
 - **Checked live** (`lasthr-henna.vercel.app`, HR + employee seed users, read-only): hire form shows النوع (أنثى / ذكر) and refuses to save without it; leave policies show maternity "للسيدات فقط"; Ahmed (gender not set) gets no maternity in the request form; annual balance 9.68 (daily accrual). New `e2e/gender.spec.ts` green locally against the hosted DB.
+
+## 2026-12-08 · L-05 · Employee form keeps its selects after a refresh (owner report)
+
+- **Cause:** the edit dialog mounted the form as soon as the employee row loaded; the manager / department / branch / shift options come from separate queries, so on a cold cache (page refresh) each native `<select>` got a value with no matching `<option>` and showed "—", and kept showing it when the options arrived. The value was still in the form state, but HR saw empty fields and picked them again.
+- **Fix:** `EmployeeFormDialog` waits for the row and both option queries before rendering the form (loading block meanwhile; errors from any of them shown).
+- **Also checked:** the invite Edge Function `invite-employees` is not deployed on the hosted project (HTTP 404), so a newly added employee has no login until it is (S-04).
+- **Commands:** new unit test with late options (fails on the old code, passes now); `typecheck` ✓; `eslint` ✓; `vitest` ✓ 177; e2e `employees` + `gender` ✓ 5 against the hosted DB (create with manager → reload → edit shows the manager).

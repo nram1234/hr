@@ -839,3 +839,10 @@ Never edit old entries; add a new one.
 - **Fix:** `EmployeeFormDialog` waits for the row and both option queries before rendering the form (loading block meanwhile; errors from any of them shown).
 - **Also checked:** the invite Edge Function `invite-employees` is not deployed on the hosted project (HTTP 404), so a newly added employee has no login until it is (S-04).
 - **Commands:** new unit test with late options (fails on the old code, passes now); `typecheck` ✓; `eslint` ✓; `vitest` ✓ 177; e2e `employees` + `gender` ✓ 5 against the hosted DB (create with manager → reload → edit shows the manager).
+
+## 2026-12-08 · Site audit + L-06 (owner request)
+
+- **Audit:** pgTAP 37/37 (692) ✓; e2e 42 ✓ (1 opt-in write probe skipped) against the hosted DB; every page and tab × 6 roles (HR, executive, manager, employee, RIYADA HR, super admin) on lasthr-henna.vercel.app: no JS errors, no failed requests, no error alerts; employee → /hr redirects to /me; all 35 RPCs the web calls exist; pg_cron `hr-daily-jobs` / `hr-attendance-jobs` succeed (accrue_day ran today for all 4 tenants). Findings → L-06…L-12 in TASKS.
+- **Why reset emails don't arrive:** no custom SMTP (built-in sender: project team members only, `rate_limit_email_sent` = 2/hour); seed users are `@*.test`; `site_url` pointed at `hr-naser-506b.vercel.app` (Vercel SSO-protected) and the live site wasn't in the redirect allow-list.
+- **L-06 done:** Management API → `site_url` = https://lasthr-henna.vercel.app; allow-list + lasthr-henna and lasthr-*-naser-506b (old entries kept); read back ✓.
+- **Blocked:** L-07 SMTP (owner's provider + credentials), L-08 invite function deploy (token lacks edge-functions permission), L-09 needs owner OK, L-10 owner (Vercel project `hr`).

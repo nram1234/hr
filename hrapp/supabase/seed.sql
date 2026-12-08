@@ -209,6 +209,7 @@ begin
     (pg_temp.uid('lt:bereave'), t, 'bereavement', 'وفاة',           'Bereavement', true,  true,  false, false, '{"per_year":3,"daily":false}', null, null, 3, 'holiday', 7),
     (pg_temp.uid('lt:mission'), t, 'mission',     'مأمورية',        'Mission',     true,  false, false, false, '{"per_year":0}', null, null, null, 'field', 8)
   on conflict (tenant_id, code) do nothing;
+  update public.leave_types set allowed_gender = 'female' where tenant_id = t and code = 'maternity';   -- L-03
   perform public.open_leave_year(t, 2026);
   perform public._accrue_daily(t, least((now() at time zone 'Africa/Cairo')::date, '2026-12-31'));   -- annual accrues daily (L-01)
   update public.leave_balances set used = 7 where employee_id = pg_temp.uid('emp:ahmed') and leave_type_id = pg_temp.uid('lt:annual') and year = 2026 and used = 0;

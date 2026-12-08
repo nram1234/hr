@@ -48,7 +48,7 @@ PostgREST returns `{ "code": "<sqlstate>", "message": "<text>", "details": … }
 | SQLSTATE | Meaning | Typical messages |
 |---|---|---|
 | `42501` | not allowed (role, tenant, ownership) | `not allowed`, `not_an_employee`, `waiting for HR`, `no active support grant…` |
-| `22023` | invalid request / business rule | `insufficient_balance`, `attachment_required`, `request is not pending`, `unknown plan`, `import has N errors` (details = errors JSON), `too_many_attempts` (attendance_check: > 10 calls per employee in 5 min) |
+| `22023` | invalid request / business rule | `insufficient_balance`, `attachment_required`, `gender_not_allowed`, `request is not pending`, `unknown plan`, `import has N errors` (details = errors JSON), `too_many_attempts` (attendance_check: > 10 calls per employee in 5 min) |
 | `23505` | duplicate | one open regularization per day, duplicate company code |
 | `23P01` | overlap | overlapping leave requests (also reported by preview as `overlaps_existing`) |
 | `23514` | constraint | radius out of range, balance would go negative |
@@ -85,7 +85,7 @@ Columns listed are the client-visible ones. `tenant_id` is on every tenant table
 | `tenants` | id, name, name_en, code, country, timezone, default_locale, weekend_days smallint[], logo_path, brand_color, status, plan_id, trial_ends_at, settings jsonb | company admin may update name…settings only |
 | `branches` | id, name_ar, name_en, address, active | HR writes |
 | `departments` | id, name_ar, name_en, min_presence, active | HR writes |
-| `employees` | id, user_id, employee_no, full_name_ar, full_name_en, email, phone, job_title, department_id, branch_id, manager_id, work_type, hybrid_schedule, shift_id, hired_at, status, avatar_path | self/manager/HR/exec read; HR writes (not `user_id`) |
+| `employees` | id, user_id, employee_no, full_name_ar, full_name_en, email, phone, job_title, department_id, branch_id, manager_id, work_type, hybrid_schedule, shift_id, hired_at, gender (female / male / null = not set; HR writes), status, avatar_path | self/manager/HR/exec read; HR writes (not `user_id`) |
 | `user_roles` | id, user_id, role | own + HR read; company admin writes |
 | `shifts` | id, name_ar, name_en, flexible, start_time, end_time, crosses_midnight (generated), required_minutes, grace_minutes (null = tenant default), break_minutes, work_days smallint[], active | HR writes |
 | `employee_shifts` | id, employee_id, shift_id, effective_from, effective_to | dated overrides; no overlaps |
@@ -117,7 +117,7 @@ Columns listed are the client-visible ones. `tenant_id` is on every tenant table
 ### Leaves
 | Table | Key columns | Notes |
 |---|---|---|
-| `leave_types` | id, code, name_ar, name_en, paid, tracks_balance, requires_attachment, requires_hr_approval, counts_weekends, allows_half_day, accrual jsonb `{per_year, by_service_years:[{years,days}], daily}` (daily = earns per_year × days employed ÷ days in year, from Jan 1 or the hire date; otherwise the full year is granted on Jan 1), carry_over_max, expires_after_months, max_days_per_request, color_role, sort_order, active | HR writes |
+| `leave_types` | id, code, name_ar, name_en, paid, tracks_balance, requires_attachment, requires_hr_approval, counts_weekends, allows_half_day, allowed_gender (female / male / all — a restricted type is refused with `gender_not_allowed` unless `employees.gender` matches; not set = refused), accrual jsonb `{per_year, by_service_years:[{years,days}], daily}` (daily = earns per_year × days employed ÷ days in year, from Jan 1 or the hire date; otherwise the full year is granted on Jan 1), carry_over_max, expires_after_months, max_days_per_request, color_role, sort_order, active | HR writes |
 | `leave_balances` | id, employee_id, leave_type_id, year, entitled, carried, adjusted, used, pending, available (generated; may be below zero after a recalculation — then any new consumption is refused with `insufficient_balance`) | HR may set entitled/carried/adjusted (audited); for `daily` types `entitled` is recalculated every day, so HR corrections go in `adjusted` |
 | `leave_requests` | id, employee_id, leave_type_id, start_date, end_date, half_day, half_day_part am/pm, working_days, reason, attachment_path, status, manager_id, manager_decided_at, hr_id, hr_decided_at, decision_note, cancelled_at | via RPCs |
 | `holidays` | id, date, name_ar, name_en | HR writes |
@@ -196,7 +196,7 @@ Order: idempotency → rate limit → web switch → offline window (mobile) →
                      { "step": "hr" } ],
   "errors": [], "can_submit": true }
 ```
-`errors`: `no_working_days, half_day_not_allowed, max_days_exceeded, no_balance, insufficient_balance, overlaps_existing`. Team = active colleagues in the same department; `min_present` = fewest present on any requested day (requester counted away). Balance year = start date's year.
+`errors`: `no_working_days, half_day_not_allowed, max_days_exceeded, no_balance, insufficient_balance, overlaps_existing, gender_not_allowed`. When present, `gender_not_allowed` is first. Team = active colleagues in the same department; `min_present` = fewest present on any requested day (requester counted away). Balance year = start date's year.
 
 **`submit_leave_request(p_type, p_start, p_end, p_half_day?, p_half_day_part?, p_reason?, p_attachment_path?)`** — employee → `leave_requests` row. Re-validates; reserves `pending`. Errors (22023): first preview error or `attachment_required`.
 **`decide_leave_request(p_request, p_approve, p_note?)`** — manager (at `pending_manager`) or HR (any pending) → row. Types with `requires_hr_approval`: manager approval → `pending_hr`. Approval moves pending → used and marks the working days `leave` in `attendance_days`.
@@ -274,7 +274,7 @@ Salary report: `payroll_department_totals` (above).
 
 ### Employees import (HR)
 **`import_employees(p_rows jsonb, p_dry_run = true)`** — rows as parsed from the Excel template (strings):
-`employee_no, full_name_ar*, full_name_en, email, phone (email or phone required), job_title, department, branch, shift (Arabic or English name), manager (email or employee_no, may be another row), work_type (office|remote|field|hybrid or مكتبي|عن بعد|ميداني|هجين), hired_at (YYYY-MM-DD)`. Max 2000 rows. Roles are not imported.
+`employee_no, full_name_ar*, full_name_en, email, phone (email or phone required), job_title, department, branch, shift (Arabic or English name), manager (email or employee_no, may be another row), work_type (office|remote|field|hybrid or مكتبي|عن بعد|ميداني|هجين), hired_at (YYYY-MM-DD), gender (female|male or أنثى|ذكر; optional, invalid → `invalid`)`. Max 2000 rows. Roles are not imported.
 - dry run → `{ "ok": false, "total": 8, "valid": 1, "errors": [ { "row": 3, "field": "email", "code": "duplicate", "value": "…" } ] }` — codes `required, email_or_phone_required, invalid, duplicate, not_found`.
 - commit → `{ "ok": true, "inserted": [ { "row": 1, "employee_id": "uuid" } ] }` (status `invited`); any error → 22023, nothing written.
 Then call the `invite-employees` Edge Function with the ids.
